@@ -1,0 +1,6 @@
+{
+  "name": "세무회계 정아",
+  "description": "김소정 대표 세무사가 직접 운영하는 세무회계 정아 회사소개 및 1:1 상담예약 공식 홈페이지",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
