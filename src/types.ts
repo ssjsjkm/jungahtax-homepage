@@ -44,6 +44,28 @@ export interface ServiceProcessItem {
   description?: string;
 }
 
+export interface WorkQuestion {
+  number: string;
+  question: string;
+  detail: string;
+}
+
+export interface SituationItem {
+  title: string;
+  description: string;
+}
+
+export interface PracticeCard {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface OtherServiceItem {
+  title: string;
+  description: string;
+}
+
 export interface WebsiteData {
   homePrinciples: Principle[];
   representative: Representative;
@@ -52,9 +74,57 @@ export interface WebsiteData {
   heroDescription?: string;
   expertise?: ExpertiseItem[];
   processes?: ServiceProcessItem[];
+  workQuestions: WorkQuestion[];
+  workClosing: string;
+  situations: SituationItem[];
+  practiceCards: PracticeCard[];
+  regionsCovered: string[];
+  regionsNote: string;
+  propertyTypes: { title: string; description: string }[];
+  otherServices: OtherServiceItem[];
   theme?: {
     fontFamily?: 'sans' | 'serif' | 'mono';
     fontSize?: 'sm' | 'base' | 'lg';
     textColor?: string;
   };
 }
+
+export interface CategoryMeta {
+  slug: string;
+  name: string;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ColumnArticle {
+  slug: string;
+  title: string;
+  category: string;
+  categorySlug: string;
+  excerpt: string;
+  coverImage: string;
+  author: string;
+  publishedAt: string;
+  updatedAt: string;
+  status: 'draft' | 'published';
+  tags: string[];
+  seoTitle: string;
+  seoDescription: string;
+  featured: boolean;
+  readingTime: string;
+  htmlContent: string;
+  faqs: FaqItem[];
+  keyTakeaways: string[];
+  originalUrl?: string;
+}
+
+export type PageRoute =
+  | { type: 'home'; pathname: '/' }
+  | { type: 'columns'; pathname: '/columns/' }
+  | { type: 'columns-category'; pathname: string; category: CategoryMeta }
+  | { type: 'column-detail'; pathname: string; article: ColumnArticle }
+  | { type: 'not-found'; pathname: string };

@@ -1,0 +1,370 @@
+import { COLUMN_CATEGORIES, getCategoryBySlug } from '../data/categories';
+import { COLUMNS, getColumnBySlug, getColumnsByCategorySlug } from '../data/columns';
+import { DEFAULT_WEBSITE_DATA } from '../data/defaultData';
+import { SITE_CONFIG } from '../data/siteConfig';
+import { PageRoute } from '../types';
+
+function normalizePathname(rawUrl: string): string {
+  const withoutOrigin = rawUrl.replace(/^https?:\/\/[^/]+/i, '');
+  const withoutHash = withoutOrigin.split('#')[0];
+  const withoutQuery = withoutHash.split('?')[0] || '/';
+  const cleaned = withoutQuery.replace(/\/index\.html$/i, '/');
+  if (cleaned === '' || cleaned === '/') return '/';
+  return cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
+}
+
+export function resolveRoute(rawUrl: string): PageRoute {
+  const pathname = normalizePathname(rawUrl);
+
+  if (pathname === '/') {
+    return { type: 'home', pathname: '/' };
+  }
+
+  if (pathname === '/columns/') {
+    return { type: 'columns', pathname: '/columns/' };
+  }
+
+  if (pathname.startsWith('/columns/category/')) {
+    const catSlug = pathname.slice('/columns/category/'.length, -1);
+    if (catSlug && !catSlug.includes('/')) {
+      const category = getCategoryBySlug(catSlug);
+      if (category) {
+        return {
+          type: 'columns-category',
+          pathname: `/columns/category/${category.slug}/`,
+          category,
+        };
+      }
+    }
+    return { type: 'not-found', pathname };
+  }
+
+  if (pathname.startsWith('/columns/')) {
+    const slugPart = pathname.slice('/columns/'.length, -1);
+    if (slugPart && !slugPart.includes('/')) {
+      let decodedSlug = slugPart;
+      try {
+        decodedSlug = decodeURIComponent(slugPart);
+      } catch {
+        decodedSlug = slugPart;
+      }
+      const article = getColumnBySlug(decodedSlug);
+      if (article) {
+        return {
+          type: 'column-detail',
+          pathname: `/columns/${article.slug}/`,
+          article,
+        };
+      }
+    }
+  }
+
+  return { type: 'not-found', pathname };
+}
+
+export function getAllStaticRoutes(): string[] {
+  return [
+    '/',
+    '/columns/',
+    ...COLUMN_CATEGORIES.map((cat) => `/columns/category/${cat.slug}/`),
+    ...COLUMNS.map((col) => `/columns/${col.slug}/`),
+  ];
+}
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtmlText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function safeJsonLd(obj: unknown): string {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+function toAbsoluteUrl(pathOrUrl: string, baseUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  return `${baseUrl}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+}
+
+export function getPageMetadata(route: PageRoute) {
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, '');
+  const defaultOgImageUrl = toAbsoluteUrl(SITE_CONFIG.defaultOgImage, baseUrl);
+
+  if (route.type === 'home') {
+    const url = `${baseUrl}/`;
+    const title = SITE_CONFIG.defaultTitle;
+    const description = SITE_CONFIG.defaultDescription;
+    const jsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AccountingService',
+        name: SITE_CONFIG.siteName,
+        url,
+        image: defaultOgImageUrl,
+        description,
+        telephone: DEFAULT_WEBSITE_DATA.representative.phone || SITE_CONFIG.phone,
+        email: DEFAULT_WEBSITE_DATA.representative.email || SITE_CONFIG.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: DEFAULT_WEBSITE_DATA.representative.address || SITE_CONFIG.address,
+          addressLocality: '강남구',
+          addressRegion: '서울특별시',
+          addressCountry: 'KR',
+        },
+        founder: {
+          '@type': 'Person',
+          name: DEFAULT_WEBSITE_DATA.representative.name,
+          jobTitle: DEFAULT_WEBSITE_DATA.representative.role,
+          alumniOf: '서강대학교',
+        },
+        areaServed: 'KR',
+        knowsAbout: [
+          '정비사업 양도세',
+          '재건축·재개발 입주권 양도소득세',
+          '부동산 양도·상속·증여',
+          '다주택자 매도 전략',
+          '가족 간 거래',
+          '현금청산',
+          '부동산임대업 기장',
+          '법인세·소득세',
+        ],
+      },
+    ];
+    return {
+      title,
+      description,
+      url,
+      image: defaultOgImageUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd,
+    };
+  }
+
+  if (route.type === 'columns') {
+    const url = `${baseUrl}/columns/`;
+    const title = `세무 칼럼 | ${SITE_CONFIG.siteName}`;
+    const description =
+      '부동산 세금, 재건축·재개발, 양도소득세, 상속·증여 등 세무회계 정아 김소정 대표 세무사가 집필한 부동산·세금 매거진 아카이브입니다.';
+    const jsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url,
+        inLanguage: 'ko-KR',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: COLUMNS.map((col, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${baseUrl}/columns/${col.slug}/`,
+            name: col.title,
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: '세무 칼럼', item: url },
+        ],
+      },
+    ];
+    return {
+      title,
+      description,
+      url,
+      image: defaultOgImageUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd,
+    };
+  }
+
+  if (route.type === 'columns-category') {
+    const { category } = route;
+    const url = `${baseUrl}/columns/category/${category.slug}/`;
+    const title = `${category.name} | 세무 칼럼 | ${SITE_CONFIG.siteName}`;
+    const description = `${category.name} 분야 칼럼 모음. ${category.description}`;
+    const items = getColumnsByCategorySlug(category.slug);
+    const jsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url,
+        inLanguage: 'ko-KR',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.map((col, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${baseUrl}/columns/${col.slug}/`,
+            name: col.title,
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: '세무 칼럼', item: `${baseUrl}/columns/` },
+          { '@type': 'ListItem', position: 3, name: category.name, item: url },
+        ],
+      },
+    ];
+    return {
+      title,
+      description,
+      url,
+      image: defaultOgImageUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd,
+    };
+  }
+
+  if (route.type === 'column-detail') {
+    const { article } = route;
+    const url = `${baseUrl}/columns/${article.slug}/`;
+    const title = article.seoTitle || `${article.title} | ${SITE_CONFIG.siteName}`;
+    const description = article.seoDescription || article.excerpt;
+    const image = toAbsoluteUrl(article.coverImage || SITE_CONFIG.defaultOgImage, baseUrl);
+
+    const jsonLd: unknown[] = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description,
+        image: [image],
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt || article.publishedAt,
+        inLanguage: 'ko-KR',
+        keywords: article.tags.join(', '),
+        articleSection: article.category,
+        author: {
+          '@type': 'Person',
+          name: article.author,
+          jobTitle: SITE_CONFIG.representativeRole,
+          worksFor: {
+            '@type': 'Organization',
+            name: SITE_CONFIG.siteName,
+          },
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.siteName,
+          url: `${baseUrl}/`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: '세무 칼럼', item: `${baseUrl}/columns/` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: article.category,
+            item: `${baseUrl}/columns/category/${article.categorySlug}/`,
+          },
+          { '@type': 'ListItem', position: 4, name: article.title, item: url },
+        ],
+      },
+    ];
+
+    if (article.faqs.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: article.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
+    return {
+      title,
+      description,
+      url,
+      image,
+      ogType: 'article',
+      publishedAt: article.publishedAt,
+      updatedAt: article.updatedAt,
+      robots: 'index, follow',
+      jsonLd,
+    };
+  }
+
+  return {
+    title: `페이지를 찾을 수 없습니다 | ${SITE_CONFIG.siteName}`,
+    description: SITE_CONFIG.defaultDescription,
+    url: `${baseUrl}${route.pathname}`,
+    image: defaultOgImageUrl,
+    ogType: 'website',
+    robots: 'noindex, follow',
+    jsonLd: [],
+  };
+}
+
+export function buildHeadTags(route: PageRoute): string {
+  const meta = getPageMetadata(route);
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, '');
+
+  const tags: string[] = [
+    `<title>${escapeHtmlText(meta.title)}</title>`,
+    `<meta name="description" content="${escapeHtmlAttr(meta.description)}" />`,
+    `<meta name="robots" content="${escapeHtmlAttr(meta.robots)}" />`,
+    `<link rel="canonical" href="${escapeHtmlAttr(meta.url)}" />`,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeHtmlAttr(SITE_CONFIG.siteName)} RSS" href="${escapeHtmlAttr(`${baseUrl}/rss.xml`)}" />`,
+    `<meta property="og:type" content="${escapeHtmlAttr(meta.ogType)}" />`,
+    `<meta property="og:site_name" content="${escapeHtmlAttr(SITE_CONFIG.siteName)}" />`,
+    `<meta property="og:locale" content="ko_KR" />`,
+    `<meta property="og:title" content="${escapeHtmlAttr(meta.title)}" />`,
+    `<meta property="og:description" content="${escapeHtmlAttr(meta.description)}" />`,
+    `<meta property="og:url" content="${escapeHtmlAttr(meta.url)}" />`,
+    `<meta property="og:image" content="${escapeHtmlAttr(meta.image)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtmlAttr(meta.description)}" />`,
+    `<meta name="twitter:image" content="${escapeHtmlAttr(meta.image)}" />`,
+  ];
+
+  if ('publishedAt' in meta && meta.publishedAt) {
+    tags.push(`<meta property="article:published_time" content="${escapeHtmlAttr(meta.publishedAt)}" />`);
+  }
+  if ('updatedAt' in meta && meta.updatedAt) {
+    tags.push(`<meta property="article:modified_time" content="${escapeHtmlAttr(meta.updatedAt)}" />`);
+  }
+
+  for (const schema of meta.jsonLd) {
+    tags.push(`<script type="application/ld+json">${safeJsonLd(schema)}</script>`);
+  }
+
+  return tags.join('\n    ');
+}
