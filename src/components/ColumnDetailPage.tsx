@@ -64,8 +64,6 @@ export default function ColumnDetailPage({ article }: ColumnDetailPageProps) {
                   </time>
                 </>
               )}
-              <span aria-hidden="true">·</span>
-              <span>읽는 시간 {article.readingTime}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 leading-tight tracking-tight text-balance">
@@ -167,7 +165,7 @@ export default function ColumnDetailPage({ article }: ColumnDetailPageProps) {
               {SITE_CONFIG.siteName} · {article.author}
             </p>
             <h2 className="text-lg sm:text-xl font-serif font-bold text-white">
-              내놓기 전, 세금부터 함께 검토해 드립니다.
+              자세한 세금 검토가 필요하신가요?
             </h2>
             <p className="text-xs text-stone-200 font-light">
               {SITE_CONFIG.address}
@@ -192,49 +190,51 @@ export default function ColumnDetailPage({ article }: ColumnDetailPageProps) {
         </section>
 
         {/* Related Columns */}
-        <section aria-label="관련 칼럼" className="mt-14 pt-10 border-t border-stone-200">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-serif font-bold text-stone-900">관련 칼럼</h2>
-            <a
-              href="/columns/"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#142d54] hover:underline"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              전체 칼럼 목록
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4">
-            {relatedColumns.map((rel) => (
+        {relatedColumns.length > 0 && (
+          <section aria-label="관련 칼럼" className="mt-14 pt-10 border-t border-stone-200">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-lg font-serif font-bold text-stone-900">관련 칼럼</h2>
               <a
-                key={rel.slug}
-                href={`/columns/${rel.slug}/`}
-                className="bg-white border border-stone-200 rounded-xl overflow-hidden hover:border-stone-300 transition-colors grid grid-cols-1 sm:grid-cols-12 items-center"
+                href="/columns/"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#142d54] hover:underline"
               >
-                <div className="sm:col-span-4 aspect-[16/9] bg-stone-100 overflow-hidden">
-                  <img
-                    src={rel.coverImage}
-                    alt={rel.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="sm:col-span-8 p-5">
-                  <div className="flex items-center gap-2 text-xs text-stone-500 mb-1.5">
-                    <span className="font-semibold text-[#142d54]">{rel.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <time dateTime={rel.publishedAt} className="tabular-nums">
-                      {rel.publishedAt}
-                    </time>
-                  </div>
-                  <h3 className="text-sm sm:text-base font-serif font-bold text-stone-900">
-                    {rel.title}
-                  </h3>
-                </div>
+                <ArrowLeft className="h-3.5 w-3.5" />
+                전체 칼럼 목록
               </a>
-            ))}
-          </div>
-        </section>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4">
+              {relatedColumns.map((rel) => (
+                <a
+                  key={rel.slug}
+                  href={`/columns/${rel.slug}/`}
+                  className="bg-white border border-stone-200 rounded-xl overflow-hidden hover:border-stone-300 transition-colors grid grid-cols-1 sm:grid-cols-12 items-center"
+                >
+                  <div className="sm:col-span-4 aspect-[16/9] bg-stone-100 overflow-hidden">
+                    <img
+                      src={rel.coverImage}
+                      alt={rel.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="sm:col-span-8 p-5">
+                    <div className="flex items-center gap-2 text-xs text-stone-500 mb-1.5">
+                      <span className="font-semibold text-[#142d54]">{rel.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <time dateTime={rel.publishedAt} className="tabular-nums">
+                        {rel.publishedAt}
+                      </time>
+                    </div>
+                    <h3 className="text-sm sm:text-base font-serif font-bold text-stone-900">
+                      {rel.title}
+                    </h3>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

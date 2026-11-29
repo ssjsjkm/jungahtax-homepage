@@ -33,6 +33,23 @@ export function getColumnBySlug(slug: string): ColumnArticle | undefined {
 }
 
 export function getRelatedColumns(article: ColumnArticle, limit = 3): ColumnArticle[] {
+  if (article.relatedSlugs !== undefined) {
+    const selected: ColumnArticle[] = [];
+    const seen = new Set<string>([article.slug]);
+
+    for (const key of article.relatedSlugs) {
+      const match = COLUMNS.find(
+        (col) => !seen.has(col.slug) && (col.slug === key || col.title === key),
+      );
+      if (match) {
+        seen.add(match.slug);
+        selected.push(match);
+      }
+    }
+
+    return selected.slice(0, limit);
+  }
+
   const sameCategory = COLUMNS.filter(
     (col) => col.slug !== article.slug && col.categorySlug === article.categorySlug,
   );

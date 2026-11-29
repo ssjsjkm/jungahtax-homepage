@@ -124,6 +124,7 @@ export interface ColumnArticle {
   htmlContent: string;
   faqs: FaqItem[];
   keyTakeaways: string[];
+  relatedSlugs?: string[];
 }
 
 export type PageRoute =

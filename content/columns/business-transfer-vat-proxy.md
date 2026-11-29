@@ -1,7 +1,7 @@
 ---
 title: "사업의 양수도 과정에서 부가세 대리납부를 활용하는 이유"
 slug: "business-transfer-vat-proxy"
-category: "세무 칼럼"
+category: "기타 세무"
 excerpt: "사업을 포괄적으로 양수도할 때 과세관청과의 포괄양수도 해석 차이를 줄이고 양도인·양수인의 부가가치세 리스크를 예방하기 위해 활용되는 부가세 대리납부 제도를 살펴봅니다."
 coverImage: "/images/columns/business-transfer-vat-proxy.jpg"
 author: "김소정 세무사"

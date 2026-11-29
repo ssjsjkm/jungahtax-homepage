@@ -21,6 +21,8 @@ interface RawFrontmatter {
   readingTime?: string;
   keyTakeaways?: string[];
   faq?: FaqItem[];
+  relatedColumns?: string[];
+  relatedSlugs?: string[];
 }
 
 function escapeHtml(text: string): string {
@@ -191,8 +193,9 @@ export function parseColumnMarkdown(raw: string, filePath: string): ColumnArticl
     ?.replace(/\.md$/i, '') || 'article';
 
   const slug = (data.slug || fallbackSlug).trim();
-  const categoryName = (data.category || '세무 칼럼').trim();
-  const matchedCategory = getCategoryByName(categoryName);
+  const rawCategoryName = (data.category || '기타 세무').trim();
+  const normalizedCategoryName = rawCategoryName === '세무 칼럼' ? '기타 세무' : rawCategoryName;
+  const matchedCategory = getCategoryByName(normalizedCategoryName);
   const categorySlug = matchedCategory ? matchedCategory.slug : 'tax-column';
 
   const plainLength = content.replace(/[#>*`|\-\[\]()]/g, '').trim().length;
@@ -203,10 +206,19 @@ export function parseColumnMarkdown(raw: string, filePath: string): ColumnArticl
   const publishedAt = (data.publishedAt || '2026-01-01').trim();
   const updatedAt = (data.updatedAt || publishedAt).trim();
 
+  const rawRelated = Array.isArray(data.relatedColumns)
+    ? data.relatedColumns
+    : Array.isArray(data.relatedSlugs)
+      ? data.relatedSlugs
+      : undefined;
+  const relatedSlugs = rawRelated
+    ? rawRelated.map((item) => String(item).trim()).filter(Boolean)
+    : undefined;
+
   return {
     slug,
     title,
-    category: matchedCategory ? matchedCategory.name : categoryName,
+    category: matchedCategory ? matchedCategory.name : normalizedCategoryName,
     categorySlug,
     excerpt,
     coverImage: (data.coverImage || SITE_CONFIG.defaultOgImage).trim(),
@@ -222,5 +234,6 @@ export function parseColumnMarkdown(raw: string, filePath: string): ColumnArticl
     htmlContent,
     faqs: renderedFaqs,
     keyTakeaways: Array.isArray(data.keyTakeaways) ? data.keyTakeaways.map(String) : [],
+    relatedSlugs,
   };
 }

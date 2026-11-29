@@ -1,7 +1,7 @@
 ---
 title: "법인세·소득세 신고 전 사전 순손익 시뮬레이션이 필요한 이유"
 slug: "pre-filing-corporate-income-tax-simulation"
-category: "세무 칼럼"
+category: "기타 세무"
 excerpt: "결산과 신고 기한이 임박해 세액을 통보받으면 자금 계획과 공제·감면 검토에 제약이 생깁니다. 신고 전 사전 순손익 시뮬레이션으로 무엇을 미리 확인해야 하는지 정리합니다."
 coverImage: "/images/columns/pre-filing-corporate-income-tax-simulation.jpg"
 author: "김소정 세무사"
