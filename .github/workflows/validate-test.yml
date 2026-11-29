@@ -1,0 +1,42 @@
+name: Validate Test Branch
+
+on:
+  push:
+    branches:
+      - test-new-site
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run lint
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Verify output files
+        run: |
+          test -f dist/index.html
+          test -f dist/CNAME
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
+          test -f dist/rss.xml
+          test -f dist/llms.txt
+          test -f dist/404.html

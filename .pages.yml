@@ -1,0 +1,123 @@
+media:
+  - name: column_images
+    label: 칼럼 이미지
+    input: public/images/columns
+    output: /images/columns
+    categories:
+      - image
+    rename: safe
+
+content:
+  - name: columns
+    label: 세무 칼럼
+    type: collection
+    path: content/columns
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, category, publishedAt, status]
+      primary: title
+      sort: [publishedAt, title]
+      default:
+        sort: publishedAt
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: slug
+        label: URL 주소 (영문 슬러그)
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "영문 소문자, 숫자, 하이픈(-)만 입력해 주세요. 예: reconstruction-tax-guide"
+      - name: category
+        label: 카테고리
+        type: select
+        required: true
+        default: 부동산 세금
+        options:
+          values:
+            - 부동산 세금
+            - 재건축·재개발
+            - 양도소득세
+            - 상속·증여
+            - 기타 세무
+      - name: excerpt
+        label: 한 줄 요약
+        type: text
+        required: true
+        description: "제목 아래 및 칼럼 목록에 표시되는 요약 문구입니다."
+      - name: publishedAt
+        label: 발행일
+        type: date
+        required: true
+        options:
+          format: "yyyy-MM-dd"
+      - name: updatedAt
+        label: 수정일
+        type: date
+        options:
+          format: "yyyy-MM-dd"
+      - name: status
+        label: 공개 상태
+        type: select
+        required: true
+        default: published
+        options:
+          values:
+            - name: published
+              label: 공개
+            - name: draft
+              label: 임시저장 (비공개)
+      - name: coverImage
+        label: 목록 대표 이미지
+        type: image
+        options:
+          media: column_images
+        description: "칼럼 목록 카드와 SNS 공유 이미지로 사용됩니다."
+      - name: relatedColumns
+        label: 관련 칼럼 (최대 3개 직접 선택)
+        type: reference
+        options:
+          collection: columns
+          multiple: true
+          max: 3
+          search: "fields.title,fields.category,fields.slug"
+          value: "{fields.slug}"
+          label: "{fields.title} ({fields.category})"
+      - name: body
+        label: 본문
+        type: rich-text
+        options:
+          format: markdown
+          media: column_images
+          switcher: true
+      - name: author
+        label: 작성자
+        type: string
+        default: 김소정 세무사
+      - name: tags
+        label: 검색 키워드 (SEO)
+        type: string
+        list: true
+      - name: seoTitle
+        label: SEO 제목 (선택)
+        type: string
+      - name: seoDescription
+        label: SEO 설명 (선택)
+        type: text
+      - name: featured
+        label: 대표 여부 (기존 메타 보존)
+        type: boolean
+        hidden: true
+      - name: readingTime
+        label: 읽는 시간 (기존 메타 보존)
+        type: string
+        hidden: true
+      - name: keyTakeaways
+        label: 핵심 정리 (기존 메타 보존)
+        type: string
+        list: true
+        hidden: true

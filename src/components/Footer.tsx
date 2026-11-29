@@ -1,40 +1,56 @@
 import React from 'react';
-import { Phone, MapPin } from 'lucide-react';
-// @ts-ignore
-import jungaLogo from '../assets/images/junga_logo_1783348935063.jpg';
+import { SITE_CONFIG } from '../data/siteConfig';
 
-interface FooterProps {
-  onNavigate: (section: string) => void;
-}
-
-export default function Footer({ onNavigate }: FooterProps) {
-  const currentYear = new Date().getFullYear();
-
+export default function Footer() {
   return (
     <footer className="bg-[#142d54] text-white border-t border-stone-800">
       <div className="max-w-4xl mx-auto px-6 sm:px-8 py-12">
-        <div className="flex flex-col gap-4 border-b border-stone-800/80 pb-8">
-          
-          {/* Inline Left-Aligned Contact Details with White Text */}
+        <div className="flex flex-col gap-5 border-b border-white/15 pb-8">
           <div className="flex flex-col md:flex-row md:items-center gap-2.5 md:gap-6 text-xs sm:text-sm text-white">
-            <span className="text-base font-extrabold text-white tracking-tight cursor-pointer" onClick={() => onNavigate('home')}>
-              세무회계 정아
+            <a
+              href="/"
+              className="text-base font-extrabold text-white tracking-tight hover:text-stone-200 transition-colors"
+            >
+              {SITE_CONFIG.siteName}
+            </a>
+            <span className="hidden md:inline text-white/30" aria-hidden="true">
+              |
             </span>
-            <span className="hidden md:inline text-stone-600">|</span>
-            <span className="text-white">전화번호: 02-501-3017</span>
-            <span className="hidden md:inline text-stone-600">|</span>
-            <span className="text-white">주소: 서울시 강남구 테헤란로 151, 902호 (역삼동, 역삼하이츠빌딩)</span>
+            <a href={SITE_CONFIG.phoneHref} className="text-stone-100 hover:text-white tabular-nums">
+              전화번호: {SITE_CONFIG.phone}
+            </a>
+            <span className="hidden md:inline text-white/30" aria-hidden="true">
+              |
+            </span>
+            <span className="text-stone-100">주소: {SITE_CONFIG.address}</span>
           </div>
 
+          <nav aria-label="푸터 메뉴" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-300">
+            <a href="/" className="hover:text-white transition-colors">
+              홈
+            </a>
+            <a href="/#practice-areas" className="hover:text-white transition-colors">
+              업무분야
+            </a>
+            <a href="/#contact" className="hover:text-white transition-colors">
+              상담문의
+            </a>
+            <a href="/#about" className="hover:text-white transition-colors">
+              세무사소개
+            </a>
+            <a href="/#location" className="hover:text-white transition-colors">
+              오시는 길
+            </a>
+            <a href="/columns/" className="hover:text-white transition-colors">
+              칼럼
+            </a>
+          </nav>
         </div>
 
-        {/* Footnotes / Legal copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-300">
-          <div>
-            <p>© {currentYear} 세무회계 정아. All Rights Reserved.</p>
-          </div>
+          <p>© {SITE_CONFIG.copyrightYear} {SITE_CONFIG.siteName}. All Rights Reserved.</p>
+          <p>대표 세무사 {SITE_CONFIG.representativeName} · {SITE_CONFIG.email}</p>
         </div>
-
       </div>
     </footer>
   );
