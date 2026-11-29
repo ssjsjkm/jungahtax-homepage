@@ -33,10 +33,10 @@ html {
 
 /* Editorial Magazine Markdown Prose */
 .magazine-prose {
-  color: #292524;
-  font-size: 1rem;
-  line-height: 1.85;
-  font-weight: 300;
+  color: #000000;
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  font-weight: 400;
 }
 
 .magazine-prose > *:first-child {
@@ -46,35 +46,35 @@ html {
 .magazine-prose h2 {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   line-height: 1.4;
-  color: #1c1917;
-  margin-top: 2.75rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.625rem;
-  border-bottom: 1px solid #e7e5e4;
+  color: #000000;
+  margin-top: 3rem;
+  margin-bottom: 1.125rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #d6d3d1;
   letter-spacing: -0.015em;
 }
 
 .magazine-prose h3 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.45;
   color: #142d54;
-  margin-top: 2rem;
+  margin-top: 2.25rem;
   margin-bottom: 0.75rem;
 }
 
 .magazine-prose p {
-  margin-top: 1.125rem;
-  margin-bottom: 1.125rem;
-  color: #44403c;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  color: #000000;
 }
 
 .magazine-prose strong {
-  font-weight: 600;
-  color: #1c1917;
+  font-weight: 700;
+  color: #000000;
 }
 
 .magazine-prose em {
@@ -84,11 +84,8 @@ html {
 .magazine-prose ul,
 .magazine-prose ol {
   margin-top: 1.25rem;
-  margin-bottom: 1.5rem;
-  padding: 1.25rem 1.5rem 1.25rem 2.25rem;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 0.75rem;
+  margin-bottom: 1.625rem;
+  padding-left: 1.375rem;
 }
 
 .magazine-prose ul {
@@ -102,26 +99,24 @@ html {
 .magazine-prose li {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
-  color: #44403c;
+  color: #000000;
   padding-left: 0.25rem;
 }
 
 .magazine-prose blockquote {
   margin: 2rem 0;
-  padding: 1.375rem 1.5rem;
-  background-color: #ffffff;
-  border-top: 1px solid #d6d3d1;
-  border-bottom: 1px solid #d6d3d1;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid #142d54;
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: 1.0625rem;
-  line-height: 1.75;
-  color: #142d54;
+  line-height: 1.8;
+  color: #000000;
 }
 
 .magazine-prose blockquote p {
   margin: 0;
-  color: #142d54;
+  color: #000000;
 }
 
 .magazine-prose a {
@@ -140,61 +135,107 @@ html {
 .magazine-prose hr {
   border: 0;
   border-top: 1px solid #d6d3d1;
-  margin: 2.5rem 0;
+  margin: 2.75rem 0;
 }
 
 .magazine-prose .magazine-figure {
-  margin: 2rem 0;
+  margin: 2.25rem 0;
 }
 
 .magazine-prose .magazine-figure img {
   width: 100%;
   height: auto;
-  border-radius: 0.75rem;
-  border: 1px solid #e7e5e4;
   display: block;
 }
 
 .magazine-prose .magazine-figure figcaption {
   margin-top: 0.625rem;
-  font-size: 0.75rem;
-  color: #78716c;
+  font-size: 0.8125rem;
+  color: #44403c;
   text-align: center;
   line-height: 1.5;
 }
 
 .magazine-prose .magazine-table-wrap {
-  margin: 1.75rem 0;
+  margin: 2rem 0;
   overflow-x: auto;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 0.75rem;
 }
 
 .magazine-prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  border-top: 1.5px solid #000000;
+  border-bottom: 1px solid #d6d3d1;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
 
 .magazine-prose th {
-  background-color: #f5f5f4;
-  color: #142d54;
+  color: #000000;
   font-weight: 600;
   text-align: left;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid #a8a29e;
   white-space: nowrap;
 }
 
 .magazine-prose td {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #f5f5f4;
-  color: #44403c;
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid #e7e5e4;
+  color: #000000;
 }
 
 .magazine-prose tbody tr:last-child td {
   border-bottom: 0;
+}
+
+/* Column inline highlighter and editorial callout boxes */
+.magazine-prose mark {
+  background-color: #fef3c7;
+  color: #000000;
+  padding: 0.08em 0.3em;
+  border-radius: 0.2em;
+  font-weight: 500;
+}
+
+.magazine-prose .magazine-callout {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.25rem;
+  color: #000000;
+}
+
+.magazine-prose .magazine-callout-summary {
+  background-color: #eef2f6;
+  border-left: 4px solid #142d54;
+}
+
+.magazine-prose .magazine-callout-caution {
+  background-color: #fef8e7;
+  border-left: 4px solid #b45309;
+}
+
+.magazine-prose .magazine-callout-title {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.magazine-prose .magazine-callout-summary .magazine-callout-title {
+  color: #142d54;
+}
+
+.magazine-prose .magazine-callout-caution .magazine-callout-title {
+  color: #92400e;
+}
+
+.magazine-prose .magazine-callout-body > *:first-child {
+  margin-top: 0;
+}
+
+.magazine-prose .magazine-callout-body > *:last-child {
+  margin-bottom: 0;
 }

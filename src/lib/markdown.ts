@@ -11,8 +11,8 @@ interface RawFrontmatter {
   excerpt?: string;
   coverImage?: string;
   author?: string;
-  publishedAt?: string;
-  updatedAt?: string;
+  publishedAt?: string | Date;
+  updatedAt?: string | Date;
   status?: string;
   tags?: string[];
   seoTitle?: string;
@@ -23,6 +23,15 @@ interface RawFrontmatter {
   faq?: FaqItem[];
   relatedColumns?: string[];
   relatedSlugs?: string[];
+}
+
+function normalizeDateValue(value: unknown, fallback = '2026-01-01'): string {
+  if (!value) return fallback;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  const str = String(value).trim();
+  return str ? str.slice(0, 10) : fallback;
 }
 
 function escapeHtml(text: string): string {
@@ -114,12 +123,67 @@ function createMagazineMarked(): Marked {
   });
 
   instance.use({
+    extensions: [
+      {
+        name: 'highlight',
+        level: 'inline',
+        start(src: string) {
+          const idx = src.indexOf('==');
+          return idx === -1 ? undefined : idx;
+        },
+        tokenizer(src: string) {
+          const match = /^==([^=\n](?:[^\n]*?[^=\n])?)==(?!=)/.exec(src);
+          if (!match) return undefined;
+          const text = match[1];
+          return {
+            type: 'highlight',
+            raw: match[0],
+            text,
+            tokens: this.lexer.inlineTokens(text),
+          };
+        },
+        renderer(token) {
+          const inner = this.parser.parseInline(token.tokens || []);
+          return `<mark>${inner}</mark>`;
+        },
+      },
+    ],
     renderer: {
       heading({ tokens, depth }: Tokens.Heading) {
         const inner = this.parser.parseInline(tokens);
         const plain = inner.replace(/<[^>]+>/g, '');
         const id = slugifyHeading(plain);
         return `<h${depth} id="${escapeHtml(id)}">${inner}</h${depth}>\n`;
+      },
+      blockquote({ tokens }: Tokens.Blockquote) {
+        const innerHtml = this.parser.parse(tokens);
+        const summaryPrefix =
+          /^<p>(?:<strong>)?\s*(?:\[(?:핵심|요약)\]|【(?:핵심|요약)】)\s*(?:<\/strong>)?(?:\s|<br\s*\/?>)*/i;
+        if (summaryPrefix.test(innerHtml)) {
+          const cleaned = innerHtml
+            .replace(summaryPrefix, '<p>')
+            .replace(/^<p>\s*<\/p>\s*/i, '');
+          return `
+<aside class="magazine-callout magazine-callout-summary" aria-label="핵심 요약">
+  <p class="magazine-callout-title">핵심 요약</p>
+  <div class="magazine-callout-body">${cleaned}</div>
+</aside>\n`;
+        }
+
+        const cautionPrefix =
+          /^<p>(?:<strong>)?\s*(?:\[(?:주의|유의)\]|【(?:주의|유의)】)\s*(?:<\/strong>)?(?:\s|<br\s*\/?>)*/i;
+        if (cautionPrefix.test(innerHtml)) {
+          const cleaned = innerHtml
+            .replace(cautionPrefix, '<p>')
+            .replace(/^<p>\s*<\/p>\s*/i, '');
+          return `
+<aside class="magazine-callout magazine-callout-caution" aria-label="주의사항">
+  <p class="magazine-callout-title">주의사항</p>
+  <div class="magazine-callout-body">${cleaned}</div>
+</aside>\n`;
+        }
+
+        return `<blockquote>\n${innerHtml}</blockquote>\n`;
       },
       image({ href, title, text }: Tokens.Image) {
         const altText = escapeHtml(text || '');
@@ -201,10 +265,10 @@ export function parseColumnMarkdown(raw: string, filePath: string): ColumnArticl
   const plainLength = content.replace(/[#>*`|\-\[\]()]/g, '').trim().length;
   const readingTime = data.readingTime || `${Math.max(1, Math.ceil(plainLength / 450))}분`;
 
-  const title = (data.title || slug).trim();
-  const excerpt = (data.excerpt || '').trim();
-  const publishedAt = (data.publishedAt || '2026-01-01').trim();
-  const updatedAt = (data.updatedAt || publishedAt).trim();
+  const title = String(data.title || slug).trim();
+  const excerpt = String(data.excerpt || '').trim();
+  const publishedAt = normalizeDateValue(data.publishedAt, '2026-01-01');
+  const updatedAt = normalizeDateValue(data.updatedAt, publishedAt);
 
   const rawRelated = Array.isArray(data.relatedColumns)
     ? data.relatedColumns

@@ -38,8 +38,11 @@ export function getRelatedColumns(article: ColumnArticle, limit = 3): ColumnArti
     const seen = new Set<string>([article.slug]);
 
     for (const key of article.relatedSlugs) {
+      const normalizedKey = key.replace(/^.*\//, '').replace(/\.md$/i, '');
       const match = COLUMNS.find(
-        (col) => !seen.has(col.slug) && (col.slug === key || col.title === key),
+        (col) =>
+          !seen.has(col.slug) &&
+          (col.slug === key || col.slug === normalizedKey || col.title === key),
       );
       if (match) {
         seen.add(match.slug);
