@@ -1,5 +1,5 @@
 ---
-title: 재건축 재개발 신축아파트의 장기보유특별공제테스트1
+title: 재건축 재개발 신축아파트의 장기보유특별공제
 slug: reconstruction-apartment-long-term-holding-deduction
 category: 재건축·재개발
 excerpt: 재개발 재건축 사업이 진행된 신축아파트를 양도할 때는 관리처분계획인가 전·후 기간과 신축 아파트 완공 후 기간이 어떻게
