@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COLUMN_CATEGORIES } from '../data/categories';
 import { COLUMNS, getColumnsByCategorySlug, getFeaturedColumns } from '../data/columns';
-import { SITE_CONFIG } from '../data/siteConfig';
 import { CategoryMeta, ColumnArticle } from '../types';
 
 interface ColumnsPageProps {
@@ -124,16 +123,6 @@ export default function ColumnsPage({ activeCategory }: ColumnsPageProps) {
                   : '재건축·재개발 양도소득세, 부동산 상속·증여, 사업자 세무 실무에서 의사결정 전에 반드시 확인해야 할 핵심 기준을 매거진 형태로 정리합니다.'}
               </p>
             </div>
-
-            <a
-              href={SITE_CONFIG.blogUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white border border-stone-200 rounded-lg text-xs font-semibold text-stone-700 hover:text-[#142d54] hover:border-stone-300 transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
-            >
-              네이버 블로그 바로가기
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </div>
         </header>
 
@@ -184,7 +173,7 @@ export default function ColumnsPage({ activeCategory }: ColumnsPageProps) {
                   현재 {activeCategory.name} 카테고리에 발행된 칼럼을 준비 중입니다.
                 </p>
                 <p className="text-xs sm:text-sm text-stone-600 font-light">
-                  전체 세무 칼럼 목록이나 네이버 블로그에서 다른 실무 글을 확인하실 수 있습니다.
+                  전체 세무 칼럼 목록에서 다른 실무 글을 확인하실 수 있습니다.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <a
@@ -192,15 +181,6 @@ export default function ColumnsPage({ activeCategory }: ColumnsPageProps) {
                     className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#142d54] text-white text-xs font-semibold rounded-lg hover:bg-[#1f3f70] transition-colors"
                   >
                     전체 칼럼 보기
-                  </a>
-                  <a
-                    href={SITE_CONFIG.blogUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-stone-300 text-stone-800 text-xs font-semibold rounded-lg hover:bg-stone-100 transition-colors"
-                  >
-                    네이버 블로그
-                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>

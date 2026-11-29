@@ -1,7 +1,6 @@
 import React from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COLUMNS, getFeaturedColumns } from '../data/columns';
-import { SITE_CONFIG } from '../data/siteConfig';
 
 export default function ColumnsPreview() {
   const featured = getFeaturedColumns();
@@ -22,15 +21,6 @@ export default function ColumnsPreview() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <a
-              href={SITE_CONFIG.blogUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-stone-600 hover:text-stone-900 whitespace-nowrap"
-            >
-              네이버 블로그
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
             <a
               href="/columns/"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#142d54] hover:underline whitespace-nowrap"

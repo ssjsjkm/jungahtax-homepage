@@ -29,28 +29,20 @@ export default function Footer() {
             <a href="/" className="hover:text-white transition-colors">
               홈
             </a>
-            <a href="/#practice" className="hover:text-white transition-colors">
+            <a href="/#practice-areas" className="hover:text-white transition-colors">
               업무분야
             </a>
+            <a href="/#contact" className="hover:text-white transition-colors">
+              상담문의
+            </a>
             <a href="/#about" className="hover:text-white transition-colors">
-              세무사 소개
-            </a>
-            <a href="/#process" className="hover:text-white transition-colors">
-              상담 절차
-            </a>
-            <a href="/columns/" className="hover:text-white transition-colors">
-              칼럼
-            </a>
-            <a
-              href={SITE_CONFIG.blogUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              네이버 블로그
+              세무사소개
             </a>
             <a href="/#location" className="hover:text-white transition-colors">
               오시는 길
+            </a>
+            <a href="/columns/" className="hover:text-white transition-colors">
+              칼럼
             </a>
           </nav>
         </div>

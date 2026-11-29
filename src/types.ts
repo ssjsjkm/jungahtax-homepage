@@ -51,6 +51,7 @@ export interface WorkQuestion {
 }
 
 export interface SituationItem {
+  number?: string;
   title: string;
   description: string;
 }
@@ -58,6 +59,7 @@ export interface SituationItem {
 export interface PracticeCard {
   number: string;
   title: string;
+  fee?: string;
   description: string;
 }
 
@@ -74,6 +76,8 @@ export interface WebsiteData {
   heroDescription?: string;
   expertise?: ExpertiseItem[];
   processes?: ServiceProcessItem[];
+  workHeading?: string;
+  workIntro?: string[];
   workQuestions: WorkQuestion[];
   workClosing: string;
   situations: SituationItem[];
@@ -81,6 +85,7 @@ export interface WebsiteData {
   regionsCovered: string[];
   regionsNote: string;
   propertyTypes: { title: string; description: string }[];
+  propertySummary?: string[];
   otherServices: OtherServiceItem[];
   theme?: {
     fontFamily?: 'sans' | 'serif' | 'mono';
@@ -119,7 +124,6 @@ export interface ColumnArticle {
   htmlContent: string;
   faqs: FaqItem[];
   keyTakeaways: string[];
-  originalUrl?: string;
 }
 
 export type PageRoute =

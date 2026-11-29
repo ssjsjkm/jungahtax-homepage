@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Menu, X } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteConfig';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   currentPath: string;
@@ -12,18 +11,11 @@ export default function Navbar({ currentPath }: NavbarProps) {
   const isColumnsActive = currentPath.startsWith('/columns');
 
   const menuItems = [
-    { id: 'home', label: '홈', href: '/', active: currentPath === '/', external: false },
-    { id: 'practice', label: '업무분야', href: '/#practice', active: false, external: false },
-    { id: 'about', label: '세무사 소개', href: '/#about', active: false, external: false },
-    { id: 'process', label: '상담 절차', href: '/#process', active: false, external: false },
-    { id: 'columns', label: '칼럼', href: '/columns/', active: isColumnsActive, external: false },
-    {
-      id: 'naver-blog',
-      label: '네이버 블로그',
-      href: SITE_CONFIG.blogUrl,
-      active: false,
-      external: true,
-    },
+    { id: 'home', label: '홈', href: '/', active: currentPath === '/' },
+    { id: 'practice-areas', label: '업무분야', href: '/#practice-areas', active: false },
+    { id: 'contact', label: '상담문의', href: '/#contact', active: false },
+    { id: 'about', label: '세무사소개', href: '/#about', active: false },
+    { id: 'columns', label: '칼럼', href: '/columns/', active: isColumnsActive },
   ];
 
   return (
@@ -43,16 +35,13 @@ export default function Navbar({ currentPath }: NavbarProps) {
                 key={item.id}
                 href={item.href}
                 id={`nav-${item.id}`}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-                className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200 whitespace-nowrap shrink-0 ${
                   item.active
                     ? 'text-[#142d54] bg-stone-200/70 font-semibold'
                     : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
                 }`}
               >
                 {item.label}
-                {item.external && <ExternalLink className="h-3 w-3 text-stone-400" />}
               </a>
             ))}
           </nav>
@@ -79,17 +68,14 @@ export default function Navbar({ currentPath }: NavbarProps) {
               <a
                 key={item.id}
                 href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center justify-between w-full text-left px-4 py-3 rounded-md text-base font-medium transition-colors ${
+                className={`block w-full text-left px-4 py-3 rounded-md text-base font-medium transition-colors ${
                   item.active
                     ? 'text-[#142d54] bg-stone-200/70 font-semibold'
                     : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
                 }`}
               >
-                <span>{item.label}</span>
-                {item.external && <ExternalLink className="h-4 w-4 text-stone-400" />}
+                {item.label}
               </a>
             ))}
           </div>

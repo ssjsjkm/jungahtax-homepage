@@ -9,10 +9,8 @@ export const SITE_CONFIG = {
   representativeRole: "대표 세무사",
   phone: "02-501-3017",
   phoneHref: "tel:02-501-3017",
-  // TODO: 실제 카카오톡 채널 주소로 교체하세요 (예: https://pf.kakao.com/_xxxxxx)
-  kakaoChannelUrl: "https://pf.kakao.com/",
-  blogUrl: "https://blog.jungahtax.com",
   email: "sjkim@jungahtax.com",
+  emailHref: "mailto:sjkim@jungahtax.com",
   address: "서울시 강남구 테헤란로 151, 902호 (역삼동, 역삼하이츠빌딩)",
   naverMapUrl:
     "https://map.naver.com/?query=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C%20151",

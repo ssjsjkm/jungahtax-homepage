@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ExternalLink, MessageCircle, Phone } from 'lucide-react';
+import { ArrowLeft, Mail, Phone } from 'lucide-react';
 import { getRelatedColumns } from '../data/columns';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { ColumnArticle } from '../types';
@@ -154,20 +154,6 @@ export default function ColumnDetailPage({ article }: ColumnDetailPageProps) {
             <p className="text-xs text-stone-500 leading-relaxed">
               ※ 본 칼럼은 일반적인 세법 이해를 돕기 위해 작성되었으며, 개별 사안의 사실관계 및 세법 개정 여부에 따라 적용 결과가 달라질 수 있습니다. 구체적인 신고 및 의사결정 전 대표 세무사와의 사전 검토를 권장합니다.
             </p>
-
-            {article.originalUrl && (
-              <div>
-                <a
-                  href={article.originalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-[#142d54] underline underline-offset-4"
-                >
-                  네이버 블로그 원문 참고하기
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            )}
           </footer>
         </article>
 
@@ -189,20 +175,18 @@ export default function ColumnDetailPage({ article }: ColumnDetailPageProps) {
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <a
-              href={SITE_CONFIG.kakaoChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white text-[#142d54] text-xs sm:text-sm font-semibold rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
-            >
-              <MessageCircle className="h-4 w-4" />
-              상담 신청
-            </a>
-            <a
               href={SITE_CONFIG.phoneHref}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-white/35 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white text-[#142d54] text-xs sm:text-sm font-semibold rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0 tabular-nums"
             >
               <Phone className="h-4 w-4" />
               {SITE_CONFIG.phone}
+            </a>
+            <a
+              href={SITE_CONFIG.emailHref}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-white/35 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Mail className="h-4 w-4" />
+              이메일 문의
             </a>
           </div>
         </section>

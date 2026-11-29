@@ -1,7 +1,6 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import HowWeWork from './components/HowWeWork';
 import PracticeSections from './components/PracticeSections';
 import Representative from './components/Representative';
 import ConsultationProcess from './components/ConsultationProcess';
@@ -32,34 +31,26 @@ export default function App({ pathname }: AppProps) {
               heroTitle={websiteData.heroTitle}
               heroDescription={websiteData.heroDescription}
             />
-            {/* ② 어떻게 일하나요 */}
-            <HowWeWork
-              questions={websiteData.workQuestions}
-              closing={websiteData.workClosing}
-            />
-            {/* ③ 이런 상황에 찾아오십니다 / ④ 맡고 있는 일 / ⑤ 맡아온 구역과 부동산 유형 / ⑥ 그 밖에 하는 일 */}
+            {/* ② 이런 문제를 다룹니다 / ③ 주요 세무 서비스 / ④ 주요 수행 지역 및 취급 부동산 */}
             <PracticeSections
               situations={websiteData.situations}
               practiceCards={websiteData.practiceCards}
               regionsCovered={websiteData.regionsCovered}
               regionsNote={websiteData.regionsNote}
               propertyTypes={websiteData.propertyTypes}
-              otherServices={websiteData.otherServices}
+              propertySummary={websiteData.propertySummary}
             />
-            {/* ⑧ 세무사 소개 */}
-            <Representative
-              representative={websiteData.representative}
-              principles={websiteData.homePrinciples}
-            />
-            {/* ⑨ 상담 절차 (상속·증여·양도 사전 시뮬레이션 보고서) */}
-            <ConsultationProcess service={websiteData.services[0]} />
+            {/* ⑤ 상담 문의 */}
+            <ConsultationProcess />
+            {/* ⑥ 세무사 소개 */}
+            <Representative representative={websiteData.representative} />
             {/* 오시는 길 */}
             <LocationSection
               address={websiteData.representative.address}
               phone={websiteData.representative.phone}
               email={websiteData.representative.email}
             />
-            {/* ⑩ 칼럼 */}
+            {/* 칼럼 */}
             <ColumnsPreview />
           </>
         );

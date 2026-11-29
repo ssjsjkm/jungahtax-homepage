@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 interface HeroProps {
@@ -9,9 +9,10 @@ interface HeroProps {
 
 export default function Hero({ heroTitle, heroDescription }: HeroProps) {
   const displayTitle =
-    heroTitle || '재건축·재개발 부동산,\n내놓기 전에 세금부터 확인하세요.';
+    heroTitle || '세금의 차이를 만드는 것,\n부동산을 이해하는 깊이입니다.';
   const displayDescription =
-    heroDescription || '정비사업 양도세를 중심으로 부동산 양도·상속·증여를 다룹니다.';
+    heroDescription ||
+    '부동산 취득부터 보유, 양도, 상속·증여까지.\n부동산의 권리관계와 거래 구조를 이해하고, 고객의 상황과 계획에 맞는 세금의 방향을 제시합니다.';
 
   return (
     <section
@@ -29,26 +30,24 @@ export default function Hero({ heroTitle, heroDescription }: HeroProps) {
           {displayTitle}
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base sm:text-lg text-stone-200 leading-relaxed font-sans font-normal">
+        <p className="mt-6 max-w-2xl text-base sm:text-lg text-stone-200 leading-relaxed font-sans font-normal whitespace-pre-line">
           {displayDescription}
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <a
-            href={SITE_CONFIG.kakaoChannelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#142d54] text-sm font-semibold rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
-          >
-            <MessageCircle className="h-4 w-4" />
-            상담 신청
-          </a>
-          <a
             href={SITE_CONFIG.phoneHref}
-            className="inline-flex items-center gap-2 px-6 py-3 border border-white/35 text-white text-sm font-medium rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#142d54] text-sm font-semibold rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0 tabular-nums"
           >
             <Phone className="h-4 w-4" />
             전화 {SITE_CONFIG.phone}
+          </a>
+          <a
+            href={SITE_CONFIG.emailHref}
+            className="inline-flex items-center gap-2 px-6 py-3 border border-white/35 text-white text-sm font-medium rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Mail className="h-4 w-4" />
+            이메일 문의
           </a>
         </div>
       </div>

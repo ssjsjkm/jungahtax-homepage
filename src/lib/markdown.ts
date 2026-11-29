@@ -19,7 +19,6 @@ interface RawFrontmatter {
   seoDescription?: string;
   featured?: boolean;
   readingTime?: string;
-  originalUrl?: string;
   keyTakeaways?: string[];
   faq?: FaqItem[];
 }
@@ -223,6 +222,5 @@ export function parseColumnMarkdown(raw: string, filePath: string): ColumnArticl
     htmlContent,
     faqs: renderedFaqs,
     keyTakeaways: Array.isArray(data.keyTakeaways) ? data.keyTakeaways.map(String) : [],
-    originalUrl: data.originalUrl ? String(data.originalUrl).trim() : undefined,
   };
 }

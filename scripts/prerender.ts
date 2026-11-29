@@ -159,7 +159,6 @@ Sitemap: ${baseUrl}/sitemap.xml
 - 전화번호: ${SITE_CONFIG.phone}
 - 이메일: ${SITE_CONFIG.email}
 - 주소: ${SITE_CONFIG.address}
-- 네이버 블로그(별도 채널): ${SITE_CONFIG.blogUrl}
 - RSS 피드: ${baseUrl}/rss.xml
 - 사이트맵: ${baseUrl}/sitemap.xml
 
