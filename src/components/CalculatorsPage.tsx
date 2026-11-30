@@ -18,10 +18,6 @@ export default function CalculatorsPage() {
             세금 계산기
           </h1>
           <div className="h-0.5 w-10 bg-stone-800 mt-4" />
-          <p className="mt-4 text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
-            김소정 대표 세무사가 실무에서 쓰는 계산 방식을 그대로 옮긴 계산기입니다. 결과와 함께
-            단계별 계산 과정을 보여 드립니다.
-          </p>
         </header>
 
         <section aria-label="계산기 목록" className="grid grid-cols-1 md:grid-cols-2 gap-6">

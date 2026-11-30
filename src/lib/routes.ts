@@ -387,8 +387,8 @@ export function getPageMetadata(route: PageRoute) {
   if (route.type === 'calculator-detail') {
     const { calculator } = route;
     const url = `${baseUrl}/calculators/${calculator.slug}/`;
-    const title = `${calculator.title} | ${SITE_CONFIG.siteName}`;
-    const description = `${calculator.description} (${calculator.basis})`;
+    const title = calculator.seoTitle || `${calculator.title} | ${SITE_CONFIG.siteName}`;
+    const description = calculator.seoDescription || `${calculator.description} (${calculator.basis})`;
     const jsonLd = [
       {
         '@context': 'https://schema.org',

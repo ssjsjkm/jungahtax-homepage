@@ -803,7 +803,7 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
               2,500만 원)는 2026년 세제개편안 내용을 기준으로 반영했습니다.
             </li>
             <li>
-              다주택자 중과세율, 단기 보유 세율, 대체주택 특례, 공동명의 지분 계산, 감면 등은
+              대지지분 증가, 상가조합원, 다주택자 중과세율, 단기 보유 세율, 지분 계산, 감면 등은
               반영하지 않습니다.
             </li>
             <li>

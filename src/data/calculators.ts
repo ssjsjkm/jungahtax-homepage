@@ -11,6 +11,9 @@ export interface CalculatorMeta {
   basis: string;
   /** 마지막 수정일 (사이트맵용) */
   updatedAt: string;
+  /** 검색 결과에 보이는 제목·설명 (없으면 title·description 사용) */
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export const CALCULATORS: CalculatorMeta[] = [
@@ -22,6 +25,9 @@ export const CALCULATORS: CalculatorMeta[] = [
       '원조합원이 종전주택, 조합원입주권, 준공 후 신축주택을 양도할 때의 양도소득세를 단계별로 계산합니다. 1세대 1주택 비과세 적용 여부를 선택할 수 있습니다.',
     basis: '2027년 12월 31일 이전 양도분 기준',
     updatedAt: '2026-11-30',
+    seoTitle: '재건축 양도세 계산기 · 재개발 양도세 계산기 | 세무회계 정아',
+    seoDescription:
+      '재건축 양도세 계산기, 재개발 양도세 계산기. 원조합원의 종전주택·조합원입주권·준공 후 신축주택 양도소득세를 단계별로 계산합니다. 1세대 1주택 비과세 적용 여부 선택, 2027년 12월 31일 이전 양도분 기준.',
   },
 ];
 
