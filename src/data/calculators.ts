@@ -1,0 +1,30 @@
+/**
+ * 세금 계산기 목록
+ * 새 계산기를 추가할 때 여기에 한 항목을 더하고, App.tsx 에 화면을 연결합니다.
+ */
+export interface CalculatorMeta {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+  /** 적용 기준 (목록 카드에 표시) */
+  basis: string;
+  /** 마지막 수정일 (사이트맵용) */
+  updatedAt: string;
+}
+
+export const CALCULATORS: CalculatorMeta[] = [
+  {
+    slug: 'reconstruction-capital-gains-tax',
+    title: '재건축·재개발 양도소득세 계산기',
+    shortTitle: '재건축·재개발 양도세',
+    description:
+      '원조합원이 종전주택, 조합원입주권, 준공 후 신축주택을 양도할 때의 양도소득세를 단계별로 계산합니다. 1세대 1주택 비과세 적용 여부를 선택할 수 있습니다.',
+    basis: '2027년 12월 31일 이전 양도분 기준',
+    updatedAt: '2026-11-30',
+  },
+];
+
+export function getCalculatorBySlug(slug: string): CalculatorMeta | undefined {
+  return CALCULATORS.find((calc) => calc.slug === slug);
+}

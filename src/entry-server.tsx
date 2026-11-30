@@ -1,6 +1,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
+import { CALCULATORS } from './data/calculators';
 import { COLUMN_CATEGORIES } from './data/categories';
 import { COLUMNS } from './data/columns';
 import { buildHeadTags, getAllStaticRoutes, resolveRoute } from './lib/routes';
@@ -22,5 +23,6 @@ export function getPrerenderData() {
     routes: getAllStaticRoutes(),
     columns: COLUMNS,
     categories: COLUMN_CATEGORIES,
+    calculators: CALCULATORS,
   };
 }

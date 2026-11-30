@@ -8,6 +8,8 @@ import LocationSection from './components/LocationSection';
 import ColumnsPreview from './components/ColumnsPreview';
 import ColumnsPage from './components/ColumnsPage';
 import ColumnDetailPage from './components/ColumnDetailPage';
+import CalculatorsPage from './components/CalculatorsPage';
+import ReconstructionCgtCalculator from './components/ReconstructionCgtCalculator';
 import NotFoundPage from './components/NotFoundPage';
 import Footer from './components/Footer';
 import { DEFAULT_WEBSITE_DATA } from './data/defaultData';
@@ -60,6 +62,14 @@ export default function App({ pathname }: AppProps) {
         return <ColumnsPage activeCategory={route.category} />;
       case 'column-detail':
         return <ColumnDetailPage article={route.article} />;
+      case 'calculators':
+        return <CalculatorsPage />;
+      case 'calculator-detail':
+        // 계산기를 추가하면 slug 별로 화면을 연결합니다.
+        if (route.calculator.slug === 'reconstruction-capital-gains-tax') {
+          return <ReconstructionCgtCalculator calculator={route.calculator} />;
+        }
+        return <NotFoundPage />;
       default:
         return <NotFoundPage />;
     }

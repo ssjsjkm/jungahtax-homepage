@@ -12,6 +12,27 @@ html {
   background-color: #f5f5f4; /* stone-50 */
 }
 
+/* 한글 줄바꿈: 단어 중간에서 끊기지 않고 띄어쓰기 단위로 줄을 바꿉니다.
+   띄어쓰기 없는 긴 문자열(URL 등)만 예외로 중간에서 끊습니다. */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한두 글자만 남지 않게 */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
 /* Custom scrollbar styling to fit the premium stone aesthetic */
 ::-webkit-scrollbar {
   width: 8px;

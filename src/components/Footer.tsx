@@ -44,6 +44,9 @@ export default function Footer() {
             <a href="/columns/" className="hover:text-white transition-colors">
               칼럼
             </a>
+            <a href="/calculators/" className="hover:text-white transition-colors">
+              계산기
+            </a>
           </nav>
         </div>
 

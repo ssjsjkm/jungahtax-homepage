@@ -3,6 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DEFAULT_WEBSITE_DATA } from '../src/data/defaultData';
 import { SITE_CONFIG } from '../src/data/siteConfig';
+import { CalculatorMeta } from '../src/data/calculators';
 import { CategoryMeta, ColumnArticle } from '../src/types';
 
 const ROOT_DIR = process.cwd();
@@ -38,10 +39,11 @@ async function prerender() {
       routes: string[];
       columns: ColumnArticle[];
       categories: CategoryMeta[];
+      calculators: CalculatorMeta[];
     };
   };
 
-  const { routes, columns, categories } = getPrerenderData();
+  const { routes, columns, categories, calculators } = getPrerenderData();
 
   for (const routePath of routes) {
     const { html, head } = render(routePath);
@@ -93,6 +95,12 @@ async function prerender() {
       loc: `${baseUrl}/columns/${col.slug}/`,
       lastmod: col.updatedAt || col.publishedAt,
       priority: '0.8',
+    })),
+    { loc: `${baseUrl}/calculators/`, lastmod: calculators[0]?.updatedAt || latestArticleDate, priority: '0.9' },
+    ...calculators.map((calc) => ({
+      loc: `${baseUrl}/calculators/${calc.slug}/`,
+      lastmod: calc.updatedAt,
+      priority: '0.9',
     })),
   ];
 
@@ -165,6 +173,10 @@ Sitemap: ${baseUrl}/sitemap.xml
 ## 주요 페이지
 - [홈](${baseUrl}/): 정비사업 양도세 5가지 질문, 상담 사례, 수행 구역 및 부동산 유형, 세무사 소개, 상담 절차, 오시는 길
 - [세무 칼럼 매거진](${baseUrl}/columns/): 세무회계 정아의 부동산·세금 칼럼 목록
+- [세금 계산기](${baseUrl}/calculators/): 김소정 세무사가 설계한 부동산 세금 계산기 모음
+
+## 세금 계산기
+${calculators.map((calc) => `- [${calc.title}](${baseUrl}/calculators/${calc.slug}/) [${calc.basis}]: ${calc.description}`).join('\n')}
 
 ## 칼럼 카테고리
 ${categories.map((cat) => `- [${cat.name}](${baseUrl}/columns/category/${cat.slug}/): ${cat.description}`).join('\n')}

@@ -1,6 +1,7 @@
 import React from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
+import EmailLink from './EmailLink';
 
 interface HeroProps {
   heroTitle?: string;
@@ -42,13 +43,7 @@ export default function Hero({ heroTitle, heroDescription }: HeroProps) {
             <Phone className="h-4 w-4" />
             전화 {SITE_CONFIG.phone}
           </a>
-          <a
-            href={SITE_CONFIG.emailHref}
-            className="inline-flex items-center gap-2 px-6 py-3 border border-white/35 text-white text-sm font-medium rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0"
-          >
-            <Mail className="h-4 w-4" />
-            이메일 문의
-          </a>
+          <EmailLink className="inline-flex items-center gap-2 px-6 py-3 border border-white/35 text-white text-sm font-medium rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0" />
         </div>
       </div>
     </section>

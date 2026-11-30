@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Mail, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Phone } from 'lucide-react';
 import { getRelatedColumns } from '../data/columns';
 import { SITE_CONFIG } from '../data/siteConfig';
+import EmailLink from './EmailLink';
 import { ColumnArticle } from '../types';
 
 interface ColumnDetailPageProps {
@@ -148,13 +149,7 @@ export default function ColumnDetailPage({ article }: ColumnDetailPageProps) {
               <Phone className="h-4 w-4" />
               {SITE_CONFIG.phone}
             </a>
-            <a
-              href={SITE_CONFIG.emailHref}
-              className="inline-flex items-center gap-2 px-5 py-3 border border-stone-400 text-black text-sm font-medium rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
-            >
-              <Mail className="h-4 w-4" />
-              이메일 문의
-            </a>
+            <EmailLink className="inline-flex items-center gap-2 px-5 py-3 border border-stone-400 text-black text-sm font-medium rounded-md hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0" />
           </div>
         </section>
       </div>

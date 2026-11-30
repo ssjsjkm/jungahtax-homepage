@@ -9,6 +9,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const isColumnsActive = currentPath.startsWith('/columns');
+  const isCalculatorsActive = currentPath.startsWith('/calculators');
 
   const menuItems = [
     { id: 'home', label: '홈', href: '/', active: currentPath === '/' },
@@ -16,6 +17,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
     { id: 'contact', label: '상담문의', href: '/#contact', active: false },
     { id: 'about', label: '세무사소개', href: '/#about', active: false },
     { id: 'columns', label: '칼럼', href: '/columns/', active: isColumnsActive },
+    { id: 'calculators', label: '계산기', href: '/calculators/', active: isCalculatorsActive },
   ];
 
   return (

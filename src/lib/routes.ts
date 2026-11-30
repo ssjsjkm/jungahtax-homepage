@@ -1,4 +1,5 @@
 import { COLUMN_CATEGORIES, getCategoryBySlug } from '../data/categories';
+import { CALCULATORS, getCalculatorBySlug } from '../data/calculators';
 import { COLUMNS, getColumnBySlug, getColumnsByCategorySlug } from '../data/columns';
 import { DEFAULT_WEBSITE_DATA } from '../data/defaultData';
 import { SITE_CONFIG } from '../data/siteConfig';
@@ -22,6 +23,23 @@ export function resolveRoute(rawUrl: string): PageRoute {
 
   if (pathname === '/columns/') {
     return { type: 'columns', pathname: '/columns/' };
+  }
+
+  if (pathname === '/calculators/') {
+    return { type: 'calculators', pathname: '/calculators/' };
+  }
+
+  if (pathname.startsWith('/calculators/')) {
+    const calcSlug = pathname.slice('/calculators/'.length, -1);
+    const calculator = calcSlug && !calcSlug.includes('/') ? getCalculatorBySlug(calcSlug) : undefined;
+    if (calculator) {
+      return {
+        type: 'calculator-detail',
+        pathname: `/calculators/${calculator.slug}/`,
+        calculator,
+      };
+    }
+    return { type: 'not-found', pathname };
   }
 
   if (pathname.startsWith('/columns/category/')) {
@@ -68,6 +86,8 @@ export function getAllStaticRoutes(): string[] {
     '/columns/',
     ...COLUMN_CATEGORIES.map((cat) => `/columns/category/${cat.slug}/`),
     ...COLUMNS.map((col) => `/columns/${col.slug}/`),
+    '/calculators/',
+    ...CALCULATORS.map((calc) => `/calculators/${calc.slug}/`),
   ];
 }
 
@@ -316,6 +336,100 @@ export function getPageMetadata(route: PageRoute) {
       ogType: 'article',
       publishedAt: article.publishedAt,
       updatedAt: article.updatedAt,
+      robots: 'index, follow',
+      jsonLd,
+    };
+  }
+
+  if (route.type === 'calculators') {
+    const url = `${baseUrl}/calculators/`;
+    const title = `세금 계산기 | ${SITE_CONFIG.siteName}`;
+    const description =
+      '세무회계 정아 김소정 대표 세무사가 직접 설계한 부동산 세금 계산기 모음입니다. 재건축·재개발 양도소득세를 단계별 계산 과정과 함께 확인할 수 있습니다.';
+    const jsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url,
+        inLanguage: 'ko-KR',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: CALCULATORS.map((calc, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${baseUrl}/calculators/${calc.slug}/`,
+            name: calc.title,
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: '세금 계산기', item: url },
+        ],
+      },
+    ];
+    return {
+      title,
+      description,
+      url,
+      image: defaultOgImageUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd,
+    };
+  }
+
+  if (route.type === 'calculator-detail') {
+    const { calculator } = route;
+    const url = `${baseUrl}/calculators/${calculator.slug}/`;
+    const title = `${calculator.title} | ${SITE_CONFIG.siteName}`;
+    const description = `${calculator.description} (${calculator.basis})`;
+    const jsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: calculator.title,
+        description,
+        url,
+        inLanguage: 'ko-KR',
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'All',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+        dateModified: calculator.updatedAt,
+        author: {
+          '@type': 'Person',
+          name: SITE_CONFIG.representativeName,
+          jobTitle: SITE_CONFIG.representativeRole,
+          worksFor: { '@type': 'Organization', name: SITE_CONFIG.siteName },
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.siteName,
+          url: `${baseUrl}/`,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: '세금 계산기', item: `${baseUrl}/calculators/` },
+          { '@type': 'ListItem', position: 3, name: calculator.title, item: url },
+        ],
+      },
+    ];
+    return {
+      title,
+      description,
+      url,
+      image: defaultOgImageUrl,
+      ogType: 'website',
+      updatedAt: calculator.updatedAt,
       robots: 'index, follow',
       jsonLd,
     };

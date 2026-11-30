@@ -1,0 +1,772 @@
+[
+  {
+    "name": "엑셀 원본 예시 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 2145000000,
+      "longTermDeduction": 1110352941.17647,
+      "basicDeduction": 2500000,
+      "taxBase": 275088235.294117,
+      "incomeTax": 84593529.4117646,
+      "totalTax": 93052882.3529411,
+      "netCash": 3291947117.64706
+    }
+  },
+  {
+    "name": "엑셀 원본 예시 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000
+    },
+    "expected": {
+      "totalGain": 1725000000,
+      "longTermDeduction": 652235294.117647,
+      "basicDeduction": 2500000,
+      "taxBase": 461441176.470588,
+      "incomeTax": 158636470.588235,
+      "totalTax": 174500117.647059,
+      "netCash": 2790499882.35294
+    }
+  },
+  {
+    "name": "엑셀 원본 예시 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "newHouse",
+      "transferDate": "2033-06-30",
+      "transferPrice": 4500000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 2807568000,
+      "longTermDeduction": 1536105655.23288,
+      "basicDeduction": 2500000,
+      "taxBase": 520277544.767123,
+      "incomeTax": 182576568.802192,
+      "totalTax": 200834225.682411,
+      "netCash": 3846733774.31759
+    }
+  },
+  {
+    "name": "양도가액 12억 이하 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 1100000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 545000000,
+      "longTermDeduction": 0,
+      "basicDeduction": 25000000,
+      "taxBase": 0,
+      "incomeTax": 0,
+      "totalTax": 0,
+      "netCash": 1085000000
+    }
+  },
+  {
+    "name": "양도가액 12억 이하 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 1150000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 800000000,
+      "paidContribution": 100000000
+    },
+    "expected": {
+      "totalGain": 495000000,
+      "longTermDeduction": 0,
+      "basicDeduction": 25000000,
+      "taxBase": 0,
+      "incomeTax": 0,
+      "totalTax": 0,
+      "netCash": 1035000000
+    }
+  },
+  {
+    "name": "양도가액 12억 이하 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "newHouse",
+      "transferDate": "2033-06-30",
+      "transferPrice": 1200000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 800000000,
+      "paidContribution": 100000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 527568000,
+      "longTermDeduction": 0,
+      "basicDeduction": 25000000,
+      "taxBase": 0,
+      "incomeTax": 0,
+      "totalTax": 0,
+      "netCash": 1067568000
+    }
+  },
+  {
+    "name": "거주 2.5년 특례 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 2.5,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 2145000000,
+      "longTermDeduction": 666211764.705882,
+      "basicDeduction": 2500000,
+      "taxBase": 719229411.764706,
+      "incomeTax": 266136352.941176,
+      "totalTax": 292749988.235294,
+      "netCash": 3092250011.76471
+    }
+  },
+  {
+    "name": "거주 2.5년 특례 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 2.5,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000
+    },
+    "expected": {
+      "totalGain": 1725000000,
+      "longTermDeduction": 391341176.470588,
+      "basicDeduction": 2500000,
+      "taxBase": 722335294.117647,
+      "incomeTax": 267440823.529412,
+      "totalTax": 294184905.882353,
+      "netCash": 2670815094.11765
+    }
+  },
+  {
+    "name": "거주 2.5년 특례 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 2.5,
+      "scenario": "newHouse",
+      "transferDate": "2033-06-30",
+      "transferPrice": 4500000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 2807568000,
+      "longTermDeduction": 929498751.123288,
+      "basicDeduction": 2500000,
+      "taxBase": 1126884448.87671,
+      "incomeTax": 441158001.99452,
+      "totalTax": 485273802.193972,
+      "netCash": 3562294197.80603
+    }
+  },
+  {
+    "name": "거주 1년 (표1) — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 1,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 2145000000,
+      "longTermDeduction": 277588235.294118,
+      "basicDeduction": 2500000,
+      "taxBase": 1107852941.17647,
+      "incomeTax": 432593823.529412,
+      "totalTax": 475853205.882353,
+      "netCash": 2909146794.11765
+    }
+  },
+  {
+    "name": "거주 1년 (표1) — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 1,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000
+    },
+    "expected": {
+      "totalGain": 1725000000,
+      "longTermDeduction": 163058823.529412,
+      "basicDeduction": 2500000,
+      "taxBase": 950617647.058824,
+      "incomeTax": 363319411.764706,
+      "totalTax": 399651352.941177,
+      "netCash": 2565348647.05882
+    }
+  },
+  {
+    "name": "거주 1년 (표1) — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 1,
+      "scenario": "newHouse",
+      "transferDate": "2033-06-30",
+      "transferPrice": 4500000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 2807568000,
+      "longTermDeduction": 588282367.561644,
+      "basicDeduction": 2500000,
+      "taxBase": 1468100832.43836,
+      "incomeTax": 594705374.59726,
+      "totalTax": 654175912.056986,
+      "netCash": 3393392087.94301
+    }
+  },
+  {
+    "name": "거주 12년·30억 이하 (확대 기본공제) — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2009-04-20",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 12,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 2500000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 1245000000,
+      "longTermDeduction": 517920000,
+      "basicDeduction": 25000000,
+      "taxBase": 104480000,
+      "incomeTax": 21128000,
+      "totalTax": 23240800,
+      "netCash": 2461759200
+    }
+  },
+  {
+    "name": "거주 12년·30억 이하 (확대 기본공제) — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2009-04-20",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 12,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 2600000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2021-03-02",
+      "assessedValue": 1900000000,
+      "paidContribution": 420000000
+    },
+    "expected": {
+      "totalGain": 925000000,
+      "longTermDeduction": 284307692.307692,
+      "basicDeduction": 25000000,
+      "taxBase": 188769230.769231,
+      "incomeTax": 51792307.6923077,
+      "totalTax": 56971538.4615385,
+      "netCash": 2108028461.53846
+    }
+  },
+  {
+    "name": "거주 12년·30억 이하 (확대 기본공제) — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2009-04-20",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 12,
+      "scenario": "newHouse",
+      "transferDate": "2027-11-15",
+      "transferPrice": 2900000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2021-03-02",
+      "assessedValue": 1900000000,
+      "paidContribution": 420000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 1207568000,
+      "longTermDeduction": 526793005.08918,
+      "basicDeduction": 25000000,
+      "taxBase": 156091684.565993,
+      "incomeTax": 39374840.1350772,
+      "totalTax": 43312324.148585,
+      "netCash": 2404255675.85142
+    }
+  },
+  {
+    "name": "보유 3년 미만 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2025-03-01",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 1.5,
+      "scenario": "house",
+      "transferDate": "2027-02-10",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 2145000000,
+      "longTermDeduction": 0,
+      "basicDeduction": 2500000,
+      "taxBase": 1385441176.47059,
+      "incomeTax": 557508529.411765,
+      "totalTax": 613259382.352941,
+      "netCash": 2771740617.64706
+    }
+  },
+  {
+    "name": "보유 3년 미만 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2025-03-01",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 1.5,
+      "scenario": "right",
+      "transferDate": "2027-02-10",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2026-09-01",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000
+    },
+    "expected": {
+      "totalGain": 1725000000,
+      "longTermDeduction": 0,
+      "basicDeduction": 2500000,
+      "taxBase": 1113676470.58824,
+      "incomeTax": 435214411.764706,
+      "totalTax": 478735852.941177,
+      "netCash": 2486264147.05882
+    }
+  },
+  {
+    "name": "보유 3년 미만 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2025-03-01",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 1.5,
+      "scenario": "newHouse",
+      "transferDate": "2027-12-01",
+      "transferPrice": 4500000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2026-09-01",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 2807568000,
+      "longTermDeduction": 0,
+      "basicDeduction": 2500000,
+      "taxBase": 2056383200,
+      "incomeTax": 859432440,
+      "totalTax": 945375684,
+      "netCash": 3102192316
+    }
+  },
+  {
+    "name": "입주권 인가 후 차익 음수 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 2145000000,
+      "longTermDeduction": 1110352941.17647,
+      "basicDeduction": 2500000,
+      "taxBase": 275088235.294117,
+      "incomeTax": 84593529.4117646,
+      "totalTax": 93052882.3529411,
+      "netCash": 3291947117.64706
+    }
+  },
+  {
+    "name": "입주권 인가 후 차익 음수 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 2800000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000
+    },
+    "expected": {
+      "totalGain": 1125000000,
+      "longTermDeduction": 514285714.285714,
+      "basicDeduction": 25000000,
+      "taxBase": 103571428.571429,
+      "incomeTax": 20810000,
+      "totalTax": 22891000,
+      "netCash": 2342109000
+    }
+  },
+  {
+    "name": "입주권 인가 후 차익 음수 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2016-08-11",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 10,
+      "scenario": "newHouse",
+      "transferDate": "2033-06-30",
+      "transferPrice": 2850000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2027-01-10",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 1157568000,
+      "longTermDeduction": 542960634.46287,
+      "basicDeduction": 25000000,
+      "taxBase": 102210312.905552,
+      "incomeTax": 20333609.516943,
+      "totalTax": 22366970.4686373,
+      "netCash": 2375201029.53136
+    }
+  },
+  {
+    "name": "준공 후 신축 거주 3년 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2010-05-03",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 6,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 2645000000,
+      "longTermDeduction": 1095341176.47059,
+      "basicDeduction": 2500000,
+      "taxBase": 613629411.764706,
+      "incomeTax": 221784352.941176,
+      "totalTax": 243962788.235294,
+      "netCash": 3141037211.76471
+    }
+  },
+  {
+    "name": "준공 후 신축 거주 3년 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2010-05-03",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 6,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 3400000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2019-05-20",
+      "assessedValue": 1500000000,
+      "paidContribution": 350000000
+    },
+    "expected": {
+      "totalGain": 2295000000,
+      "longTermDeduction": 295058823.529412,
+      "basicDeduction": 2500000,
+      "taxBase": 1187441176.47059,
+      "incomeTax": 468408529.411765,
+      "totalTax": 515249382.352941,
+      "netCash": 2519750617.64706
+    }
+  },
+  {
+    "name": "준공 후 신축 거주 3년 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2010-05-03",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 6,
+      "scenario": "newHouse",
+      "transferDate": "2027-10-01",
+      "transferPrice": 3100000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2019-05-20",
+      "assessedValue": 1500000000,
+      "paidContribution": 350000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 1977568000,
+      "longTermDeduction": 875985472.50218,
+      "basicDeduction": 2500000,
+      "taxBase": 333572333.949433,
+      "incomeTax": 107488933.579773,
+      "totalTax": 118237826.937751,
+      "netCash": 2599330173.06225
+    }
+  },
+  {
+    "name": "소액 차익 저세율 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2021-01-15",
+      "acquisitionPrice": 1250000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 4.7,
+      "scenario": "house",
+      "transferDate": "2027-03-03",
+      "transferPrice": 1300000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": -5000000,
+      "longTermDeduction": 0,
+      "basicDeduction": 2500000,
+      "taxBase": 0,
+      "incomeTax": 0,
+      "totalTax": 0,
+      "netCash": 1285000000
+    }
+  },
+  {
+    "name": "소액 차익 저세율 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2021-01-15",
+      "acquisitionPrice": 1250000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 4.7,
+      "scenario": "right",
+      "transferDate": "2027-03-03",
+      "transferPrice": 1700000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2024-06-01",
+      "assessedValue": 1280000000,
+      "paidContribution": 300000000
+    },
+    "expected": {
+      "totalGain": 95000000,
+      "longTermDeduction": 0,
+      "basicDeduction": 2500000,
+      "taxBase": 25441176.4705882,
+      "incomeTax": 2556176.47058824,
+      "totalTax": 2811794.11764706,
+      "netCash": 1382188205.88235
+    }
+  },
+  {
+    "name": "소액 차익 저세율 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2021-01-15",
+      "acquisitionPrice": 1250000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 4.7,
+      "scenario": "newHouse",
+      "transferDate": "2027-09-09",
+      "transferPrice": 1750000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2024-06-01",
+      "assessedValue": 1280000000,
+      "paidContribution": 300000000,
+      "newResidenceYears": 0.5,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 127568000,
+      "longTermDeduction": 14521297.244123,
+      "basicDeduction": 2500000,
+      "taxBase": 23071502.755877,
+      "incomeTax": 2200725.41338155,
+      "totalTax": 2420797.95471971,
+      "netCash": 1415147202.04528
+    }
+  },
+  {
+    "name": "거주 0년 장기보유 — 주택 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2005-02-01",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 0,
+      "scenario": "house",
+      "transferDate": "2027-06-30",
+      "transferPrice": 5200000000,
+      "transferExpenses": 15000000
+    },
+    "expected": {
+      "totalGain": 3945000000,
+      "longTermDeduction": 910384615.384615,
+      "basicDeduction": 2500000,
+      "taxBase": 2121730769.23077,
+      "incomeTax": 888838846.153846,
+      "totalTax": 977722730.769231,
+      "netCash": 4207277269.23077
+    }
+  },
+  {
+    "name": "거주 0년 장기보유 — 입주권 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2005-02-01",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 0,
+      "scenario": "right",
+      "transferDate": "2027-06-30",
+      "transferPrice": 5200000000,
+      "transferExpenses": 15000000,
+      "dispositionDate": "2020-02-01",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000
+    },
+    "expected": {
+      "totalGain": 3525000000,
+      "longTermDeduction": 290769230.769231,
+      "basicDeduction": 2500000,
+      "taxBase": 2418269230.76923,
+      "incomeTax": 1022281153.84615,
+      "totalTax": 1124509269.23077,
+      "netCash": 3640490730.76923
+    }
+  },
+  {
+    "name": "거주 0년 장기보유 — 준공 후 양도",
+    "input": {
+      "exemption": true,
+      "acquisitionDate": "2005-02-01",
+      "acquisitionPrice": 1200000000,
+      "acquisitionExpenses": 40000000,
+      "residenceYears": 0,
+      "scenario": "newHouse",
+      "transferDate": "2027-05-05",
+      "transferPrice": 6100000000,
+      "transferExpenses": 20000000,
+      "dispositionDate": "2020-02-01",
+      "assessedValue": 2500000000,
+      "paidContribution": 420000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 12432000
+    },
+    "expected": {
+      "totalGain": 4407568000,
+      "longTermDeduction": 1003964388.73568,
+      "basicDeduction": 2500000,
+      "taxBase": 2534041053.88727,
+      "incomeTax": 1074378474.24927,
+      "totalTax": 1181816321.6742,
+      "netCash": 4465751678.3258
+    }
+  }
+]

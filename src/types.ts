@@ -94,6 +94,8 @@ export interface WebsiteData {
   };
 }
 
+import type { CalculatorMeta } from './data/calculators';
+
 export interface CategoryMeta {
   slug: string;
   name: string;
@@ -132,4 +134,6 @@ export type PageRoute =
   | { type: 'columns'; pathname: '/columns/' }
   | { type: 'columns-category'; pathname: string; category: CategoryMeta }
   | { type: 'column-detail'; pathname: string; article: ColumnArticle }
+  | { type: 'calculators'; pathname: '/calculators/' }
+  | { type: 'calculator-detail'; pathname: string; calculator: CalculatorMeta }
   | { type: 'not-found'; pathname: string };

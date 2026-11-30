@@ -1,6 +1,7 @@
 import React from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
+import EmailLink from './EmailLink';
 
 export default function ConsultationProcess() {
   return (
@@ -26,13 +27,7 @@ export default function ConsultationProcess() {
               <Phone className="h-4 w-4" />
               전화 {SITE_CONFIG.phone}
             </a>
-            <a
-              href={SITE_CONFIG.emailHref}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-stone-300 text-stone-800 text-xs sm:text-sm font-semibold rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
-            >
-              <Mail className="h-4 w-4" />
-              이메일 문의
-            </a>
+            <EmailLink className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-stone-300 text-stone-800 text-xs sm:text-sm font-semibold rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0" />
           </div>
         </div>
       </div>
