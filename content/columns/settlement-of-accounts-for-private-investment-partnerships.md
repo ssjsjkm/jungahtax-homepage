@@ -9,6 +9,13 @@ status: published
 author: 김소정 세무사
 tags:
   - 개인투자조합
+  - 조합 결산
+  - 개인투자조합 결산
+  - 개인투자조합 기장
+  - 투자조합 세무회계
+  - 개인투자조합 회계처리
+seoTitle: 개인투자조합 결산에서 살펴볼 항목과 그 이유
+seoDescription: 개인투자조합의 결산에서 살펴볼 항목들과 주의해야 하는 이유를 함께 살펴봅니다.
 featured: false
 relatedColumns: []
 ---
