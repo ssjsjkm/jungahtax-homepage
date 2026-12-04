@@ -40,8 +40,65 @@ for (const fixture of fixtures) {
   }
 }
 
+// ── 청산금 세액감면 (엑셀에 없는 부분): 감면 전 세액은 엑셀 값, 감면·농특세·지방세는 산식으로 검증
+const settlementFixtures = fixtures.filter((fixture) => fixture.input.scenario === 'settlement');
+const capInput: CgtInput = {
+  scenario: 'settlement',
+  exemption: false,
+  acquisitionDate: '2010-01-05',
+  acquisitionPrice: 1_000_000_000,
+  acquisitionExpenses: 0,
+  residenceYears: 0,
+  assessedValue: 10_000_000_000,
+  settlementAmount: 6_000_000_000,
+  transferDate: '2027-05-01',
+  transferPrice: 0,
+  transferExpenses: 0,
+};
+const reductionCases: { name: string; input: CgtInput; baseTax: number }[] = [
+  ...settlementFixtures.map((fixture) => ({
+    name: `${fixture.name} · 감면 10%`,
+    input: { ...fixture.input, reductionApplied: true, reductionRate: 0.1 },
+    baseTax: fixture.expected.incomeTax as number,
+  })),
+  {
+    name: '감면 한도 2억 원 적용 (감면율 40%)',
+    input: { ...capInput, reductionApplied: true, reductionRate: 0.4 },
+    baseTax: calculateCgt(capInput).incomeTax,
+  },
+];
+let reductionChecked = 0;
+for (const testCase of reductionCases) {
+  const result = calculateCgt(testCase.input);
+  const rate = testCase.input.reductionRate || 0;
+  const expectedReduction = Math.min(testCase.baseTax * rate, 200_000_000);
+  const expectedTotal =
+    (testCase.baseTax - expectedReduction) * 1.1 + expectedReduction * 0.2;
+  const ok =
+    Math.abs(result.taxReduction - expectedReduction) <= TOLERANCE &&
+    Math.abs(result.ruralSpecialTax - expectedReduction * 0.2) <= TOLERANCE &&
+    Math.abs(result.localTax - (testCase.baseTax - expectedReduction) * 0.1) <= TOLERANCE &&
+    Math.abs(result.totalTax - expectedTotal) <= TOLERANCE;
+  reductionChecked += 1;
+  if (!ok) {
+    failed += 1;
+    console.error(`✗ ${testCase.name}: 감면 ${result.taxReduction}, 총 부담세액 ${result.totalTax}`);
+  } else {
+    console.log(
+      `✓ ${testCase.name} — 감면 ${Math.round(result.taxReduction).toLocaleString('ko-KR')}원, 총 부담세액 ${Math.round(result.totalTax).toLocaleString('ko-KR')}원`,
+    );
+  }
+}
+const capResult = calculateCgt({ ...capInput, reductionApplied: true, reductionRate: 0.4 });
+if (capResult.taxReduction !== 200_000_000 || capResult.reductionBeforeCap <= 200_000_000) {
+  failed += 1;
+  console.error('✗ 감면 한도 2억 원이 적용되지 않았습니다.');
+}
+
 if (failed > 0) {
-  console.error(`\n[계산기 검증] ${fixtures.length}건 중 ${failed}건이 엑셀 결과와 다릅니다.`);
+  console.error(`\n[계산기 검증] ${failed}건이 기대값과 다릅니다.`);
   process.exit(1);
 }
-console.log(`\n[계산기 검증] ${fixtures.length}건 모두 엑셀 결과와 일치합니다.`);
+console.log(
+  `\n[계산기 검증] 엑셀 대조 ${fixtures.length}건, 세액감면 ${reductionChecked}건 모두 일치합니다.`,
+);
