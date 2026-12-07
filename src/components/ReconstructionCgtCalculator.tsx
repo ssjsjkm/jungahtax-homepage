@@ -85,73 +85,6 @@ function hasSettlementChoice(scenario: Scenario): boolean {
   return scenario === 'right' || scenario === 'newHouse' || scenario === 'successorNewHouse';
 }
 
-/** 예시 값 (실제 사례가 아닌 설명용 숫자) */
-const ORIGINAL_EXAMPLE: Partial<ValueFields> = {
-  acquisitionDate: '2016-08-11',
-  acquisitionPrice: '1200000000',
-  acquisitionExpenses: '40000000',
-  residenceYears: '10',
-};
-
-function exampleFor(scenario: Scenario, settlementType: SettlementType): Partial<ValueFields> {
-  const received = settlementType === 'received';
-  switch (scenario) {
-    case 'house':
-      return {
-        ...ORIGINAL_EXAMPLE,
-        transferDate: '2026-12-15',
-        transferPrice: '3400000000',
-        transferExpenses: '15000000',
-      };
-    case 'right':
-      return {
-        ...ORIGINAL_EXAMPLE,
-        dispositionDate: '2027-01-10',
-        assessedValue: '2500000000',
-        settlementAmount: received ? '300000000' : '420000000',
-        transferDate: '2027-06-30',
-        transferPrice: received ? '2900000000' : '3400000000',
-        transferExpenses: '15000000',
-      };
-    case 'newHouse':
-      return {
-        acquisitionDate: '2010-05-03',
-        acquisitionPrice: '700000000',
-        acquisitionExpenses: '40000000',
-        residenceYears: '6',
-        dispositionDate: '2019-05-20',
-        assessedValue: '1500000000',
-        settlementAmount: received ? '300000000' : '350000000',
-        newResidenceYears: '3',
-        newAcquisitionTax: received ? '9000000' : '12432000',
-        transferDate: '2027-10-01',
-        transferPrice: received ? '2600000000' : '3100000000',
-        transferExpenses: '20000000',
-      };
-    case 'successorNewHouse':
-      return {
-        rightPurchasePrice: '2000000000',
-        rightPurchaseExpenses: '90000000',
-        assessedValue: received ? '1500000000' : '',
-        settlementAmount: received ? '200000000' : '350000000',
-        completionDate: '2023-06-30',
-        newResidenceYears: '3',
-        newAcquisitionTax: '12432000',
-        transferDate: '2027-09-30',
-        transferPrice: '3200000000',
-        transferExpenses: '20000000',
-      };
-    default:
-      return {
-        ...ORIGINAL_EXAMPLE,
-        assessedValue: '2500000000',
-        settlementAmount: '300000000',
-        transferDate: '2027-10-01',
-        transferExpenses: '0',
-      };
-  }
-}
-
 const MEMBER_OPTIONS: { value: Member; title: string; desc: string }[] = [
   { value: 'original', title: '원조합원', desc: '관리처분인가 전에 종전주택을 취득' },
   { value: 'successor', title: '승계조합원', desc: '관리처분인가 후 입주권을 매수' },
@@ -592,15 +525,6 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
   );
   const rows = result ? buildRows(result) : [];
 
-  const fillExample = () => {
-    setTouched(true);
-    setForm((prev) => ({
-      ...prev,
-      ...EMPTY_VALUES,
-      ...exampleFor(scenarioOf(prev), prev.settlementType),
-    }));
-  };
-
   const reset = () => {
     setTouched(false);
     setForm((prev) => ({ ...prev, ...EMPTY_VALUES }));
@@ -788,7 +712,7 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
                 <DateField
                   id="acquisitionDate"
-                  label="취득일 (잔금일)"
+                  label="취득일"
                   value={form.acquisitionDate}
                   onChange={(value) => update('acquisitionDate', value)}
                 />
@@ -972,13 +896,6 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
           <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-stone-200">
             <button
               type="button"
-              onClick={fillExample}
-              className="mt-5 inline-flex items-center px-4 py-2 border border-stone-300 text-stone-800 text-xs sm:text-sm font-semibold rounded-lg hover:bg-stone-100 transition-colors"
-            >
-              예시 값으로 채우기
-            </button>
-            <button
-              type="button"
               onClick={reset}
               className="mt-5 inline-flex items-center px-4 py-2 text-stone-600 text-xs sm:text-sm font-medium rounded-lg hover:bg-stone-100 transition-colors"
             >
@@ -1115,7 +1032,7 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
                   실제 신고 세액은 개별 사정에 따라 달라질 수 있습니다.
                 </p>
                 <p className="mt-1.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  이 결과는 입력한 값과 아래 전제에 따른 참고용 계산이며, 세무 자문이나 신고를
+                  이 결과는 입력한 값과 아래 유의사항에 따른 참고용 계산이며, 세무 자문이나 신고를
                   대신하지 않습니다. 매도 전에 사실관계를 기준으로 검토받으시기 바랍니다.
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -1133,113 +1050,11 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
           )}
         </section>
 
-        {/* 설명 (검색 엔진·AI가 읽는 정적 본문) */}
+        {/* 유의사항 (검색 엔진·AI가 읽는 정적 본문) */}
         <section className="mt-14 magazine-prose max-w-none">
-          <h2>이 계산기가 계산하는 범위</h2>
-          <div className="magazine-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>구분</th>
-                  <th>계산 대상</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>원조합원</td>
-                  <td>
-                    종전주택 양도 · 조합원입주권 양도(청산금 납부·수령) · 신축주택 양도(청산금
-                    납부·수령)
-                  </td>
-                </tr>
-                <tr>
-                  <td>승계조합원</td>
-                  <td>신축주택 양도(청산금 납부·수령)</td>
-                </tr>
-                <tr>
-                  <td>청산금</td>
-                  <td>원조합원이 수령한 청산금의 양도소득세 (세액감면 선택 가능)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2>유의사항</h2>
           <ul>
-            <li>
-              <strong>원조합원</strong>은 관리처분계획인가 전에 종전주택을 취득한 조합원,{' '}
-              <strong>승계조합원</strong>은 인가 후에 입주권을 매수한 조합원입니다.
-            </li>
-            <li>
-              <strong>2027년 12월 31일까지의 양도분</strong>만 계산합니다. 2028년 이후 양도분은
-              세법 개정안에 따라 장기보유특별공제 구조가 달라질 수 있습니다.
-            </li>
-          </ul>
-
-          <h2>계산 방식</h2>
-          <div className="magazine-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>구분</th>
-                  <th>1세대 1주택 비과세 적용</th>
-                  <th>미적용</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>과세 범위</td>
-                  <td>양도가액(청산금은 권리가액) 12억 원 초과분에 해당하는 양도차익</td>
-                  <td>양도차익 전액</td>
-                </tr>
-                <tr>
-                  <td>장기보유특별공제</td>
-                  <td>보유 연 4% + 거주 연 4%, 최대 80% (보유 3년·거주 2년 이상)</td>
-                  <td>보유 연 2%, 최대 30% (보유 3년 이상)</td>
-                </tr>
-                <tr>
-                  <td>세율</td>
-                  <td>기본세율 6~45%</td>
-                  <td>기본세율 6~45%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <ul>
-            <li>
-              <strong>원조합원 조합원입주권 양도:</strong> 양도차익을 관리처분인가 전과 후로
-              나누고, 장기보유특별공제는 인가 전 양도차익에만 적용합니다. 공제용 보유기간은
-              취득일부터 관리처분계획인가일까지입니다.
-            </li>
-            <li>
-              <strong>원조합원 신축주택 양도 (청산금 납부):</strong> 양도차익을 기존건물분과
-              청산금납부분으로 나누어 각각 공제율을 적용합니다. 기존건물분은 종전주택 취득일부터,
-              청산금납부분은 관리처분계획인가일부터 보유기간을 계산합니다.
-            </li>
-            <li>
-              <strong>청산금을 수령한 경우:</strong> 입주권이나 신축주택의 양도차익에서 청산금
-              수령분에 해당하는 부분은 제외합니다. 수령한 청산금은 종전주택 일부를 양도한 것으로
-              보아 따로 계산합니다.
-            </li>
-            <li>
-              <strong>승계조합원 신축주택 양도:</strong> 취득가액은 입주권 매수가액과 취득
-              필요경비, 본인이 납부한 청산금, 원시취득세 등을 더한 금액입니다. 보유기간과
-              거주기간은 준공일부터 계산하며, 입주권으로 보유한 기간은 포함하지 않습니다.
-            </li>
-            <li>
-              <strong>수령한 청산금:</strong> 양도차익은 종전주택의 관리처분인가 전 양도차익에
-              청산금 비율(수령한 청산금 ÷ 권리가액)을 곱해 계산합니다. 양도일은 소유권이전고시일의
-              다음 날이고, 고가주택 여부는 권리가액으로 판정합니다.
-            </li>
-            <li>
-              <strong>청산금 세액감면:</strong> 적용을 선택하면 산출세액에 선택한 감면율을 곱한
-              금액을 2억 원 한도로 감면하고, 감면세액의 20%를 농어촌특별세로 더합니다.
-            </li>
-            <li>
-              지방소득세는 양도소득세(감면 후)의 10%로 계산해 총 부담세액에 포함합니다.
-            </li>
-          </ul>
-
-          <h2>계산 전제와 유의사항</h2>
-          <ul>
+            <li>2027년 12월 31일까지의 양도분만 계산합니다.</li>
             <li>보유기간과 공제율 계산의 거주기간은 연 단위로 절사합니다.</li>
             <li>
               원조합원의 신축주택 양도에서 거주기간은 종전주택과 신축주택 거주기간을 합산합니다.
@@ -1248,14 +1063,6 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
             <li>
               2027년 양도분의 기본공제 확대(10년 이상 거주, 30억 원 이하 1세대 1주택 2,500만 원)는
               2026년 세제개편안 내용을 기준으로 반영했습니다.
-            </li>
-            <li>
-              승계조합원이 청산금을 수령한 경우의 취득가액 조정은 명문 규정이 없어, 매수가액과
-              취득 필요경비에 청산금 비율을 곱한 금액을 차감하는 방식으로 계산합니다.
-            </li>
-            <li>
-              단기 보유 세율(1년 미만 70%, 2년 미만 60%)은 조합원입주권, 승계조합원 신축주택,
-              청산금, 청산금 수령 후 신축주택 계산에 반영합니다.
             </li>
             <li>
               대지지분 증가, 상가조합원, 다주택자 중과세율, 지분 계산 등은 반영하지 않습니다.
