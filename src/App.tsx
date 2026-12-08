@@ -8,6 +8,7 @@ import LocationSection from './components/LocationSection';
 import ColumnsPreview from './components/ColumnsPreview';
 import ColumnsPage from './components/ColumnsPage';
 import ColumnDetailPage from './components/ColumnDetailPage';
+import CalculatorPromo from './components/CalculatorPromo';
 import CalculatorsPage from './components/CalculatorsPage';
 import ReconstructionCgtCalculator from './components/ReconstructionCgtCalculator';
 import NotFoundPage from './components/NotFoundPage';
@@ -33,6 +34,8 @@ export default function App({ pathname }: AppProps) {
               heroTitle={websiteData.heroTitle}
               heroDescription={websiteData.heroDescription}
             />
+            {/* 세금 계산기 바로가기 */}
+            <CalculatorPromo variant="home" />
             {/* ② 이런 문제를 다룹니다 / ③ 주요 세무 서비스 / ④ 주요 수행 지역 및 취급 부동산 */}
             <PracticeSections
               situations={websiteData.situations}

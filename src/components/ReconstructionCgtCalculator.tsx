@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Phone } from 'lucide-react';
 import { CGT_PARAMS } from '../data/capitalGainsTaxParams';
 import { CalculatorMeta } from '../data/calculators';
+import { RECONSTRUCTION_CGT_EXAMPLE, RECONSTRUCTION_CGT_FAQ } from '../data/reconstructionCgtFaq';
 import { SITE_CONFIG } from '../data/siteConfig';
 import {
   calculateCgt,
@@ -1050,8 +1051,46 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
           )}
         </section>
 
-        {/* 유의사항 (검색 엔진·AI가 읽는 정적 본문) */}
+        {/* 계산 예시·자주 묻는 질문·유의사항 (검색 엔진·AI가 읽는 정적 본문) */}
         <section className="mt-14 magazine-prose max-w-none">
+          <h2>계산 예시</h2>
+          <p>{RECONSTRUCTION_CGT_EXAMPLE.assumption}</p>
+          <div className="magazine-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  {RECONSTRUCTION_CGT_EXAMPLE.headers.map((header) => (
+                    <th key={header}>{header}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {RECONSTRUCTION_CGT_EXAMPLE.rows.map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((cell, index) => (
+                      <td key={`${row[0]}-${index}`}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            {RECONSTRUCTION_CGT_EXAMPLE.unit}
+            <br />
+            <strong>{RECONSTRUCTION_CGT_EXAMPLE.result}</strong>
+          </p>
+
+          <h2>자주 묻는 질문</h2>
+          {RECONSTRUCTION_CGT_FAQ.map((item) => (
+            <div key={item.question}>
+              <h3>{item.question}</h3>
+              {item.answer.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          ))}
+
           <h2>유의사항</h2>
           <ul>
             <li>2027년 12월 31일까지의 양도분만 계산합니다.</li>

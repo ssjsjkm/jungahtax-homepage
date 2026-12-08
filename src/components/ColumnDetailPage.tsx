@@ -3,6 +3,10 @@ import { ArrowLeft, ArrowRight, Phone } from 'lucide-react';
 import { getRelatedColumns } from '../data/columns';
 import { SITE_CONFIG } from '../data/siteConfig';
 import EmailLink from './EmailLink';
+import CalculatorPromo from './CalculatorPromo';
+
+/** 계산기 안내 상자를 보여 줄 칼럼 카테고리 */
+const CALCULATOR_PROMO_CATEGORIES = ['reconstruction', 'capital-gains-tax'];
 import { ColumnArticle } from '../types';
 
 interface ColumnDetailPageProps {
@@ -85,6 +89,11 @@ export default function ColumnDetailPage({ article }: ColumnDetailPageProps) {
             ※ 본 칼럼은 일반적인 세법 이해를 돕기 위해 작성되었으며, 개별 사안의 사실관계 및 세법 개정 여부에 따라 적용 결과가 달라질 수 있습니다. 구체적인 신고 및 의사결정 전 대표 세무사와의 사전 검토를 권장합니다.
           </p>
         </article>
+
+        {/* 재건축·재개발, 양도소득세 칼럼에는 계산기 안내 */}
+        {CALCULATOR_PROMO_CATEGORIES.includes(article.categorySlug) && (
+          <CalculatorPromo variant="column" />
+        )}
 
         {/* 6. 관련 칼럼 */}
         {relatedColumns.length > 0 && (

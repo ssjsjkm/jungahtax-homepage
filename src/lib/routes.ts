@@ -1,5 +1,6 @@
 import { COLUMN_CATEGORIES, getCategoryBySlug } from '../data/categories';
 import { CALCULATORS, getCalculatorBySlug } from '../data/calculators';
+import { RECONSTRUCTION_CGT_FAQ } from '../data/reconstructionCgtFaq';
 import { COLUMNS, getColumnBySlug, getColumnsByCategorySlug } from '../data/columns';
 import { DEFAULT_WEBSITE_DATA } from '../data/defaultData';
 import { SITE_CONFIG } from '../data/siteConfig';
@@ -422,6 +423,19 @@ export function getPageMetadata(route: PageRoute) {
           { '@type': 'ListItem', position: 3, name: calculator.title, item: url },
         ],
       },
+      ...(calculator.slug === 'reconstruction-capital-gains-tax'
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: RECONSTRUCTION_CGT_FAQ.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: { '@type': 'Answer', text: item.answer.join(' ') },
+              })),
+            },
+          ]
+        : []),
     ];
     return {
       title,
