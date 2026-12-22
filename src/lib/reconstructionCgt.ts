@@ -1,5 +1,5 @@
 /**
- * 재건축·재개발 양도소득세 계산 로직 (2027년까지 양도분)
+ * 주택·재건축·재개발 양도소득세 계산 로직
  *
  * 화면과 분리된 순수 계산 함수입니다. 산식은 엑셀
  * 「재건축·재개발 양도소득세 계산 모델」의 현행 열을 그대로 옮긴 것이며,
@@ -28,6 +28,13 @@ export interface CgtInput {
   transferPrice: number;
   /** 양도 관련 필요경비 */
   transferExpenses: number;
+  /**
+   * 종전주택(일반 주택) 양도에 단기 보유 세율(1년 미만 70%, 2년 미만 60%)을 적용할지.
+   * 화면에서는 항상 true 로 넘기고, 엑셀 S1 시트 대조용 사례는 생략(미적용)합니다.
+   */
+  applyShortTermRate?: boolean;
+  /** 지분율 (0~1, 생략하면 1). 금액 입력은 주택 전체 기준이고, 세액은 이 지분에 대해 계산 */
+  ownershipShare?: number;
 
   // ── 원조합원 공통 (house / right / newHouse / settlement)
   /** 종전주택 취득일 */
@@ -82,6 +89,8 @@ export interface DeductionPart {
   holdingRate: number;
   residenceRate: number;
   totalRate: number;
+  /** 표1에서 적용된 기준 (보유 공제율과 거주 공제율 중 높은 쪽) */
+  table1Basis?: 'holding' | 'residence';
   /** 고가주택 안분 전 공제액 */
   amount: number;
 }
@@ -113,7 +122,17 @@ export interface CgtResult {
   deductionParts: DeductionPart[];
   /** 장기보유특별공제액 (고가주택 안분 전) */
   longTermDeductionBeforeRatio: number;
-  /** 장기보유특별공제액 (안분 후, 실제 공제액) */
+  /** 적용한 공제율 표의 이름 (양도 연도별) */
+  deductionRuleLabel: string;
+  /** 지분율 */
+  ownershipShare: number;
+  /** 지분에 해당하는 전체 양도차익 */
+  shareGain: number;
+  /** 한도 적용 전 공제액 (안분·지분 반영 후) */
+  longTermDeductionBeforeCap: number;
+  /** 공제 한도 (지분 안분 후, 없으면 null) */
+  longTermDeductionCap: number | null;
+  /** 장기보유특별공제액 (안분·지분·한도 반영 후, 실제 공제액) */
   longTermDeduction: number;
   /** 양도소득금액 */
   income: number;
@@ -199,6 +218,18 @@ function findBracket(taxBase: number, params: CgtParams) {
   return found;
 }
 
+type DeductionRule = CgtParams['longTermDeductionByYear'][number];
+
+/** 양도일의 연도에 맞는 공제율 표 */
+export function findDeductionRule(transferDate: string, params: CgtParams): DeductionRule {
+  const year = Number((transferDate || '').slice(0, 4)) || 0;
+  let found = params.longTermDeductionByYear[0];
+  for (const rule of params.longTermDeductionByYear) {
+    if (rule.fromYear <= year) found = rule;
+  }
+  return found;
+}
+
 function buildDeductionPart(
   label: string,
   targetGain: number,
@@ -206,39 +237,51 @@ function buildDeductionPart(
   residenceYears: number,
   exemption: boolean,
   params: CgtParams,
+  rule: DeductionRule,
 ): DeductionPart {
-  const { table1, table2 } = params;
+  const req = params.longTermDeductionRequirements;
+  const holdingOk = holdingYears >= req.minHoldingYears;
+  const residenceOk = residenceYears >= req.minResidenceYears;
+  const rate = (years: number, perYear: number, max: number) =>
+    Math.min(Math.floor(years) * perYear, max);
 
   let table: DeductionTable = '없음';
-  if (
-    exemption &&
-    holdingYears >= table2.minHoldingYears &&
-    residenceYears >= table2.minResidenceYears
-  ) {
-    table = '표2';
-  } else if (holdingYears >= table1.minHoldingYears) {
-    table = '표1';
-  }
-
   let holdingRate = 0;
   let residenceRate = 0;
-  if (table === '표2') {
-    holdingRate = Math.min(
-      Math.floor(holdingYears) * table2.holdingRatePerYear,
-      table2.holdingMaxRate,
+  let table1Basis: DeductionPart['table1Basis'];
+
+  if (exemption && holdingOk && residenceOk) {
+    // 표2: 보유 공제율 + 거주 공제율
+    table = '표2';
+    holdingRate = rate(holdingYears, rule.table2.holdingRatePerYear, rule.table2.holdingMaxRate);
+    residenceRate = rate(
+      residenceYears,
+      rule.table2.residenceRatePerYear,
+      rule.table2.residenceMaxRate,
     );
-    residenceRate =
-      residenceYears < 3
-        ? table2.shortResidenceRate
-        : Math.min(
-            Math.floor(residenceYears) * table2.residenceRatePerYear,
-            table2.residenceMaxRate,
-          );
-  } else if (table === '표1') {
-    holdingRate = Math.min(Math.floor(holdingYears) * table1.ratePerYear, table1.maxRate);
+  } else if (holdingOk) {
+    // 표1: 보유 공제율과 거주 공제율(거주 2년 이상) 중 높은 것
+    const byHolding = rate(
+      holdingYears,
+      rule.table1.holdingRatePerYear,
+      rule.table1.holdingMaxRate,
+    );
+    const byResidence = residenceOk
+      ? rate(residenceYears, rule.table1.residenceRatePerYear, rule.table1.residenceMaxRate)
+      : 0;
+    if (byHolding > 0 || byResidence > 0) {
+      table = '표1';
+      if (byResidence > byHolding) {
+        residenceRate = byResidence;
+        table1Basis = 'residence';
+      } else {
+        holdingRate = byHolding;
+        table1Basis = 'holding';
+      }
+    }
   }
 
-  const totalRate = Math.min(holdingRate + residenceRate, table2.totalMaxRate);
+  const totalRate = Math.min(holdingRate + residenceRate, req.totalMaxRate);
   return {
     label,
     targetGain,
@@ -248,6 +291,7 @@ function buildDeductionPart(
     holdingRate,
     residenceRate,
     totalRate,
+    table1Basis,
     amount: targetGain * totalRate,
   };
 }
@@ -275,6 +319,7 @@ interface GainStage {
 }
 
 function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
+  const rule = findDeductionRule(input.transferDate, params);
   const { scenario, exemption, transferDate, transferPrice, transferExpenses } = input;
   const acquisitionDate = input.acquisitionDate || '';
   const acquisitionPrice = input.acquisitionPrice || 0;
@@ -301,11 +346,14 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
           residenceYears,
           exemption,
           params,
+          rule,
         ),
       ],
       thresholdBasis: transferPrice,
       residenceForBasicDeduction: residenceYears,
-      shortTermHoldingYears: null,
+      shortTermHoldingYears: input.applyShortTermRate
+        ? fullYearsBetween(acquisitionDate, transferDate)
+        : null,
       cashIn: transferPrice,
       extraCashOut: 0,
       warnings: [],
@@ -335,6 +383,7 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
           residenceYears,
           exemption,
           params,
+          rule,
         ),
       ],
       thresholdBasis: transferPrice,
@@ -370,6 +419,7 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
           totalResidence,
           exemption,
           params,
+          rule,
         ),
       ],
       thresholdBasis: transferPrice,
@@ -412,6 +462,7 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
           existingResidence,
           exemption,
           params,
+          rule,
         ),
         buildDeductionPart(
           '청산금납부분 양도차익',
@@ -421,6 +472,7 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
           liquidationResidence,
           exemption,
           params,
+          rule,
         ),
       ],
       thresholdBasis: transferPrice,
@@ -474,6 +526,7 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
           newResidenceYears,
           exemption,
           params,
+          rule,
         ),
       ],
       thresholdBasis: transferPrice,
@@ -501,6 +554,7 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
         residenceYears,
         exemption,
         params,
+        rule,
       ),
     ],
     thresholdBasis: assessedValue,
@@ -514,7 +568,7 @@ function buildGainStage(input: CgtInput, params: CgtParams): GainStage {
 
 /**
  * 양도소득세 계산.
- * 양도일 범위(2027년까지) 등 입력값 점검은 validateCgtInput 에서 따로 합니다.
+ * 입력값 점검은 validateCgtInput 에서 따로 합니다.
  */
 export function calculateCgt(input: CgtInput, params: CgtParams = CGT_PARAMS): CgtResult {
   const { scenario, exemption, transferDate, transferExpenses } = input;
@@ -529,10 +583,23 @@ export function calculateCgt(input: CgtInput, params: CgtParams = CGT_PARAMS): C
       ? 0
       : (thresholdBasis - params.highPriceThreshold) / thresholdBasis;
   }
-  const taxableGain = totalGain * taxableRatio;
+  // 지분율: 금액은 주택 전체 기준으로 입력받고, 세액은 해당 지분에 대해 계산
+  const rawShare = input.ownershipShare;
+  const ownershipShare =
+    rawShare !== undefined && rawShare > 0 && rawShare <= 1 ? rawShare : 1;
+  const shareGain = totalGain * ownershipShare;
+  const taxableGain = shareGain * taxableRatio;
 
+  const rule = findDeductionRule(transferDate, params);
   const longTermDeductionBeforeRatio = deductionParts.reduce((sum, part) => sum + part.amount, 0);
-  const longTermDeduction = longTermDeductionBeforeRatio * taxableRatio;
+  const longTermDeductionBeforeCap =
+    longTermDeductionBeforeRatio * taxableRatio * ownershipShare;
+  // 공제 한도: 주택별 한도를 지분율로 안분 (개정안 §95⑤2호)
+  const longTermDeductionCap = rule.cap === null ? null : rule.cap * ownershipShare;
+  const longTermDeduction =
+    longTermDeductionCap === null
+      ? longTermDeductionBeforeCap
+      : Math.min(longTermDeductionBeforeCap, longTermDeductionCap);
   const income = Math.max(taxableGain - longTermDeduction, 0);
 
   const expanded = params.expandedBasicDeduction;
@@ -568,7 +635,8 @@ export function calculateCgt(input: CgtInput, params: CgtParams = CGT_PARAMS): C
 
   const localTax = incomeTaxAfterReduction * params.localIncomeTaxRate;
   const totalTax = incomeTaxAfterReduction + localTax + ruralSpecialTax;
-  const netCash = stage.cashIn - totalTax - transferExpenses - stage.extraCashOut;
+  const netCash =
+    (stage.cashIn - transferExpenses - stage.extraCashOut) * ownershipShare - totalTax;
 
   return {
     scenario,
@@ -586,6 +654,11 @@ export function calculateCgt(input: CgtInput, params: CgtParams = CGT_PARAMS): C
     taxableGain,
     deductionParts,
     longTermDeductionBeforeRatio,
+    deductionRuleLabel: rule.label,
+    ownershipShare,
+    shareGain,
+    longTermDeductionBeforeCap,
+    longTermDeductionCap,
     longTermDeduction,
     income,
     basicDeduction,
@@ -643,7 +716,7 @@ export function validateCgtInput(
       errors.push('청산금을 수령한 경우 승계한 권리가액을 입력해 주세요.');
     }
   } else {
-    if (!parseDate(input.acquisitionDate || '')) errors.push('종전주택 취득일을 입력해 주세요.');
+    if (!parseDate(input.acquisitionDate || '')) errors.push('취득일을 입력해 주세요.');
     if (!((input.acquisitionPrice || 0) > 0)) errors.push('취득가액을 입력해 주세요.');
     if (needsDisposition && !parseDate(input.dispositionDate || '')) {
       errors.push('관리처분계획인가일을 입력해 주세요.');
@@ -690,11 +763,12 @@ export function validateCgtInput(
     }
   }
 
-  let outOfScope: string | null = null;
-  if (errors.length === 0 && input.transferDate > params.lastSupportedTransferDate) {
-    outOfScope =
-      '이 계산기는 2027년 12월 31일까지의 양도분만 계산합니다. 2028년 이후 양도분은 세법 개정안에 따라 장기보유특별공제 등이 달라질 수 있으므로 상담을 통해 확인해 주세요.';
+  if (input.ownershipShare !== undefined && !(input.ownershipShare > 0 && input.ownershipShare <= 1)) {
+    errors.push('지분율은 0보다 크고 100% 이하로 입력해 주세요.');
   }
+
+  // 계산 범위를 벗어난 경우의 안내 (현재는 없음)
+  const outOfScope: string | null = null;
 
   return { errors, outOfScope };
 }

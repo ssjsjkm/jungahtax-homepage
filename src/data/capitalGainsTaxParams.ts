@@ -18,10 +18,7 @@ export interface TaxBracket {
 
 export const CGT_PARAMS = {
   /** 화면에 표시하는 적용 기준 */
-  basisLabel: '2027년 12월 31일 이전 양도분 기준',
-
-  /** 이 날짜(포함)까지의 양도분만 계산합니다. 2028년 이후는 개정 세법 적용 대상입니다. */
-  lastSupportedTransferDate: '2027-12-31',
+  basisLabel: '2026년 세제개편안 기준',
 
   /** ① 양도소득세 기본세율 (소득세법 §55①) */
   brackets: [
@@ -57,24 +54,49 @@ export const CGT_PARAMS = {
   /** 지방소득세율 (산출세액 대비, 지방세법 §103의3) */
   localIncomeTaxRate: 0.1,
 
-  /** 표1 — 일반 장기보유특별공제 (소득세법 §95② 표1) */
-  table1: {
-    ratePerYear: 0.02,
-    maxRate: 0.3,
-    minHoldingYears: 3,
-  },
+  /**
+   * 장기보유특별공제(2028년~ 장기거주 소득공제) 양도 연도별 공제율
+   * 양도일의 연도가 fromYear 이상인 행 중 가장 늦은 행을 적용합니다.
+   *
+   *  - table2: 1세대 1주택 + 보유 3년 이상 + 거주 2년 이상. 보유 공제율 + 거주 공제율 (합계 최대 80%)
+   *  - table1: 그 외(보유 3년 이상). 보유 공제율과 거주 공제율(거주 2년 이상) 중 높은 것
+   *  - cap: 주택별 공제 한도(원). 공동소유는 지분율로 안분. null 이면 한도 없음
+   *
+   * 2028년 이후 행은 소득세법 일부개정법률안(대안, 의안번호 2223414) 제95조 기준입니다.
+   * 법이 공포되거나 시행령이 나오면 이 표와 basisLabel 만 고치면 됩니다.
+   */
+  longTermDeductionByYear: [
+    {
+      fromYear: 0,
+      label: '2027년 12월 31일까지 양도분',
+      table2: { holdingRatePerYear: 0.04, holdingMaxRate: 0.4, residenceRatePerYear: 0.04, residenceMaxRate: 0.4 },
+      table1: { holdingRatePerYear: 0.02, holdingMaxRate: 0.3, residenceRatePerYear: 0, residenceMaxRate: 0 },
+      cap: null as number | null,
+    },
+    {
+      fromYear: 2028,
+      label: '2028년 양도분',
+      table2: { holdingRatePerYear: 0.02, holdingMaxRate: 0.2, residenceRatePerYear: 0.06, residenceMaxRate: 0.6 },
+      table1: { holdingRatePerYear: 0.01, holdingMaxRate: 0.15, residenceRatePerYear: 0.02, residenceMaxRate: 0.3 },
+      cap: 2_000_000_000 as number | null,
+    },
+    {
+      fromYear: 2029,
+      label: '2029년 1월 1일 이후 양도분',
+      table2: { holdingRatePerYear: 0, holdingMaxRate: 0, residenceRatePerYear: 0.08, residenceMaxRate: 0.8 },
+      table1: { holdingRatePerYear: 0, holdingMaxRate: 0, residenceRatePerYear: 0.02, residenceMaxRate: 0.3 },
+      cap: 1_000_000_000 as number | null,
+    },
+  ],
 
-  /** 표2 — 1세대1주택 장기보유특별공제 (소득세법 §95② 표2, 시행령 §159의4) */
-  table2: {
-    holdingRatePerYear: 0.04,
-    holdingMaxRate: 0.4,
-    residenceRatePerYear: 0.04,
-    residenceMaxRate: 0.4,
-    totalMaxRate: 0.8,
+  /** 공제 적용 요건 (연도 공통) */
+  longTermDeductionRequirements: {
+    /** 최소 보유기간(년) */
     minHoldingYears: 3,
+    /** 거주 공제를 받기 위한 최소 거주기간(년) */
     minResidenceYears: 2,
-    /** 거주 2년 이상 3년 미만 특례 공제율 (보유 3년 이상) */
-    shortResidenceRate: 0.08,
+    /** 표2 보유 + 거주 합계 최대 공제율 */
+    totalMaxRate: 0.8,
   },
 
   /**

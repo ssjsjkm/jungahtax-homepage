@@ -40,6 +40,8 @@ interface FormState {
   transferDate: string;
   transferPrice: string;
   transferExpenses: string;
+  /** 지분율 (%) */
+  ownershipShare: string;
 }
 
 type ValueFields = Omit<
@@ -63,6 +65,7 @@ const EMPTY_VALUES: ValueFields = {
   transferDate: '',
   transferPrice: '',
   transferExpenses: '',
+  ownershipShare: '100',
 };
 
 const INITIAL_FORM: FormState = {
@@ -126,17 +129,17 @@ function scenarioHelp(scenario: Scenario, settlementType: SettlementType): strin
   }
 }
 
-function toNumber(value: string): number {
+export function toNumber(value: string): number {
   const cleaned = value.replace(/[^0-9.]/g, '');
   const parsed = Number(cleaned);
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function formatWon(value: number): string {
+export function formatWon(value: number): string {
   return `${Math.round(value).toLocaleString('ko-KR')}원`;
 }
 
-function formatPercent(value: number): string {
+export function formatPercent(value: number): string {
   return `${(Math.round(value * 10000) / 100).toLocaleString('ko-KR')}%`;
 }
 
@@ -153,7 +156,7 @@ function formatKoreanAmount(value: number): string {
   return `${parts.join(' ')} 원`;
 }
 
-const inputClass =
+export const inputClass =
   'w-full rounded-md border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 tabular-nums placeholder:text-stone-400 focus:border-[#142d54] focus:outline-none focus:ring-1 focus:ring-[#142d54]';
 
 const choiceClass = (selected: boolean) =>
@@ -177,7 +180,7 @@ interface ChoiceGroupProps<T> {
   columns: 2 | 3;
 }
 
-function ChoiceGroup<T extends string | boolean>({
+export function ChoiceGroup<T extends string | boolean>({
   name,
   options,
   value,
@@ -217,7 +220,7 @@ interface FieldProps {
   children: React.ReactNode;
 }
 
-function Field({ id, label, hint, children }: FieldProps) {
+export function Field({ id, label, hint, children }: FieldProps) {
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-stone-900 mb-1.5">
@@ -237,7 +240,7 @@ interface InputFieldProps {
   onChange: (value: string) => void;
 }
 
-function MoneyField({ id, label, hint, value, onChange }: InputFieldProps) {
+export function MoneyField({ id, label, hint, value, onChange }: InputFieldProps) {
   const numeric = toNumber(value);
   const display = value === '' ? '' : numeric.toLocaleString('ko-KR');
   const korean = formatKoreanAmount(numeric);
@@ -263,7 +266,7 @@ function MoneyField({ id, label, hint, value, onChange }: InputFieldProps) {
   );
 }
 
-function YearsField({ id, label, hint, value, onChange }: InputFieldProps) {
+export function YearsField({ id, label, hint, value, onChange }: InputFieldProps) {
   return (
     <Field id={id} label={label} hint={hint}>
       <div className="relative">
@@ -285,7 +288,7 @@ function YearsField({ id, label, hint, value, onChange }: InputFieldProps) {
   );
 }
 
-function DateField({
+export function DateField({
   id,
   label,
   hint,
@@ -383,10 +386,26 @@ function buildRows(result: CgtResult): ResultRow[] {
       ? `${basisName} 12억 원 이하 — 전액 비과세`
       : `${basisName} 12억 원 초과분만 과세 (과세비율 ${formatPercent(result.taxableRatio)})`;
   }
+  if (result.ownershipShare < 1) {
+    rows.push({
+      label: `지분 ${formatPercent(result.ownershipShare)}의 양도차익`,
+      value: formatWon(result.shareGain),
+      note: '이후 단계는 이 지분에 대한 금액입니다.',
+    });
+  }
   rows.push({
     label: '과세대상 양도차익',
     value: formatWon(result.taxableGain),
     note: taxableNote,
+  });
+
+  rows.push({
+    label: '적용 공제율 표',
+    value: result.deductionRuleLabel,
+    note:
+      result.longTermDeductionCap !== null
+        ? `공제 한도 ${formatWon(result.longTermDeductionCap)}${result.ownershipShare < 1 ? ' (지분 안분)' : ''}`
+        : undefined,
   });
 
   for (const part of result.deductionParts) {
@@ -395,19 +414,33 @@ function buildRows(result: CgtResult): ResultRow[] {
     if (part.table === '표2') {
       note = `표2 · 보유 ${part.holdingYears}년 ${formatPercent(part.holdingRate)} + 거주 ${part.residenceYears}년 ${formatPercent(part.residenceRate)}`;
     } else if (part.table === '표1') {
-      note = `표1 · 보유 ${part.holdingYears}년 × 연 2% (최대 30%)`;
-    } else {
+      note =
+        part.table1Basis === 'residence'
+          ? `표1 · 거주 ${part.residenceYears}년 기준 ${formatPercent(part.residenceRate)}`
+          : `표1 · 보유 ${part.holdingYears}년 기준 ${formatPercent(part.holdingRate)}`;
+    } else if (part.holdingYears < 3) {
       note = `보유 ${part.holdingYears}년 — 3년 미만으로 공제 없음`;
+    } else {
+      note = `보유 ${part.holdingYears}년 · 거주 ${part.residenceYears}년 — 거주 2년 미만으로 공제 없음`;
     }
     if (scenario === 'right') note += ' · 보유기간은 취득일~관리처분인가일';
     if (scenario === 'successorNewHouse') note += ' · 준공일부터 계산';
     rows.push({ label: `${prefix}장기보유특별공제율`, value: formatPercent(part.totalRate), note });
   }
 
+  const capApplied =
+    result.longTermDeductionCap !== null &&
+    result.longTermDeductionBeforeCap > result.longTermDeductionCap;
+  let deductionNote: string | undefined;
+  if (capApplied && result.longTermDeductionCap !== null) {
+    deductionNote = `한도 적용 전 ${formatWon(result.longTermDeductionBeforeCap)} → 공제 한도 ${formatWon(result.longTermDeductionCap)} 적용`;
+  } else if (result.exemption && !result.fullyExempt) {
+    deductionNote = '과세비율 반영 후 금액';
+  }
   rows.push({
     label: '장기보유특별공제액',
     value: `− ${formatWon(result.longTermDeduction)}`,
-    note: result.exemption && !result.fullyExempt ? '과세비율 반영 후 금액' : undefined,
+    note: deductionNote,
   });
   rows.push({ label: '양도소득금액', value: formatWon(result.income), strong: true });
   rows.push({
@@ -472,9 +505,15 @@ function buildRows(result: CgtResult): ResultRow[] {
 
 interface Props {
   calculator: CalculatorMeta;
+  /** reconstruction: 재건축·재개발 계산기, house: 일반 주택 양도세 계산기 */
+  variant?: 'reconstruction' | 'house';
 }
 
-export default function ReconstructionCgtCalculator({ calculator }: Props) {
+export default function ReconstructionCgtCalculator({
+  calculator,
+  variant = 'reconstruction',
+}: Props) {
+  const isHouseVariant = variant === 'house';
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [touched, setTouched] = useState(false);
 
@@ -483,8 +522,8 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
-  const scenario = scenarioOf(form);
-  const isOriginal = form.member === 'original';
+  const scenario: Scenario = isHouseVariant ? 'house' : scenarioOf(form);
+  const isOriginal = !isHouseVariant && form.member === 'original';
   const isSuccessor = scenario === 'successorNewHouse';
   const isSettlement = scenario === 'settlement';
   const showSettlementChoice = hasSettlementChoice(scenario);
@@ -499,6 +538,8 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
       transferDate: form.transferDate,
       transferPrice: toNumber(form.transferPrice),
       transferExpenses: toNumber(form.transferExpenses),
+      ownershipShare: form.ownershipShare === '' ? 1 : toNumber(form.ownershipShare) / 100,
+      applyShortTermRate: true,
       acquisitionDate: form.acquisitionDate,
       acquisitionPrice: toNumber(form.acquisitionPrice),
       acquisitionExpenses: toNumber(form.acquisitionExpenses),
@@ -540,7 +581,7 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
 
   const resultHeading = result
     ? [
-        SCENARIO_TITLES[result.scenario],
+        isHouseVariant ? '주택 양도' : SCENARIO_TITLES[result.scenario],
         result.settlementType
           ? `청산금 ${result.settlementType === 'received' ? '수령' : '납부'}`
           : null,
@@ -573,8 +614,9 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
           </h1>
           <div className="h-0.5 w-10 bg-stone-800 mt-4" />
           <p className="mt-4 text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl">
-            재건축·재개발 조합원이 종전주택, 조합원입주권, 준공 후 신축주택을 양도하거나 청산금을
-            수령할 때의 양도소득세를 단계별 계산 과정과 함께 확인할 수 있습니다.
+            {isHouseVariant
+              ? '주택을 양도할 때의 양도소득세를 단계별 계산 과정과 함께 확인할 수 있습니다. 1세대 1주택 비과세 적용 여부와 양도 시기에 따른 공제율 변화를 반영합니다.'
+              : '재건축·재개발 조합원이 종전주택, 조합원입주권, 준공 후 신축주택을 양도하거나 청산금을 수령할 때의 양도소득세를 단계별 계산 과정과 함께 확인할 수 있습니다.'}
           </p>
           <p className="mt-3 inline-block rounded-md bg-[#eef2f6] px-3 py-1.5 text-xs font-semibold text-[#142d54]">
             {CGT_PARAMS.basisLabel}
@@ -586,6 +628,7 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
           aria-label="계산 조건 입력"
           className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-8"
         >
+          {!isHouseVariant && (
           <fieldset>
             <legend className="text-sm font-semibold text-stone-900 mb-3">
               {nextStep()}. 어떤 경우인가요?
@@ -638,6 +681,7 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
               {scenarioHelp(scenario, form.settlementType)}
             </p>
           </fieldset>
+          )}
 
           <fieldset>
             <legend className="text-sm font-semibold text-stone-900 mb-3">
@@ -708,7 +752,7 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
           {!isSuccessor && (
             <fieldset>
               <legend className="text-sm font-semibold text-stone-900 mb-4">
-                {nextStep()}. 종전주택 취득
+                {nextStep()}. {isHouseVariant ? '주택 취득' : '종전주택 취득'}
               </legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
                 <DateField
@@ -732,8 +776,8 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
                 />
                 <YearsField
                   id="residenceYears"
-                  label="종전주택 거주기간"
-                  hint="주민등록 기준 실제 거주한 기간. 소수 입력 가능 (예: 8.5)"
+                  label={isHouseVariant ? '거주기간' : '종전주택 거주기간'}
+                  hint="주민등록 기준 실제 거주한 기간. 소수 입력 가능 (예: 8.5). 2028년 이후 양도분은 취학·근무·질병 등 부득이한 사유로 거주하지 못한 기간(최장 4년)이 포함될 수 있으니 해당되면 더해서 입력"
                   value={form.residenceYears}
                   onChange={(value) => update('residenceYears', value)}
                 />
@@ -868,10 +912,9 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
                 label={isSettlement ? '청산금 양도일' : '양도일 (잔금일)'}
                 hint={
                   isSettlement
-                    ? '소유권이전고시일의 다음 날. 나누어 받아도 이 날이 양도일입니다. 2027년 12월 31일까지 계산됩니다.'
-                    : '2027년 12월 31일까지 계산됩니다.'
+                    ? '소유권이전고시일의 다음 날. 나누어 받아도 이 날이 양도일입니다.'
+                    : '양도 연도(2027년까지, 2028년, 2029년 이후)에 따라 공제율이 달라집니다.'
                 }
-                max={CGT_PARAMS.lastSupportedTransferDate}
                 value={form.transferDate}
                 onChange={(value) => update('transferDate', value)}
               />
@@ -891,6 +934,29 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
                 value={form.transferExpenses}
                 onChange={(value) => update('transferExpenses', value)}
               />
+              <Field
+                id="ownershipShare"
+                label="지분율"
+                hint="금액은 주택 전체 기준으로 입력하고, 공동명의라면 본인 지분만 적어 주세요. 세액은 이 지분에 대해 계산됩니다. 단독명의는 100"
+              >
+                <div className="relative">
+                  <input
+                    id="ownershipShare"
+                    type="text"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    placeholder="100"
+                    value={form.ownershipShare}
+                    onChange={(event) =>
+                      update('ownershipShare', event.target.value.replace(/[^0-9.]/g, ''))
+                    }
+                    className={`${inputClass} pr-9 text-right`}
+                  />
+                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-stone-500">
+                    %
+                  </span>
+                </div>
+              </Field>
             </div>
           </fieldset>
 
@@ -1053,6 +1119,8 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
 
         {/* 계산 예시·자주 묻는 질문·유의사항 (검색 엔진·AI가 읽는 정적 본문) */}
         <section className="mt-14 magazine-prose max-w-none">
+          {!isHouseVariant && (
+            <>
           <h2>계산 예시</h2>
           <p>{RECONSTRUCTION_CGT_EXAMPLE.assumption}</p>
           <div className="magazine-table-wrap">
@@ -1091,22 +1159,82 @@ export default function ReconstructionCgtCalculator({ calculator }: Props) {
             </div>
           ))}
 
+            </>
+          )}
+
+          <h2>양도 시기별 장기보유특별공제</h2>
+          <div className="magazine-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>양도 시기</th>
+                  <th>1세대 1주택 (보유 3년·거주 2년 이상)</th>
+                  <th>그 외 (보유 3년 이상)</th>
+                  <th>공제 한도</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2027년까지</td>
+                  <td>보유 연 4% + 거주 연 4%, 최대 80%</td>
+                  <td>보유 연 2%, 최대 30%</td>
+                  <td>없음</td>
+                </tr>
+                <tr>
+                  <td>2028년</td>
+                  <td>보유 연 2%(최대 20%) + 거주 연 6%(최대 60%)</td>
+                  <td>보유 연 1%(최대 15%)와 거주 연 2%(최대 30%) 중 높은 것</td>
+                  <td>주택별 20억 원</td>
+                </tr>
+                <tr>
+                  <td>2029년 이후</td>
+                  <td>거주 연 8%, 최대 80%</td>
+                  <td>거주 연 2%, 최대 30% (거주 2년 이상)</td>
+                  <td>주택별 10억 원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            2028년 이후 양도분은 {CGT_PARAMS.basisLabel}의 장기거주 소득공제 내용을 반영한
+            것으로, 법 공포와 시행령 내용에 따라 달라질 수 있습니다.
+          </p>
+
           <h2>유의사항</h2>
           <ul>
-            <li>2027년 12월 31일까지의 양도분만 계산합니다.</li>
             <li>보유기간과 공제율 계산의 거주기간은 연 단위로 절사합니다.</li>
             <li>
-              원조합원의 신축주택 양도에서 거주기간은 종전주택과 신축주택 거주기간을 합산합니다.
-              다만 청산금납부분은 신축주택 입주 후 거주기간만 반영합니다.
+              공제 한도는 주택별 한도를 지분율로 안분해 적용합니다. 납세자별 연간 한도(2028년
+              20억 원, 2029년 이후 10억 원)는 같은 해에 다른 주택을 양도한 경우 따로 확인해야
+              합니다.
             </li>
             <li>
-              2027년 양도분의 기본공제 확대(10년 이상 거주, 30억 원 이하 1세대 1주택 2,500만 원)는
-              2026년 세제개편안 내용을 기준으로 반영했습니다.
+              2027년 이후 양도분의 기본공제 확대(10년 이상 거주, 30억 원 이하 1세대 1주택 2,500만
+              원)는 {CGT_PARAMS.basisLabel}으로 반영했습니다. 특수관계인에게 양도하는 경우는
+              제외되며, 공동소유 시 안분 방법은 시행령에 따라 달라질 수 있습니다.
             </li>
-            <li>
-              대지지분 증가, 상가조합원, 다주택자 중과세율, 지분 계산 등은 반영하지 않습니다.
-              세액감면은 청산금 계산에서 직접 선택한 경우에만 반영합니다.
-            </li>
+            {isHouseVariant ? (
+              <li>
+                단기 보유 세율(1년 미만 70%, 2년 미만 60%)은 반영합니다. 다주택자 중과세율,
+                미등기 양도, 비사업용 토지, 감면, 상속·증여로 취득한 주택의 취득가액 산정 등은
+                반영하지 않습니다.
+              </li>
+            ) : (
+              <>
+                <li>
+                  원조합원의 신축주택 양도에서 거주기간은 종전주택과 신축주택 거주기간을
+                  합산합니다. 다만 청산금납부분은 신축주택 입주 후 거주기간만 반영합니다.
+                </li>
+                <li>
+                  2028년 이후 양도분에 대해 재건축·재개발 공사기간의 일부를 거주기간으로 보는
+                  규정은 시행령이 정해지지 않아 반영하지 않았습니다.
+                </li>
+                <li>
+                  대지지분 증가, 상가조합원, 다주택자 중과세율 등은 반영하지 않습니다. 세액감면은
+                  청산금 계산에서 직접 선택한 경우에만 반영합니다.
+                </li>
+              </>
+            )}
             <li>
               필요경비 인정 여부, 거주기간 산정, 비과세·감면 요건 판단은 사실관계에 따라
               달라지므로 실제 신고 전에는 반드시 개별 검토가 필요합니다.

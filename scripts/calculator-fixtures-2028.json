@@ -1,0 +1,1514 @@
+[
+  {
+    "name": "기본 사례 — 2027년 양도 · 지분 75%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 3,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 9000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.75
+    },
+    "expected": {
+      "income": 2263850232.55814,
+      "taxBase": 2261350232.55814,
+      "incomeTax": 951667604.651163,
+      "totalTax": 1046834365.11628
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "기본 사례 — 2027년 양도 · 지분 25%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 3,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 9000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.25
+    },
+    "expected": {
+      "income": 754616744.186047,
+      "taxBase": 752116744.186047,
+      "incomeTax": 279949032.55814,
+      "totalTax": 307943935.813954
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "기본 사례 — 2028년 양도 · 지분 75%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 3,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 1,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 9000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.75
+    },
+    "expected": {
+      "income": 2998000000,
+      "taxBase": 2995500000,
+      "incomeTax": 1282035000,
+      "totalTax": 1410238500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "기본 사례 — 2028년 양도 · 지분 25%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 3,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 1,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 9000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.25
+    },
+    "expected": {
+      "income": 999333333.333334,
+      "taxBase": 996833333.333334,
+      "incomeTax": 382730000,
+      "totalTax": 421003000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "기본 사례 — 2029년 양도 · 지분 75%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 3,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 9000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.75
+    },
+    "expected": {
+      "income": 3748000000,
+      "taxBase": 3745500000,
+      "incomeTax": 1619535000,
+      "totalTax": 1781488500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "기본 사례 — 2029년 양도 · 지분 25%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 3,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 9000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.25
+    },
+    "expected": {
+      "income": 1249333333.33333,
+      "taxBase": 1246833333.33333,
+      "incomeTax": 495135000,
+      "totalTax": 544648500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 0 · 미입주 — 2027년 양도 · 지분 75%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 6000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.75
+    },
+    "expected": {
+      "income": 1798973023.25581,
+      "taxBase": 1796473023.25581,
+      "incomeTax": 742472860.465116,
+      "totalTax": 816720146.511628
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 0 · 미입주 — 2027년 양도 · 지분 25%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 6000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.25
+    },
+    "expected": {
+      "income": 599657674.418605,
+      "taxBase": 597157674.418605,
+      "incomeTax": 214866223.255814,
+      "totalTax": 236352845.581395
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 0 · 미입주 — 2028년 양도 · 지분 75%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 6000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.75
+    },
+    "expected": {
+      "income": 2051966511.62791,
+      "taxBase": 2049466511.62791,
+      "incomeTax": 856319930.232558,
+      "totalTax": 941951923.255814
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 0 · 미입주 — 2028년 양도 · 지분 25%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 6000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.25
+    },
+    "expected": {
+      "income": 683988837.209302,
+      "taxBase": 681488837.209302,
+      "incomeTax": 250285311.627907,
+      "totalTax": 275313842.790698
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 0 · 미입주 — 2029년 양도 · 지분 75%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 6000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.75
+    },
+    "expected": {
+      "income": 2352000000,
+      "taxBase": 2349500000,
+      "incomeTax": 991335000,
+      "totalTax": 1090468500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 0 · 미입주 — 2029년 양도 · 지분 25%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 180000000,
+      "acquisitionDate": "2015-04-20",
+      "acquisitionPrice": 1900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2019-03-11",
+      "assessedValue": 2400000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 6000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.25
+    },
+    "expected": {
+      "income": 784000000,
+      "taxBase": 781500000,
+      "incomeTax": 292290000,
+      "totalTax": 321519000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "장기 거주 12년 · 단독 60/40 — 2027년 양도 · 지분 60%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 500000000,
+      "acquisitionDate": "2005-03-10",
+      "acquisitionPrice": 600000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 12,
+      "dispositionDate": "2019-06-01",
+      "assessedValue": 1800000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 4200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.6
+    },
+    "expected": {
+      "income": 329440993.78882,
+      "taxBase": 326940993.78882,
+      "incomeTax": 104836397.515528,
+      "totalTax": 115320037.267081
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "장기 거주 12년 · 단독 60/40 — 2027년 양도 · 지분 40%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 500000000,
+      "acquisitionDate": "2005-03-10",
+      "acquisitionPrice": 600000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 12,
+      "dispositionDate": "2019-06-01",
+      "assessedValue": 1800000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 4200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.4
+    },
+    "expected": {
+      "income": 219627329.192547,
+      "taxBase": 217127329.192547,
+      "incomeTax": 62568385.0931677,
+      "totalTax": 68825223.6024844
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "장기 거주 12년 · 단독 60/40 — 2028년 양도 · 지분 60%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 500000000,
+      "acquisitionDate": "2005-03-10",
+      "acquisitionPrice": 600000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 12,
+      "dispositionDate": "2019-06-01",
+      "assessedValue": 1800000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 4500000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.6
+    },
+    "expected": {
+      "income": 379165217.391304,
+      "taxBase": 376665217.391304,
+      "incomeTax": 124726086.956522,
+      "totalTax": 137198695.652174
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "장기 거주 12년 · 단독 60/40 — 2028년 양도 · 지분 40%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 500000000,
+      "acquisitionDate": "2005-03-10",
+      "acquisitionPrice": 600000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 12,
+      "dispositionDate": "2019-06-01",
+      "assessedValue": 1800000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 4500000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.4
+    },
+    "expected": {
+      "income": 252776811.594203,
+      "taxBase": 250276811.594203,
+      "incomeTax": 75165188.4057971,
+      "totalTax": 82681707.2463768
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "장기 거주 12년 · 단독 60/40 — 2029년 양도 · 지분 60%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 500000000,
+      "acquisitionDate": "2005-03-10",
+      "acquisitionPrice": 600000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 12,
+      "dispositionDate": "2019-06-01",
+      "assessedValue": 1800000000,
+      "newResidenceYears": 5,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 4800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.6
+    },
+    "expected": {
+      "income": 1065000000,
+      "taxBase": 1062500000,
+      "incomeTax": 412185000,
+      "totalTax": 453403500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "장기 거주 12년 · 단독 60/40 — 2029년 양도 · 지분 40%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 500000000,
+      "acquisitionDate": "2005-03-10",
+      "acquisitionPrice": 600000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 12,
+      "dispositionDate": "2019-06-01",
+      "assessedValue": 1800000000,
+      "newResidenceYears": 5,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 4800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.4
+    },
+    "expected": {
+      "income": 710000000,
+      "taxBase": 707500000,
+      "incomeTax": 261210000,
+      "totalTax": 287331000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "청산금 수령 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "received",
+      "settlementAmount": 400000000,
+      "acquisitionDate": "2008-07-01",
+      "acquisitionPrice": 900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 8,
+      "dispositionDate": "2020-02-10",
+      "assessedValue": 3000000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 5200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 340000000,
+      "taxBase": 337500000,
+      "incomeTax": 109060000,
+      "totalTax": 119966000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "청산금 수령 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "received",
+      "settlementAmount": 400000000,
+      "acquisitionDate": "2008-07-01",
+      "acquisitionPrice": 900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 8,
+      "dispositionDate": "2020-02-10",
+      "assessedValue": 3000000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 5200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 340000000,
+      "taxBase": 337500000,
+      "incomeTax": 109060000,
+      "totalTax": 119966000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "청산금 수령 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "received",
+      "settlementAmount": 400000000,
+      "acquisitionDate": "2008-07-01",
+      "acquisitionPrice": 900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 8,
+      "dispositionDate": "2020-02-10",
+      "assessedValue": 3000000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 5200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 700000000,
+      "taxBase": 697500000,
+      "incomeTax": 257010000,
+      "totalTax": 282711000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "청산금 수령 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "received",
+      "settlementAmount": 400000000,
+      "acquisitionDate": "2008-07-01",
+      "acquisitionPrice": 900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 8,
+      "dispositionDate": "2020-02-10",
+      "assessedValue": 3000000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 5200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 700000000,
+      "taxBase": 697500000,
+      "incomeTax": 257010000,
+      "totalTax": 282711000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "청산금 수령 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "received",
+      "settlementAmount": 400000000,
+      "acquisitionDate": "2008-07-01",
+      "acquisitionPrice": 900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 8,
+      "dispositionDate": "2020-02-10",
+      "assessedValue": 3000000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 5200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 1200000000,
+      "taxBase": 1197500000,
+      "incomeTax": 472935000,
+      "totalTax": 520228500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "청산금 수령 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "received",
+      "settlementAmount": 400000000,
+      "acquisitionDate": "2008-07-01",
+      "acquisitionPrice": 900000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 8,
+      "dispositionDate": "2020-02-10",
+      "assessedValue": 3000000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 5200000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 1200000000,
+      "taxBase": 1197500000,
+      "incomeTax": 472935000,
+      "totalTax": 520228500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 5년 — 2027년 양도 · 지분 70%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 350000000,
+      "acquisitionDate": "2012-01-20",
+      "acquisitionPrice": 800000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2019-03-15",
+      "assessedValue": 1900000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 3300000000,
+      "transferExpenses": 20000000,
+      "ownershipShare": 0.7
+    },
+    "expected": {
+      "income": 1059401777.77778,
+      "taxBase": 1056901777.77778,
+      "incomeTax": 409665800,
+      "totalTax": 450632380
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 5년 — 2027년 양도 · 지분 30%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 350000000,
+      "acquisitionDate": "2012-01-20",
+      "acquisitionPrice": 800000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2019-03-15",
+      "assessedValue": 1900000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 3300000000,
+      "transferExpenses": 20000000,
+      "ownershipShare": 0.3
+    },
+    "expected": {
+      "income": 454029333.333333,
+      "taxBase": 451529333.333333,
+      "incomeTax": 154671733.333333,
+      "totalTax": 170138906.666667
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 5년 — 2028년 양도 · 지분 70%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 350000000,
+      "acquisitionDate": "2012-01-20",
+      "acquisitionPrice": 800000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2019-03-15",
+      "assessedValue": 1900000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 3300000000,
+      "transferExpenses": 20000000,
+      "ownershipShare": 0.7
+    },
+    "expected": {
+      "income": 1260290888.88889,
+      "taxBase": 1257790888.88889,
+      "incomeTax": 500065900,
+      "totalTax": 550072490
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 5년 — 2028년 양도 · 지분 30%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 350000000,
+      "acquisitionDate": "2012-01-20",
+      "acquisitionPrice": 800000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2019-03-15",
+      "assessedValue": 1900000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 3300000000,
+      "transferExpenses": 20000000,
+      "ownershipShare": 0.3
+    },
+    "expected": {
+      "income": 540124666.666667,
+      "taxBase": 537624666.666667,
+      "incomeTax": 189862360,
+      "totalTax": 208848596
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 5년 — 2029년 양도 · 지분 70%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 350000000,
+      "acquisitionDate": "2012-01-20",
+      "acquisitionPrice": 800000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2019-03-15",
+      "assessedValue": 1900000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 3300000000,
+      "transferExpenses": 20000000,
+      "ownershipShare": 0.7
+    },
+    "expected": {
+      "income": 1233835555.55556,
+      "taxBase": 1231335555.55556,
+      "incomeTax": 488161000,
+      "totalTax": 536977100
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 5년 — 2029년 양도 · 지분 30%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 350000000,
+      "acquisitionDate": "2012-01-20",
+      "acquisitionPrice": 800000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2019-03-15",
+      "assessedValue": 1900000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 3300000000,
+      "transferExpenses": 20000000,
+      "ownershipShare": 0.3
+    },
+    "expected": {
+      "income": 528786666.666667,
+      "taxBase": 526286666.666667,
+      "incomeTax": 185100400,
+      "totalTax": 203610440
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 없음 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 300000000,
+      "acquisitionDate": "2011-05-05",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2018-04-01",
+      "assessedValue": 1500000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 2800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 640000000,
+      "taxBase": 637500000,
+      "incomeTax": 231810000,
+      "totalTax": 254991000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 없음 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 300000000,
+      "acquisitionDate": "2011-05-05",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2018-04-01",
+      "assessedValue": 1500000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 2800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 640000000,
+      "taxBase": 637500000,
+      "incomeTax": 231810000,
+      "totalTax": 254991000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 없음 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 300000000,
+      "acquisitionDate": "2011-05-05",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2018-04-01",
+      "assessedValue": 1500000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 2800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 769166666.666667,
+      "taxBase": 766666666.666667,
+      "incomeTax": 286060000,
+      "totalTax": 314666000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 없음 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 300000000,
+      "acquisitionDate": "2011-05-05",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2018-04-01",
+      "assessedValue": 1500000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 2800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 769166666.666667,
+      "taxBase": 766666666.666667,
+      "incomeTax": 286060000,
+      "totalTax": 314666000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 없음 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 300000000,
+      "acquisitionDate": "2011-05-05",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2018-04-01",
+      "assessedValue": 1500000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 2800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 900000000,
+      "taxBase": 897500000,
+      "incomeTax": 341010000,
+      "totalTax": 375111000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "비과세 미적용 · 거주 없음 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": false,
+      "settlementType": "paid",
+      "settlementAmount": 300000000,
+      "acquisitionDate": "2011-05-05",
+      "acquisitionPrice": 700000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 0,
+      "dispositionDate": "2018-04-01",
+      "assessedValue": 1500000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 2800000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 900000000,
+      "taxBase": 897500000,
+      "incomeTax": 341010000,
+      "totalTax": 375111000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "한도 초과 (고가 · 장기 거주) — 2027년 양도 · 지분 90%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 200000000,
+      "acquisitionDate": "2001-02-01",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 15,
+      "dispositionDate": "2019-01-15",
+      "assessedValue": 4000000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 15000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.9
+    },
+    "expected": {
+      "income": 2521378285.71429,
+      "taxBase": 2518878285.71429,
+      "incomeTax": 1067555228.57143,
+      "totalTax": 1174310751.42857
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "한도 초과 (고가 · 장기 거주) — 2027년 양도 · 지분 10%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 200000000,
+      "acquisitionDate": "2001-02-01",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 15,
+      "dispositionDate": "2019-01-15",
+      "assessedValue": 4000000000,
+      "newResidenceYears": 3,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 15000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.1
+    },
+    "expected": {
+      "income": 280153142.857143,
+      "taxBase": 277653142.857143,
+      "incomeTax": 85568194.2857142,
+      "totalTax": 94125013.7142856
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "한도 초과 (고가 · 장기 거주) — 2028년 양도 · 지분 90%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 200000000,
+      "acquisitionDate": "2001-02-01",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 15,
+      "dispositionDate": "2019-01-15",
+      "assessedValue": 4000000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 15000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.9
+    },
+    "expected": {
+      "income": 10040400000,
+      "taxBase": 10037900000,
+      "incomeTax": 4451115000,
+      "totalTax": 4896226500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "한도 초과 (고가 · 장기 거주) — 2028년 양도 · 지분 10%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 200000000,
+      "acquisitionDate": "2001-02-01",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 15,
+      "dispositionDate": "2019-01-15",
+      "assessedValue": 4000000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 15000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.1
+    },
+    "expected": {
+      "income": 1115600000,
+      "taxBase": 1113100000,
+      "incomeTax": 434955000,
+      "totalTax": 478450500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "한도 초과 (고가 · 장기 거주) — 2029년 양도 · 지분 90%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 200000000,
+      "acquisitionDate": "2001-02-01",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 15,
+      "dispositionDate": "2019-01-15",
+      "assessedValue": 4000000000,
+      "newResidenceYears": 5,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 15000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.9
+    },
+    "expected": {
+      "income": 10940400000,
+      "taxBase": 10937900000,
+      "incomeTax": 4856115000,
+      "totalTax": 5341726500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "한도 초과 (고가 · 장기 거주) — 2029년 양도 · 지분 10%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 200000000,
+      "acquisitionDate": "2001-02-01",
+      "acquisitionPrice": 500000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 15,
+      "dispositionDate": "2019-01-15",
+      "assessedValue": 4000000000,
+      "newResidenceYears": 5,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 15000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.1
+    },
+    "expected": {
+      "income": 1215600000,
+      "taxBase": 1213100000,
+      "incomeTax": 479955000,
+      "totalTax": 527950500
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "보유 3년 미만 청산금분 · 거주 2년 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 600000000,
+      "acquisitionDate": "2014-08-08",
+      "acquisitionPrice": 1000000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 2,
+      "dispositionDate": "2025-06-01",
+      "assessedValue": 2200000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 4000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 480000000,
+      "taxBase": 477500000,
+      "incomeTax": 165060000,
+      "totalTax": 181566000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "보유 3년 미만 청산금분 · 거주 2년 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 600000000,
+      "acquisitionDate": "2014-08-08",
+      "acquisitionPrice": 1000000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 2,
+      "dispositionDate": "2025-06-01",
+      "assessedValue": 2200000000,
+      "newResidenceYears": 0,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 4000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 480000000,
+      "taxBase": 477500000,
+      "incomeTax": 165060000,
+      "totalTax": 181566000
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "보유 3년 미만 청산금분 · 거주 2년 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 600000000,
+      "acquisitionDate": "2014-08-08",
+      "acquisitionPrice": 1000000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 2,
+      "dispositionDate": "2025-06-01",
+      "assessedValue": 2200000000,
+      "newResidenceYears": 1,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 4000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 552300000,
+      "taxBase": 549800000,
+      "incomeTax": 194976000,
+      "totalTax": 214473600
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "보유 3년 미만 청산금분 · 거주 2년 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 600000000,
+      "acquisitionDate": "2014-08-08",
+      "acquisitionPrice": 1000000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 2,
+      "dispositionDate": "2025-06-01",
+      "assessedValue": 2200000000,
+      "newResidenceYears": 1,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 4000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 552300000,
+      "taxBase": 549800000,
+      "incomeTax": 194976000,
+      "totalTax": 214473600
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "보유 3년 미만 청산금분 · 거주 2년 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 600000000,
+      "acquisitionDate": "2014-08-08",
+      "acquisitionPrice": 1000000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 2,
+      "dispositionDate": "2025-06-01",
+      "assessedValue": 2200000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 4000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 585600000,
+      "taxBase": 583100000,
+      "incomeTax": 208962000,
+      "totalTax": 229858200
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "보유 3년 미만 청산금분 · 거주 2년 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 600000000,
+      "acquisitionDate": "2014-08-08",
+      "acquisitionPrice": 1000000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 2,
+      "dispositionDate": "2025-06-01",
+      "assessedValue": 2200000000,
+      "newResidenceYears": 2,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 4000000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 585600000,
+      "taxBase": 583100000,
+      "incomeTax": 208962000,
+      "totalTax": 229858200
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 9년 · 신축 4년 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 250000000,
+      "acquisitionDate": "2009-09-09",
+      "acquisitionPrice": 450000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2017-11-11",
+      "assessedValue": 1300000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 2600000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 131888337.468983,
+      "taxBase": 129388337.468983,
+      "incomeTax": 29845918.1141439,
+      "totalTax": 32830509.9255583
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 9년 · 신축 4년 — 2027년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 250000000,
+      "acquisitionDate": "2009-09-09",
+      "acquisitionPrice": 450000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2017-11-11",
+      "assessedValue": 1300000000,
+      "newResidenceYears": 4,
+      "newAcquisitionTax": 0,
+      "transferDate": "2027-12-31",
+      "transferPrice": 2600000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 131888337.468983,
+      "taxBase": 129388337.468983,
+      "incomeTax": 29845918.1141439,
+      "totalTax": 32830509.9255583
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 9년 · 신축 4년 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 250000000,
+      "acquisitionDate": "2009-09-09",
+      "acquisitionPrice": 450000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2017-11-11",
+      "assessedValue": 1300000000,
+      "newResidenceYears": 5,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 2700000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 126568100.358423,
+      "taxBase": 124068100.358423,
+      "incomeTax": 27983835.125448,
+      "totalTax": 30782218.6379928
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 9년 · 신축 4년 — 2028년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 250000000,
+      "acquisitionDate": "2009-09-09",
+      "acquisitionPrice": 450000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2017-11-11",
+      "assessedValue": 1300000000,
+      "newResidenceYears": 5,
+      "newAcquisitionTax": 0,
+      "transferDate": "2028-12-31",
+      "transferPrice": 2700000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 126568100.358423,
+      "taxBase": 124068100.358423,
+      "incomeTax": 27983835.125448,
+      "totalTax": 30782218.6379928
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 9년 · 신축 4년 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 250000000,
+      "acquisitionDate": "2009-09-09",
+      "acquisitionPrice": 450000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2017-11-11",
+      "assessedValue": 1300000000,
+      "newResidenceYears": 6,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 2900000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 149388209.121246,
+      "taxBase": 146888209.121246,
+      "incomeTax": 35970873.192436,
+      "totalTax": 39567960.5116796
+    },
+    "flatBasicDeduction": true
+  },
+  {
+    "name": "거주 9년 · 신축 4년 — 2029년 양도 · 지분 50%",
+    "input": {
+      "scenario": "newHouse",
+      "exemption": true,
+      "settlementType": "paid",
+      "settlementAmount": 250000000,
+      "acquisitionDate": "2009-09-09",
+      "acquisitionPrice": 450000000,
+      "acquisitionExpenses": 0,
+      "residenceYears": 5,
+      "dispositionDate": "2017-11-11",
+      "assessedValue": 1300000000,
+      "newResidenceYears": 6,
+      "newAcquisitionTax": 0,
+      "transferDate": "2029-12-31",
+      "transferPrice": 2900000000,
+      "transferExpenses": 0,
+      "ownershipShare": 0.5
+    },
+    "expected": {
+      "income": 149388209.121246,
+      "taxBase": 146888209.121246,
+      "incomeTax": 35970873.192436,
+      "totalTax": 39567960.5116796
+    },
+    "flatBasicDeduction": true
+  }
+]

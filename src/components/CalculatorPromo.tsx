@@ -9,7 +9,8 @@ interface Props {
 
 /** 재건축·재개발 양도세 계산기 바로가기 */
 export default function CalculatorPromo({ variant }: Props) {
-  const calc = CALCULATORS[0];
+  const calc =
+    CALCULATORS.find((item) => item.slug === 'reconstruction-capital-gains-tax') || CALCULATORS[0];
   const href = `/calculators/${calc.slug}/`;
 
   if (variant === 'home') {

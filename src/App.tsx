@@ -10,6 +10,7 @@ import ColumnsPage from './components/ColumnsPage';
 import ColumnDetailPage from './components/ColumnDetailPage';
 import CalculatorPromo from './components/CalculatorPromo';
 import CalculatorsPage from './components/CalculatorsPage';
+import HoldingTaxCalculator from './components/HoldingTaxCalculator';
 import ReconstructionCgtCalculator from './components/ReconstructionCgtCalculator';
 import NotFoundPage from './components/NotFoundPage';
 import Footer from './components/Footer';
@@ -71,6 +72,12 @@ export default function App({ pathname }: AppProps) {
         // 계산기를 추가하면 slug 별로 화면을 연결합니다.
         if (route.calculator.slug === 'reconstruction-capital-gains-tax') {
           return <ReconstructionCgtCalculator calculator={route.calculator} />;
+        }
+        if (route.calculator.slug === 'capital-gains-tax') {
+          return <ReconstructionCgtCalculator calculator={route.calculator} variant="house" />;
+        }
+        if (route.calculator.slug === 'holding-tax') {
+          return <HoldingTaxCalculator calculator={route.calculator} />;
         }
         return <NotFoundPage />;
       default:
