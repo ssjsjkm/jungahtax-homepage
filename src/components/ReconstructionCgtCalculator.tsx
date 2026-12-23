@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Phone } from 'lucide-react';
 import { CGT_PARAMS } from '../data/capitalGainsTaxParams';
 import { CalculatorMeta } from '../data/calculators';
-import { RECONSTRUCTION_CGT_EXAMPLE, RECONSTRUCTION_CGT_FAQ } from '../data/reconstructionCgtFaq';
+import { RECONSTRUCTION_CGT_FAQ } from '../data/reconstructionCgtFaq';
 import { SITE_CONFIG } from '../data/siteConfig';
 import {
   calculateCgt,
@@ -1117,38 +1117,10 @@ export default function ReconstructionCgtCalculator({
           )}
         </section>
 
-        {/* 계산 예시·자주 묻는 질문·유의사항 (검색 엔진·AI가 읽는 정적 본문) */}
+        {/* 자주 묻는 질문·유의사항 (검색 엔진·AI가 읽는 정적 본문) */}
         <section className="mt-14 magazine-prose max-w-none">
           {!isHouseVariant && (
             <>
-          <h2>계산 예시</h2>
-          <p>{RECONSTRUCTION_CGT_EXAMPLE.assumption}</p>
-          <div className="magazine-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  {RECONSTRUCTION_CGT_EXAMPLE.headers.map((header) => (
-                    <th key={header}>{header}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {RECONSTRUCTION_CGT_EXAMPLE.rows.map((row) => (
-                  <tr key={row[0]}>
-                    {row.map((cell, index) => (
-                      <td key={`${row[0]}-${index}`}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p>
-            {RECONSTRUCTION_CGT_EXAMPLE.unit}
-            <br />
-            <strong>{RECONSTRUCTION_CGT_EXAMPLE.result}</strong>
-          </p>
-
           <h2>자주 묻는 질문</h2>
           {RECONSTRUCTION_CGT_FAQ.map((item) => (
             <div key={item.question}>
