@@ -11,6 +11,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CGT_PARAMS } from '../src/data/capitalGainsTaxParams';
 import { calculateHoldingTax, HoldingTaxInput } from '../src/lib/holdingTax';
+import {
+  calculateInheritedCgt,
+  HEIR_NOTE_EXCEL,
+  InheritedInput,
+  OrderNote,
+  validateInheritedInput,
+} from '../src/lib/inheritedHouseCgt';
 import { calculateCgt, CgtInput, CgtResult } from '../src/lib/reconstructionCgt';
 
 interface Fixture {
@@ -188,10 +195,159 @@ for (const check of holdingChecks) {
   }
 }
 
+// ── 상속주택 양도세: 엑셀 「상속주택 양도세 계산기」의 '계산' 시트와 대조 (판정 문구 포함)
+interface InheritedFixture {
+  name: string;
+  input: InheritedInput;
+  expected: {
+    heirs: Record<string, string | number | null>[];
+    filingDeadline: string;
+    totalTaxSum: number;
+    netCashSum: number;
+    general?: Record<string, string | number | null> & {
+      columns: Record<string, Record<string, string | number>>;
+    };
+  };
+}
+const inheritedFixtures = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'scripts', 'inherited-house-fixtures.json'), 'utf-8'),
+) as InheritedFixture[];
+const same = (actual: unknown, expected: unknown) => {
+  if (typeof expected === 'number') {
+    return typeof actual === 'number' && Math.abs(actual - expected) <= TOLERANCE;
+  }
+  return (actual ?? '') === (expected ?? '');
+};
+const yn = (value: boolean) => (value ? 'Y' : 'N');
+for (const fixture of inheritedFixtures) {
+  const mismatches: string[] = [];
+  const check = (label: string, actual: unknown, expected: unknown) => {
+    if (!same(actual, expected)) mismatches.push(`  ${label}: 엑셀 ${expected} ≠ 계산기 ${actual}`);
+  };
+  // 일반주택 지분율 합계는 엑셀이 확인 사유로만 표시하고 화면은 입력 오류로 막음
+  const inputErrors = validateInheritedInput(fixture.input).filter(
+    (message) => !message.startsWith('일반주택 지분율'),
+  );
+  if (inputErrors.length > 0) mismatches.push(`  입력 점검 실패: ${inputErrors.join(' / ')}`);
+  const result = calculateInheritedCgt(fixture.input);
+  fixture.expected.heirs.forEach((expected, index) => {
+    const h = result.heirs[index];
+    const actual: Record<string, string | number> = {
+      shareClass: h.shareClass,
+      priority: result.priority,
+      householdStatus: h.householdStatus,
+      specialStatus: h.specialStatus,
+      residenceRequired: h.active ? (h.residenceRequired ? '필요' : '불필요') : '-',
+      exemptionHoldingYears: h.exemptionHoldingYears,
+      ownResidenceYears: h.ownResidenceYears,
+      residenceYears: h.residenceYears,
+      exemptionResidenceYears: h.exemptionResidenceYears,
+      autoExemption: h.autoExemption,
+      exemption: h.active ? yn(h.exemption) : '-',
+      treatment: h.treatment,
+      notes: h.active ? h.notes.map((note) => HEIR_NOTE_EXCEL[note]).join('') : '-',
+      transferPrice: h.transferPrice,
+      acquisitionPrice: h.acquisitionPrice,
+      expenses: h.expenses,
+      gain: h.gain,
+      taxableGain: h.taxableGain,
+      inhKind: h.inherited.kind,
+      inhHoldingRate: h.inherited.holdingRate,
+      inhResidenceRate: h.inherited.residenceRate,
+      inhRate: h.inherited.rate,
+      inhAmount: h.inherited.amount,
+      addGain: h.addGain,
+      addHoldingYears: h.added.holdingYears,
+      addTaxableGain: h.addTaxableGain,
+      addResidenceYears: h.added.residenceYears,
+      addKind: h.added.kind,
+      addRate: h.added.rate,
+      addAmount: h.added.amount,
+      totalTaxableGain: h.totalTaxableGain,
+      longTermDeduction: h.longTermDeduction,
+      income: h.income,
+      basicDeduction: h.basicDeduction,
+      taxBase: h.taxBase,
+      rateHoldingYears: h.rateHoldingYears,
+      basicRateTax: h.basicRateTax,
+      shortTermTax: h.shortTermTax,
+      incomeTax: h.incomeTax,
+      localIncomeTax: h.localIncomeTax,
+      totalTax: h.totalTax,
+      netCash: h.netCash,
+    };
+    for (const [key, value] of Object.entries(expected)) {
+      // 지분이 없는 상속인은 엑셀이 선순위 판정만 표시
+      if (!h.active && key === 'priority') continue;
+      check(`${h.name} ${key}`, actual[key], value);
+    }
+  });
+  check('신고기한', result.filingDeadline, fixture.expected.filingDeadline);
+  check('총 납부세액 합계', result.totals.totalTax, fixture.expected.totalTaxSum);
+  check('세후 수령액 합계', result.totals.netCash, fixture.expected.netCashSum);
+
+  const eg = fixture.expected.general;
+  const g = result.general;
+  if (eg && !g) mismatches.push('  일반주택 결과가 없습니다.');
+  if (eg && g) {
+    const won = (value: number) => Math.round(value).toLocaleString('en-US');
+    const orderNoteExcel: Record<OrderNote, string> = {
+      generalNotCounted: '입력 32행(다른 주택 수)에 일반주택을 넣었는지 확인. ',
+      addShareIgnored: '추가 취득 지분은 순서 비교에 미반영. ',
+      shareSumNot100: '일반주택 지분율 합계가 100%가 아님. ',
+      consult: g.verdictExcel,
+    };
+    const actual: Record<string, string | number> = {
+      heirName: g.heirName,
+      treatment: g.treatment,
+      ownedAtInheritance: yn(g.ownedAtInheritance),
+      acquiredBefore2013: yn(g.acquiredBefore2013),
+      giftWithinTwoYears: yn(g.giftWithinTwoYears),
+      holdingYears: g.holdingYears,
+      residenceYears: g.residenceYears,
+      ownRequirement: g.ownRequirement,
+      verdictExcel: g.verdictExcel,
+      exempt: yn(g.exempt),
+      generalNowTax: g.generalNowTax,
+      orderAFirst: g.orderA.first,
+      orderASecond: g.orderA.second,
+      orderATotal: g.orderA.total,
+      orderBFirst: g.orderB.first,
+      orderBSecond: g.orderB.second,
+      orderBTotal: g.orderB.total,
+      better:
+        g.better === 'general'
+          ? `일반주택 먼저 (차이 ${won(g.difference)}원)`
+          : g.better === 'inherited'
+            ? `상속주택 먼저 (차이 ${won(g.difference)}원)`
+            : '차이 없음',
+      notes: g.notes.map((note) => orderNoteExcel[note]).join(''),
+    };
+    for (const [key, value] of Object.entries(eg)) {
+      if (key === 'columns') continue;
+      check(`일반주택 ${key}`, actual[key], value);
+    }
+    for (const [name, expectedColumn] of Object.entries(eg.columns)) {
+      const column = g.columns[name as keyof typeof g.columns] as unknown as Record<string, unknown>;
+      for (const [key, value] of Object.entries(expectedColumn)) {
+        check(`일반주택 ${name} ${key}`, column[key], value);
+      }
+    }
+  }
+  if (mismatches.length > 0) {
+    failed += 1;
+    console.error(`✗ [상속주택] ${fixture.name}\n${mismatches.join('\n')}`);
+  } else {
+    console.log(
+      `✓ [상속주택] ${fixture.name} — 세액 합계 ${Math.round(result.totals.totalTax).toLocaleString('ko-KR')}원`,
+    );
+  }
+}
+
 if (failed > 0) {
   console.error(`\n[계산기 검증] ${failed}건이 기대값과 다릅니다.`);
   process.exit(1);
 }
 console.log(
-  `\n[계산기 검증] 양도세 엑셀 대조 ${fixtures.length}건, 세액감면 ${reductionChecked}건, 보유세 ${holdingFixtures.length + holdingChecks.length}건 모두 일치합니다.`,
+  `\n[계산기 검증] 양도세 엑셀 대조 ${fixtures.length}건, 세액감면 ${reductionChecked}건, 보유세 ${holdingFixtures.length + holdingChecks.length}건, 상속주택 ${inheritedFixtures.length}건 모두 일치합니다.`,
 );

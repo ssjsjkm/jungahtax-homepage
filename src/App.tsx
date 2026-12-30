@@ -11,6 +11,7 @@ import ColumnDetailPage from './components/ColumnDetailPage';
 import CalculatorPromo from './components/CalculatorPromo';
 import CalculatorsPage from './components/CalculatorsPage';
 import HoldingTaxCalculator from './components/HoldingTaxCalculator';
+import InheritedHouseCalculator from './components/InheritedHouseCalculator';
 import ReconstructionCgtCalculator from './components/ReconstructionCgtCalculator';
 import NotFoundPage from './components/NotFoundPage';
 import Footer from './components/Footer';
@@ -75,6 +76,9 @@ export default function App({ pathname }: AppProps) {
         }
         if (route.calculator.slug === 'capital-gains-tax') {
           return <ReconstructionCgtCalculator calculator={route.calculator} variant="house" />;
+        }
+        if (route.calculator.slug === 'inherited-house-capital-gains-tax') {
+          return <InheritedHouseCalculator calculator={route.calculator} />;
         }
         if (route.calculator.slug === 'holding-tax') {
           return <HoldingTaxCalculator calculator={route.calculator} />;
