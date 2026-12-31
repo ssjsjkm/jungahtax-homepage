@@ -119,6 +119,14 @@ function toAbsoluteUrl(pathOrUrl: string, baseUrl: string): string {
 export function getPageMetadata(route: PageRoute) {
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, '');
   const defaultOgImageUrl = toAbsoluteUrl(SITE_CONFIG.defaultOgImage, baseUrl);
+  // 모든 페이지가 같은 사업체를 가리키도록 하는 고정 식별자 (상세 정보는 홈 화면에 있음)
+  const organizationId = `${baseUrl}/#organization`;
+  const organizationRef = {
+    '@type': 'AccountingService',
+    '@id': organizationId,
+    name: SITE_CONFIG.siteName,
+    url: `${baseUrl}/`,
+  };
 
   if (route.type === 'home') {
     const url = `${baseUrl}/`;
@@ -128,19 +136,31 @@ export function getPageMetadata(route: PageRoute) {
       {
         '@context': 'https://schema.org',
         '@type': 'AccountingService',
+        '@id': organizationId,
         name: SITE_CONFIG.siteName,
         url,
+        logo: toAbsoluteUrl(SITE_CONFIG.business.logo, baseUrl),
         image: defaultOgImageUrl,
         description,
-        telephone: DEFAULT_WEBSITE_DATA.representative.phone || SITE_CONFIG.phone,
+        telephone: SITE_CONFIG.business.phoneInternational,
         email: DEFAULT_WEBSITE_DATA.representative.email || SITE_CONFIG.email,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: DEFAULT_WEBSITE_DATA.representative.address || SITE_CONFIG.address,
-          addressLocality: '강남구',
-          addressRegion: '서울특별시',
+          streetAddress: SITE_CONFIG.business.streetAddress,
+          addressLocality: SITE_CONFIG.business.addressLocality,
+          addressRegion: SITE_CONFIG.business.addressRegion,
+          postalCode: SITE_CONFIG.business.postalCode,
           addressCountry: 'KR',
         },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: SITE_CONFIG.business.openingDays,
+            opens: SITE_CONFIG.business.opens,
+            closes: SITE_CONFIG.business.closes,
+          },
+        ],
+        sameAs: SITE_CONFIG.business.sameAs,
         founder: {
           '@type': 'Person',
           name: DEFAULT_WEBSITE_DATA.representative.name,
@@ -282,16 +302,9 @@ export function getPageMetadata(route: PageRoute) {
           '@type': 'Person',
           name: article.author,
           jobTitle: SITE_CONFIG.representativeRole,
-          worksFor: {
-            '@type': 'Organization',
-            name: SITE_CONFIG.siteName,
-          },
+          worksFor: organizationRef,
         },
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.siteName,
-          url: `${baseUrl}/`,
-        },
+        publisher: organizationRef,
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': url,
@@ -406,13 +419,9 @@ export function getPageMetadata(route: PageRoute) {
           '@type': 'Person',
           name: SITE_CONFIG.representativeName,
           jobTitle: SITE_CONFIG.representativeRole,
-          worksFor: { '@type': 'Organization', name: SITE_CONFIG.siteName },
+          worksFor: organizationRef,
         },
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.siteName,
-          url: `${baseUrl}/`,
-        },
+        publisher: organizationRef,
       },
       {
         '@context': 'https://schema.org',

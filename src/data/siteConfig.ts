@@ -15,4 +15,23 @@ export const SITE_CONFIG = {
   naverMapUrl:
     "https://map.naver.com/?query=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C%20151",
   copyrightYear: 2026,
+
+  /**
+   * 검색엔진·AI가 읽는 사업체 정보 (구조화 데이터)
+   * 네이버 플레이스·구글 비즈니스 프로필에 등록한 표기와 같게 유지하세요.
+   */
+  business: {
+    logo: "/images/logo.png",
+    phoneInternational: "+82-2-501-3017",
+    streetAddress: "테헤란로 151, 902호 (역삼동, 역삼하이츠빌딩)",
+    addressLocality: "강남구",
+    addressRegion: "서울특별시",
+    postalCode: "06132",
+    /** 영업시간: 평일 9시~18시, 주말·공휴일 휴무 */
+    openingDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "18:00",
+    /** 같은 사업체의 외부 프로필 (네이버 블로그, 네이버 플레이스) */
+    sameAs: ["https://blog.naver.com/ksjtaxadv", "https://naver.me/5g4f6fhz"],
+  },
 };
