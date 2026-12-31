@@ -1,8 +1,8 @@
 import { WebsiteData } from '../types';
 
 export const DEFAULT_WEBSITE_DATA: WebsiteData = {
-  heroTitle: "세금의 차이를 만드는 것,\n부동산을 이해하는 깊이입니다.",
-  heroDescription: "부동산 취득부터 보유, 양도, 상속·증여까지.\n부동산의 권리관계와 거래 구조를 이해하고, 고객의 상황과 계획에 맞는 세금의 방향을 제시합니다.",
+  heroTitle: "부동산 세금,\n취득부터 상속까지.",
+  heroDescription: "부동산의 특성과 거래 구조를 이해하고, 복잡한 세금 문제를 검토합니다.\n아파트·상가·토지의 상속재산 평가부터 상속세 신고, 증여와 양도까지 함께 봅니다.",
   workHeading: "부동산 세금, 거래의 전후를 함께 봅니다.",
   workIntro: [
     "같은 부동산이라도 취득 시기와 경위, 보유 현황, 거래 방식에 따라 세금은 달라집니다.",
@@ -12,46 +12,52 @@ export const DEFAULT_WEBSITE_DATA: WebsiteData = {
   workClosing: "",
   situations: [
     {
+      title: "부동산 상속",
+      description: "상속재산 평가, 재산 분할, 상속세 신고와 세무조사 대응"
+    },
+    {
+      title: "증여 및 가족 간 거래",
+      description: "사전 증여, 부담부증여, 저가양도, 교환 등 검토"
+    },
+    {
       title: "부동산 양도",
-      description: "매도 시점과 순서, 감면 여부 검토"
+      description: "매도 시점과 순서, 비과세·감면 여부 검토"
     },
     {
       title: "재건축·재개발",
       description: "조합원입주권, 분양권 및 정비사업 단계별 세금 검토"
     },
     {
-      title: "상속·증여 및 가족 간 거래",
-      description: "사전 증여, 저가양도, 교환, 부담부증여 등 검토"
-    },
-    {
-      title: "부동산 취득·보유",
-      description: "취득세, 보유세, 임대소득 등 취득부터 보유까지의 세금 검토"
-    },
-    {
-      title: "상가·토지 및 특수 거래",
-      description: "겸용주택, 상업용 부동산, 토지수용 등 복잡한 거래의 세무 검토"
+      title: "상가·토지 및 부동산 사업자",
+      description: "상업용 부동산, 토지수용, 임대업·매매업의 세무 검토"
     }
   ],
   practiceCards: [
     {
       number: "01",
-      title: "부동산 양도소득세",
-      description: "양도소득세 신고 및 절세 자문, 비과세·감면 요건 검토, 다주택자 양도 전략"
+      title: "상속세 신고대리",
+      tags: ["부동산 상속 · 상속재산 평가 · 상속세 신고"],
+      description: "상속재산 평가, 재산 분할 검토, 상속세 신고, 세무조사 대응",
+      href: "/services/inheritance-tax/",
+      core: true
     },
     {
       number: "02",
-      title: "재건축·재개발 세무",
-      description: "조합원입주권, 분양권, 청산금, 정비사업 단계별 양도세·취득세 자문"
+      title: "양도세, 증여세 신고 및 자문",
+      tags: ["부동산 증여 · 부담부증여 · 가족간거래", "주택 · 재건축·재개발 · 상가·토지"],
+      description: "양도소득세·증여세 신고와 거래 전 세금 검토",
+      href: "/services/capital-gains-gift-tax/",
+      core: true
     },
     {
       number: "03",
-      title: "상속·증여",
-      description: "상속·증여세 신고, 사전 증여 및 가족 간 거래 자문"
+      title: "부동산 사업자 세무",
+      description: "부동산 임대업 · 매매업의 부가세 · 종합소득세"
     },
     {
       number: "04",
-      title: "부동산 임대업 및 사업자 세무",
-      description: "부동산 임대사업자의 부가가치세·종합소득세 신고 및 기타 사업자 세무"
+      title: "경정청구 및 컨설팅",
+      description: "부동산 매수 및 자금출처조사 상담, 부동산 취득/양도세 경정청구, 수용토지감면"
     }
   ],
   regionsCovered: ["개포", "대치", "역삼", "압구정", "신사", "반포", "서초", "방배", "성수", "과천"],

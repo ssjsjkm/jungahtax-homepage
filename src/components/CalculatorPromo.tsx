@@ -14,6 +14,7 @@ export default function CalculatorPromo({ variant }: Props) {
   const href = `/calculators/${calc.slug}/`;
 
   if (variant === 'home') {
+    const listHref = '/calculators/';
     return (
       <section aria-label="세금 계산기" className="bg-white border-b border-stone-200">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
@@ -24,18 +25,18 @@ export default function CalculatorPromo({ variant }: Props) {
             <div>
               <p className="text-xs font-semibold text-[#142d54] mb-1">세금 계산기</p>
               <h2 className="text-lg sm:text-xl font-serif font-bold text-stone-900">
-                <a href={href} className="hover:text-[#142d54] transition-colors">
-                  {calc.title}
+                <a href={listHref} className="hover:text-[#142d54] transition-colors">
+                  상속세 · 증여세 · 양도세 · 취득세 계산기
                 </a>
               </h2>
               <p className="mt-1.5 text-sm text-stone-600 leading-relaxed">
-                원조합원·승계조합원의 입주권과 신축주택 양도세, 청산금 양도세를 단계별 계산
-                과정과 함께 확인해 보세요.
+                무엇이 과세되고 어떤 공제와 감면이 적용되는지, 질문에 답하면서 계산 과정과 함께
+                확인해 보세요.
               </p>
             </div>
           </div>
           <a
-            href={href}
+            href={listHref}
             className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#142d54] text-white text-sm font-semibold rounded-lg hover:bg-[#1f3f70] transition-colors whitespace-nowrap shrink-0"
           >
             계산해 보기

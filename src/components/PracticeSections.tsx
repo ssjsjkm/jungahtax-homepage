@@ -65,14 +65,23 @@ export default function PracticeSections({
             {practiceCards.map((card) => (
               <div
                 key={card.number}
-                className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-2"
+                className={`bg-white border rounded-xl p-6 shadow-sm space-y-2 ${
+                  card.core ? 'border-[#142d54]' : 'border-stone-200'
+                }`}
               >
+                {card.core && <p className="text-xs font-semibold text-[#142d54]">핵심 서비스</p>}
                 <div className="flex items-baseline gap-2.5">
                   <span className="font-mono text-xs font-bold text-[#142d54] tabular-nums shrink-0">
                     {card.number}.
                   </span>
                   <h4 className="text-sm sm:text-base font-serif font-bold text-stone-900">
-                    {card.title}
+                    {card.href ? (
+                      <a href={card.href} className="hover:text-[#142d54] transition-colors">
+                        {card.title}
+                      </a>
+                    ) : (
+                      card.title
+                    )}
                   </h4>
                 </div>
                 {card.fee && (
@@ -80,9 +89,22 @@ export default function PracticeSections({
                     {card.fee}
                   </p>
                 )}
+                {card.tags?.map((tag) => (
+                  <p key={tag} className="text-xs sm:text-sm font-medium text-stone-800 leading-relaxed">
+                    {tag}
+                  </p>
+                ))}
                 <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light">
                   {card.description}
                 </p>
+                {card.href && (
+                  <a
+                    href={card.href}
+                    className="inline-block pt-1 text-xs sm:text-sm font-semibold text-[#142d54] underline underline-offset-2"
+                  >
+                    자세히 보기
+                  </a>
+                )}
               </div>
             ))}
           </div>

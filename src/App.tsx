@@ -18,6 +18,7 @@ import InheritedHouseCalculator from './components/InheritedHouseCalculator';
 import ReconstructionCgtCalculator from './components/ReconstructionCgtCalculator';
 import NotFoundPage from './components/NotFoundPage';
 import Footer from './components/Footer';
+import ServiceDetailPage from './components/ServiceDetailPage';
 import { DEFAULT_WEBSITE_DATA } from './data/defaultData';
 import { resolveRoute } from './lib/routes';
 
@@ -70,6 +71,8 @@ export default function App({ pathname }: AppProps) {
         return <ColumnsPage activeCategory={route.category} />;
       case 'column-detail':
         return <ColumnDetailPage article={route.article} />;
+      case 'service-detail':
+        return <ServiceDetailPage service={route.service} />;
       case 'calculators':
         return <CalculatorsPage />;
       case 'calculator-detail':

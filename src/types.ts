@@ -61,6 +61,12 @@ export interface PracticeCard {
   title: string;
   fee?: string;
   description: string;
+  /** 다루는 주제 (한 줄씩) */
+  tags?: string[];
+  /** 독립 페이지가 있으면 그 주소 */
+  href?: string;
+  /** 핵심 서비스 표시 */
+  core?: boolean;
 }
 
 export interface OtherServiceItem {
@@ -95,6 +101,7 @@ export interface WebsiteData {
 }
 
 import type { CalculatorMeta } from './data/calculators';
+import type { ServicePage } from './data/services';
 
 export interface CategoryMeta {
   slug: string;
@@ -136,4 +143,5 @@ export type PageRoute =
   | { type: 'column-detail'; pathname: string; article: ColumnArticle }
   | { type: 'calculators'; pathname: '/calculators/' }
   | { type: 'calculator-detail'; pathname: string; calculator: CalculatorMeta }
+  | { type: 'service-detail'; pathname: string; service: ServicePage }
   | { type: 'not-found'; pathname: string };

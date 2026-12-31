@@ -3,6 +3,7 @@ import { CALCULATORS, getCalculatorBySlug } from '../data/calculators';
 import { RECONSTRUCTION_CGT_FAQ } from '../data/reconstructionCgtFaq';
 import { COLUMNS, getColumnBySlug, getColumnsByCategorySlug } from '../data/columns';
 import { DEFAULT_WEBSITE_DATA } from '../data/defaultData';
+import { getServiceBySlug, SERVICES } from '../data/services';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { PageRoute } from '../types';
 
@@ -39,6 +40,15 @@ export function resolveRoute(rawUrl: string): PageRoute {
         pathname: `/calculators/${calculator.slug}/`,
         calculator,
       };
+    }
+    return { type: 'not-found', pathname };
+  }
+
+  if (pathname.startsWith('/services/')) {
+    const serviceSlug = pathname.slice('/services/'.length, -1);
+    const service = serviceSlug && !serviceSlug.includes('/') ? getServiceBySlug(serviceSlug) : undefined;
+    if (service) {
+      return { type: 'service-detail', pathname: `/services/${service.slug}/`, service };
     }
     return { type: 'not-found', pathname };
   }
@@ -84,6 +94,7 @@ export function resolveRoute(rawUrl: string): PageRoute {
 export function getAllStaticRoutes(): string[] {
   return [
     '/',
+    ...SERVICES.map((service) => `/services/${service.slug}/`),
     '/columns/',
     ...COLUMN_CATEGORIES.map((cat) => `/columns/category/${cat.slug}/`),
     ...COLUMNS.map((col) => `/columns/${col.slug}/`),
@@ -169,15 +180,26 @@ export function getPageMetadata(route: PageRoute) {
         },
         areaServed: 'KR',
         knowsAbout: [
-          '정비사업 양도세',
-          '재건축·재개발 입주권 양도소득세',
-          '부동산 양도·상속·증여',
-          '다주택자 매도 전략',
-          '가족 간 거래',
-          '현금청산',
-          '부동산임대업 기장',
-          '법인세·소득세',
+          '부동산 상속세 신고',
+          '상속재산 평가',
+          '상속재산 분할 검토',
+          '상속세 세무조사 대응',
+          '부동산 증여세·부담부증여·가족 간 거래',
+          '부동산 양도소득세',
+          '재건축·재개발 조합원입주권 양도소득세',
+          '상가·토지 양도',
+          '부동산 임대업·매매업 세무',
+          '부동산 취득·양도세 경정청구',
         ],
+        makesOffer: SERVICES.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.seoDescription,
+            url: `${baseUrl}/services/${service.slug}/`,
+          },
+        })),
       },
     ];
     return {
@@ -350,6 +372,52 @@ export function getPageMetadata(route: PageRoute) {
       ogType: 'article',
       publishedAt: article.publishedAt,
       updatedAt: article.updatedAt,
+      robots: 'index, follow',
+      jsonLd,
+    };
+  }
+
+  if (route.type === 'service-detail') {
+    const { service } = route;
+    const url = `${baseUrl}/services/${service.slug}/`;
+    const jsonLd = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: service.title,
+        serviceType: service.title,
+        description: service.seoDescription,
+        url,
+        inLanguage: 'ko-KR',
+        provider: organizationRef,
+        areaServed: DEFAULT_WEBSITE_DATA.regionsCovered.map((region) => ({ '@type': 'Place', name: region })),
+        audience: { '@type': 'Audience', audienceType: service.audience.join(' / ') },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: service.title, item: url },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: service.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+    ];
+    return {
+      title: service.seoTitle,
+      description: service.seoDescription,
+      url,
+      image: defaultOgImageUrl,
+      ogType: 'website',
+      updatedAt: service.updatedAt,
       robots: 'index, follow',
       jsonLd,
     };

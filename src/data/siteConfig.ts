@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
   siteName: "세무회계 정아",
   siteUrl: (typeof process !== 'undefined' && process.env?.SITE_URL) || "https://jungahtax.com",
-  defaultTitle: "세무회계 정아 | 재건축·재개발 양도세 · 부동산 상속·증여 김소정 세무사",
+  defaultTitle: "세무회계 정아 | 부동산 상속세·증여세·양도세 김소정 세무사",
   defaultDescription:
-    "재건축·재개발 부동산, 내놓기 전에 세금부터 확인하세요. 김소정 대표 세무사가 정비사업 양도세를 중심으로 부동산 양도·상속·증여 사전 검토 및 신고를 직접 진행합니다.",
+    "부동산 상속세 신고와 증여세·양도세 신고 및 자문. 아파트·상가·토지의 상속재산 평가부터 재산 분할 검토, 신고, 세무조사 대응까지 김소정 대표 세무사가 직접 진행합니다. 서울 강남구 역삼동.",
   defaultOgImage: "/images/og-default.jpg",
   representativeName: "김소정",
   representativeRole: "대표 세무사",

@@ -13,7 +13,12 @@ export default function Navbar({ currentPath }: NavbarProps) {
 
   const menuItems = [
     { id: 'home', label: '홈', href: '/', active: currentPath === '/' },
-    { id: 'practice-areas', label: '업무분야', href: '/#practice-areas', active: false },
+    {
+      id: 'practice-areas',
+      label: '업무분야',
+      href: '/#practice-areas',
+      active: currentPath.startsWith('/services'),
+    },
     { id: 'contact', label: '상담문의', href: '/#contact', active: false },
     { id: 'about', label: '세무사소개', href: '/#about', active: false },
     { id: 'columns', label: '칼럼', href: '/columns/', active: isColumnsActive },

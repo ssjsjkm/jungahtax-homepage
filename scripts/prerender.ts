@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { DEFAULT_WEBSITE_DATA } from '../src/data/defaultData';
 import { SITE_CONFIG } from '../src/data/siteConfig';
 import { CalculatorMeta } from '../src/data/calculators';
+import { SERVICES } from '../src/data/services';
 import { CategoryMeta, ColumnArticle } from '../src/types';
 
 const ROOT_DIR = process.cwd();
@@ -96,6 +97,11 @@ async function prerender() {
       lastmod: col.updatedAt || col.publishedAt,
       priority: '0.8',
     })),
+    ...SERVICES.map((service) => ({
+      loc: `${baseUrl}/services/${service.slug}/`,
+      lastmod: service.updatedAt,
+      priority: '0.9',
+    })),
     { loc: `${baseUrl}/calculators/`, lastmod: calculators[0]?.updatedAt || latestArticleDate, priority: '0.9' },
     ...calculators.map((calc) => ({
       loc: `${baseUrl}/calculators/${calc.slug}/`,
@@ -167,13 +173,19 @@ Sitemap: ${baseUrl}/sitemap.xml
 - 전화번호: ${SITE_CONFIG.phone}
 - 이메일: ${SITE_CONFIG.email}
 - 주소: ${SITE_CONFIG.address}
+- 주요 업무: 부동산 상속세 신고, 부동산 증여세·양도소득세 신고 및 자문
+- 주요 수행 지역: ${DEFAULT_WEBSITE_DATA.regionsCovered.join(', ')} 등
+- 상담 방법: 전화 또는 이메일 문의
 - RSS 피드: ${baseUrl}/rss.xml
 - 사이트맵: ${baseUrl}/sitemap.xml
 
 ## 주요 페이지
-- [홈](${baseUrl}/): 정비사업 양도세 5가지 질문, 상담 사례, 수행 구역 및 부동산 유형, 세무사 소개, 상담 절차, 오시는 길
+- [홈](${baseUrl}/): 업무분야, 주요 수행 지역과 취급 부동산, 상담 문의, 세무사 소개, 오시는 길
 - [세무 칼럼 매거진](${baseUrl}/columns/): 세무회계 정아의 부동산·세금 칼럼 목록
 - [세금 계산기](${baseUrl}/calculators/): 김소정 세무사가 설계한 부동산 세금 계산기 모음
+
+## 핵심 서비스
+${SERVICES.map((service) => `- [${service.title}](${baseUrl}/services/${service.slug}/): ${service.intro.join(' ')} 업무 범위: ${service.scope.map((item) => item.title).join(', ')}`).join('\n')}
 
 ## 세금 계산기
 ${calculators.map((calc) => `- [${calc.title}](${baseUrl}/calculators/${calc.slug}/) [${calc.basis}]: ${calc.description}`).join('\n')}
