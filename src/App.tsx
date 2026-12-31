@@ -8,9 +8,12 @@ import LocationSection from './components/LocationSection';
 import ColumnsPreview from './components/ColumnsPreview';
 import ColumnsPage from './components/ColumnsPage';
 import ColumnDetailPage from './components/ColumnDetailPage';
+import AcquisitionTaxCalculator from './components/AcquisitionTaxCalculator';
 import CalculatorPromo from './components/CalculatorPromo';
 import CalculatorsPage from './components/CalculatorsPage';
+import GiftTaxCalculator from './components/GiftTaxCalculator';
 import HoldingTaxCalculator from './components/HoldingTaxCalculator';
+import InheritanceTaxCalculator from './components/InheritanceTaxCalculator';
 import InheritedHouseCalculator from './components/InheritedHouseCalculator';
 import ReconstructionCgtCalculator from './components/ReconstructionCgtCalculator';
 import NotFoundPage from './components/NotFoundPage';
@@ -79,6 +82,15 @@ export default function App({ pathname }: AppProps) {
         }
         if (route.calculator.slug === 'inherited-house-capital-gains-tax') {
           return <InheritedHouseCalculator calculator={route.calculator} />;
+        }
+        if (route.calculator.slug === 'inheritance-tax') {
+          return <InheritanceTaxCalculator calculator={route.calculator} />;
+        }
+        if (route.calculator.slug === 'gift-tax') {
+          return <GiftTaxCalculator calculator={route.calculator} />;
+        }
+        if (route.calculator.slug === 'acquisition-tax') {
+          return <AcquisitionTaxCalculator calculator={route.calculator} />;
         }
         if (route.calculator.slug === 'holding-tax') {
           return <HoldingTaxCalculator calculator={route.calculator} />;

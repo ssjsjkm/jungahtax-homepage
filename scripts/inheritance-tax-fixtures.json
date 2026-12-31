@@ -1,0 +1,8058 @@
+[
+ {
+  "name": "기본: 배우자와 자녀 2명",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 180000000,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 14000000,
+   "columbarium": 4000000,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 180000000,
+   "funeral": 14000000,
+   "afterDeductions": 3076000000,
+   "priorAdded": 0,
+   "taxableEstate": 3076000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1324285714.28571,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 790000000,
+   "financialDeduction": 158000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1908000000,
+   "deductionLimit": 3076000000,
+   "deductionApplied": 1908000000,
+   "taxBase": 1168000000,
+   "taxBeforeCredit": 307200000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 9216000,
+   "tax": 297984000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "일괄공제 이하 · 세액 없음",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 600000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 15000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 3000000,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 615000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 615000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 610000000,
+   "priorAdded": 0,
+   "taxableEstate": 610000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 15000000,
+   "financialDeduction": 15000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 515000000,
+   "deductionLimit": 610000000,
+   "deductionApplied": 515000000,
+   "taxBase": 95000000,
+   "taxBeforeCredit": 9500000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 285000,
+   "tax": 9215000,
+   "topRate": 0.1,
+   "houseValue": 600000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 9700000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "배우자 없음 · 자녀 3명 · 인적공제가 큰 경우",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 3,
+   "ascendants": 0,
+   "minorYears": 25,
+   "elderlyCount": 1,
+   "disabledDeduction": 200000000,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 1800000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 400000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 9000000,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 2200000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 2200000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 9000000,
+   "afterDeductions": 2191000000,
+   "priorAdded": 0,
+   "taxableEstate": 2191000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 150000000,
+   "minorDeduction": 250000000,
+   "elderlyDeduction": 50000000,
+   "disabledDeduction": 200000000,
+   "personalTotal": 850000000,
+   "lumpSumApplied": 850000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 400000000,
+   "financialDeduction": 80000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 930000000,
+   "deductionLimit": 2191000000,
+   "deductionApplied": 930000000,
+   "taxBase": 1261000000,
+   "taxBeforeCredit": 344400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 10332000,
+   "tax": 334068000,
+   "topRate": 0.4,
+   "houseValue": 1800000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "배우자 단독상속",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 0,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 1500000000,
+     "spouse": 1500000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 300000000,
+     "spouse": 300000000
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 20000000,
+   "columbarium": 9000000,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "공제 합계가 한도를 초과: 사전증여·유증 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 1,
+   "estateBase": 1800000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 1800000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 15000000,
+   "afterDeductions": 1785000000,
+   "priorAdded": 0,
+   "taxableEstate": 1785000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 0,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 200000000,
+   "lumpSumApplied": 200000000,
+   "spouseActual": 1800000000,
+   "spouseLimit": 1800000000,
+   "spouseDeduction": 1800000000,
+   "netFinancial": 300000000,
+   "financialDeduction": 60000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 2060000000,
+   "deductionLimit": 1785000000,
+   "deductionApplied": 1785000000,
+   "taxBase": 0,
+   "taxBeforeCredit": 0,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 0,
+   "tax": 0,
+   "topRate": 0,
+   "houseValue": 1500000000,
+   "spouseHouseShare": 1,
+   "taxPerHundredMillion": 0,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "자녀 없음 · 직계존속 2명",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 0,
+   "ascendants": 2,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 1500000000,
+     "spouse": 800000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 300000000,
+     "spouse": 300000000
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 1800000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 1800000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 1795000000,
+   "priorAdded": 0,
+   "taxableEstate": 1795000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 0,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 200000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1100000000,
+   "spouseLimit": 771428571.428571,
+   "spouseDeduction": 771428571.428571,
+   "netFinancial": 300000000,
+   "financialDeduction": 60000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1331428571.42857,
+   "deductionLimit": 1795000000,
+   "deductionApplied": 1331428571.42857,
+   "taxBase": 463571428.571429,
+   "taxBeforeCredit": 82714285.7142858,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 2481428.57142857,
+   "tax": 80232857.1428572,
+   "topRate": 0.2,
+   "houseValue": 1500000000,
+   "spouseHouseShare": 0.533333333333333,
+   "taxPerHundredMillion": 19400000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "배우자 미분할",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": false,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 100000000,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "배우자 상속재산 미분할: 배우자공제 5억원만 적용. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 100000000,
+   "funeral": 5000000,
+   "afterDeductions": 3165000000,
+   "priorAdded": 0,
+   "taxableEstate": 3165000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1358571428.57143,
+   "spouseDeduction": 500000000,
+   "netFinancial": 870000000,
+   "financialDeduction": 174000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1174000000,
+   "deductionLimit": 3165000000,
+   "deductionApplied": 1174000000,
+   "taxBase": 1991000000,
+   "taxBeforeCredit": 636400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 19092000,
+   "tax": 617308000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "무신고",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": false,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "무신고: 일괄공제 5억원만, 신고세액공제 없음. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 0,
+   "taxableEstate": 3265000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1401428571.42857,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3265000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 1321000000,
+   "taxBeforeCredit": 368400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 0,
+   "tax": 368400000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 40000000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "배우자공제 30억 한도",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 9000000000,
+     "spouse": 6000000000
+    },
+    "otherRealEstate": {
+     "amount": 2000000000,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 3000000000,
+     "spouse": 2000000000
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "기준시가",
+   "otherRealEstateMethod": "기준시가",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "주택을 기준시가로 평가: 시가(매매사례·감정가액) 확인 필요. 그 밖의 부동산을 기준시가로 평가: 시가 확인 필요. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.6,
+   "estateBase": 14000000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 14000000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 13995000000,
+   "priorAdded": 0,
+   "taxableEstate": 13995000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 8000000000,
+   "spouseLimit": 3000000000,
+   "spouseDeduction": 3000000000,
+   "netFinancial": 3000000000,
+   "financialDeduction": 200000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 3700000000,
+   "deductionLimit": 13995000000,
+   "deductionApplied": 3700000000,
+   "taxBase": 10295000000,
+   "taxBeforeCredit": 4687500000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 140625000,
+   "tax": 4546875000,
+   "topRate": 0.5,
+   "houseValue": 9000000000,
+   "spouseHouseShare": 0.666666666666667,
+   "taxPerHundredMillion": 48500000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "배우자가 채무 승계",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 30000000,
+    "spouse": 10000000
+   },
+   "bankDebt": {
+    "amount": 400000000,
+    "spouse": 300000000
+   },
+   "leaseDeposit": {
+    "amount": 500000000,
+    "spouse": 500000000
+   },
+   "otherDebt": {
+    "amount": 50000000,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 30000000,
+   "debts": 950000000,
+   "funeral": 5000000,
+   "afterDeductions": 2285000000,
+   "priorAdded": 0,
+   "taxableEstate": 2285000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 440000000,
+   "spouseLimit": 981428571.428571,
+   "spouseDeduction": 500000000,
+   "netFinancial": 570000000,
+   "financialDeduction": 114000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1114000000,
+   "deductionLimit": 2285000000,
+   "deductionApplied": 1114000000,
+   "taxBase": 1171000000,
+   "taxBeforeCredit": 308400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 9252000,
+   "tax": 299148000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "배우자 상속분이 재산보다 큼(입력 오류)",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 1000000000,
+     "spouse": 1500000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "주택 평가 방법 미선택. 공제 합계가 한도를 초과: 사전증여·유증 확인. 배우자 상속분이 재산 합계보다 큼: 입력 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 1000000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 1000000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 995000000,
+   "priorAdded": 0,
+   "taxableEstate": 995000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1500000000,
+   "spouseLimit": 428571428.571429,
+   "spouseDeduction": 500000000,
+   "netFinancial": 0,
+   "financialDeduction": 0,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1000000000,
+   "deductionLimit": 995000000,
+   "deductionApplied": 995000000,
+   "taxBase": 0,
+   "taxBeforeCredit": 0,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 0,
+   "tax": 0,
+   "topRate": 0,
+   "houseValue": 1000000000,
+   "spouseHouseShare": 1.5,
+   "taxPerHundredMillion": 0,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "금융재산 2천만 원 이하",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2000000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 18000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 2018000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 2018000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 2013000000,
+   "priorAdded": 0,
+   "taxableEstate": 2013000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 18000000,
+   "financialDeduction": 18000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 518000000,
+   "deductionLimit": 2013000000,
+   "deductionApplied": 518000000,
+   "taxBase": 1495000000,
+   "taxBeforeCredit": 438000000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 13140000,
+   "tax": 424860000,
+   "topRate": 0.4,
+   "houseValue": 2000000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "금융재산 5천만 원",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2000000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 50000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 2050000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 2050000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 2045000000,
+   "priorAdded": 0,
+   "taxableEstate": 2045000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 50000000,
+   "financialDeduction": 20000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 520000000,
+   "deductionLimit": 2045000000,
+   "deductionApplied": 520000000,
+   "taxBase": 1525000000,
+   "taxBeforeCredit": 450000000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 13500000,
+   "tax": 436500000,
+   "topRate": 0.4,
+   "houseValue": 2000000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "금융재산 공제 2억 한도 · 제외 재산",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 1000000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 900000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 500000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 200000000,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 800000000,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 300000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 250000000,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 100000000,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 70000000,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 400000000,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 60000000,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 150000000,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 300000000,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 4730000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 4730000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 300000000,
+   "funeral": 5000000,
+   "afterDeductions": 4425000000,
+   "priorAdded": 0,
+   "taxableEstate": 4425000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 1700000000,
+   "financialDeduction": 200000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 700000000,
+   "deductionLimit": 4425000000,
+   "deductionApplied": 700000000,
+   "taxBase": 3725000000,
+   "taxBeforeCredit": 1402500000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 42075000,
+   "tax": 1360425000,
+   "topRate": 0.5,
+   "houseValue": 1000000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 48500000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "금융채무가 금융재산보다 큼",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2500000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 100000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 400000000,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 2600000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 2600000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 400000000,
+   "funeral": 5000000,
+   "afterDeductions": 2195000000,
+   "priorAdded": 0,
+   "taxableEstate": 2195000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 0,
+   "financialDeduction": 0,
+   "cohabitDeduction": 0,
+   "deductionTotal": 500000000,
+   "deductionLimit": 2195000000,
+   "deductionApplied": 500000000,
+   "taxBase": 1695000000,
+   "taxBeforeCredit": 518000000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 15540000,
+   "tax": 502460000,
+   "topRate": 0.4,
+   "houseValue": 2500000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "놓치기 쉬운 재산·채무 질문 전부",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 30000000,
+   "questions": {
+    "valuables": {
+     "amount": 80000000,
+     "spouse": 80000000
+    },
+    "vehicle": {
+     "amount": 35000000,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 18000000,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 6000000,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 300000000,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 90000000,
+     "spouse": 90000000
+    },
+    "overseas": {
+     "amount": 250000000,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 110000000,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 150000000,
+     "spouse": 50000000
+    },
+    "unpaidBills": {
+     "amount": 22000000,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 70000000,
+     "spouse": 70000000
+    },
+    "unpaidTax": {
+     "amount": 41000000,
+     "spouse": 20000000
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 4279000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 4279000000,
+   "exempt": 30000000,
+   "publicCharges": 41000000,
+   "debts": 242000000,
+   "funeral": 5000000,
+   "afterDeductions": 3961000000,
+   "priorAdded": 0,
+   "taxableEstate": 3961000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1280000000,
+   "spouseLimit": 1699714285.71429,
+   "spouseDeduction": 1280000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1974000000,
+   "deductionLimit": 3961000000,
+   "deductionApplied": 1974000000,
+   "taxBase": 1987000000,
+   "taxBeforeCredit": 634800000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 19044000,
+   "tax": 615756000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "추정상속재산 · 1년 2억 이상",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 300000000,
+     "twoYears": 300000000,
+     "unknown": 150000000
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 400000000,
+     "unknown": 300000000
+    },
+    "other": {
+     "oneYear": 250000000,
+     "twoYears": 250000000,
+     "unknown": 40000000
+    },
+    "debt": {
+     "oneYear": 100000000,
+     "twoYears": 600000000,
+     "unknown": 500000000
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "추정상속재산 발생: 용도 소명 자료 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 90000000,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 380000000,
+   "grossEstate": 3740000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3735000000,
+   "priorAdded": 0,
+   "taxableEstate": 3735000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1602857142.85714,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3735000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 1791000000,
+   "taxBeforeCredit": 556400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 16692000,
+   "tax": 539708000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "추정상속재산 · 2년 5억 · 2억 차감 한도",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 100000000,
+     "twoYears": 1500000000,
+     "unknown": 900000000
+    },
+    "realEstate": {
+     "oneYear": 199999999,
+     "twoYears": 499999999,
+     "unknown": 400000000
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "추정상속재산 발생: 용도 소명 자료 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 700000000,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3970000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3965000000,
+   "priorAdded": 0,
+   "taxableEstate": 3965000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1701428571.42857,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3965000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 2021000000,
+   "taxBeforeCredit": 648400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 19452000,
+   "tax": 628948000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "사전증여 · 상속인과 비상속인",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [
+    {
+     "type": "cash",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2021-04-01",
+     "amount1": 300000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "배우자",
+     "memo": "",
+     "date": "2019-01-01",
+     "amount1": 700000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "상속인이 아닌 사람",
+     "memo": "",
+     "date": "2023-08-08",
+     "amount1": 100000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "상속인이 아닌 사람",
+     "memo": "",
+     "date": "2022-05-18",
+     "amount1": 50000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "상속인이 아닌 사람",
+     "memo": "",
+     "date": "2022-05-19",
+     "amount1": 60000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2017-05-18",
+     "amount1": 80000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2017-05-19",
+     "amount1": 90000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "living",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2025-01-01",
+     "amount1": 20000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "nominee",
+     "party": "상속인이 아닌 사람",
+     "memo": "",
+     "date": "2025-01-01",
+     "amount1": 500000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "reported",
+     "party": "배우자",
+     "memo": "",
+     "date": "2026-12-01",
+     "amount1": 50000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    }
+   ],
+   "spouseGiftTaxBase": 150000000,
+   "priorNetOfDeduction": 600000000,
+   "priorGiftTax": 90000000,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "사전증여 중 합산에서 빠진 금액 있음: 사전증여 판단 시트 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 1300000000,
+   "taxableEstate": 4565000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1740000000,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3965000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 2621000000,
+   "taxBeforeCredit": 888400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 90000000,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 23952000,
+   "tax": 774448000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 1140000000,
+   "priorSpouseTotal": 750000000,
+   "priorNonHeirTotal": 160000000,
+   "priorExcludedTotal": 630000000,
+   "priorRows": [
+    {
+     "value": 300000000,
+     "status": "Y"
+    },
+    {
+     "value": 700000000,
+     "status": "Y"
+    },
+    {
+     "value": 100000000,
+     "status": "Y"
+    },
+    {
+     "value": 50000000,
+     "status": "N(기간 경과)"
+    },
+    {
+     "value": 60000000,
+     "status": "Y"
+    },
+    {
+     "value": 80000000,
+     "status": "N(기간 경과)"
+    },
+    {
+     "value": 90000000,
+     "status": "Y"
+    },
+    {
+     "value": 0,
+     "status": "비과세"
+    },
+    {
+     "value": 500000000,
+     "status": "합산배제"
+    },
+    {
+     "value": 50000000,
+     "status": "Y"
+    }
+   ]
+  }
+ },
+ {
+  "name": "사전증여 · 과세가액 5억 이하",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 100000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [
+    {
+     "type": "cash",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2024-01-01",
+     "amount1": 350000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    }
+   ],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 300000000,
+   "priorGiftTax": 50000000,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "공제 합계가 한도를 초과: 사전증여·유증 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 100000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 100000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 95000000,
+   "priorAdded": 350000000,
+   "taxableEstate": 445000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 100000000,
+   "financialDeduction": 20000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 520000000,
+   "deductionLimit": 445000000,
+   "deductionApplied": 445000000,
+   "taxBase": 0,
+   "taxBeforeCredit": 0,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 0,
+   "tax": 0,
+   "topRate": 0,
+   "houseValue": 0,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 0,
+   "priorHeirTotal": 350000000,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": [
+    {
+     "value": 350000000,
+     "status": "Y"
+    }
+   ]
+  }
+ },
+ {
+  "name": "사전증여로 공제 한도 초과",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 800000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [
+    {
+     "type": "cash",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2022-01-01",
+     "amount1": 2000000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    }
+   ],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 1950000000,
+   "priorGiftTax": 620000000,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "공제 합계가 한도를 초과: 사전증여·유증 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.6,
+   "estateBase": 800000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 800000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 795000000,
+   "priorAdded": 2000000000,
+   "taxableEstate": 2795000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 1680000000,
+   "spouseDeduction": 500000000,
+   "netFinancial": 0,
+   "financialDeduction": 0,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1000000000,
+   "deductionLimit": 845000000,
+   "deductionApplied": 845000000,
+   "taxBase": 1950000000,
+   "taxBeforeCredit": 620000000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 620000000,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 0,
+   "tax": 0,
+   "topRate": 0.4,
+   "houseValue": 800000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 2000000000,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": [
+    {
+     "value": 2000000000,
+     "status": "Y"
+    }
+   ]
+  }
+ },
+ {
+  "name": "사전증여 · 대여·무상사용·저가양수",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [
+    {
+     "type": "loan",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "",
+     "amount1": 800000000,
+     "amount2": 10000000,
+     "years": 4,
+     "share": 0
+    },
+    {
+     "type": "freeUse",
+     "party": "상속인이 아닌 사람",
+     "memo": "",
+     "date": "",
+     "amount1": 1500000000,
+     "amount2": 0,
+     "years": 6,
+     "share": 0
+    },
+    {
+     "type": "corporationLoan",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "",
+     "amount1": 6000000000,
+     "amount2": 0,
+     "years": 3,
+     "share": 0.4
+    },
+    {
+     "type": "lowPrice",
+     "party": "배우자",
+     "memo": "",
+     "date": "2020-02-02",
+     "amount1": 1200000000,
+     "amount2": 700000000,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "unexplained",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2020-02-02",
+     "amount1": 100000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "배우자",
+     "memo": "",
+     "date": "2028-01-01",
+     "amount1": 10000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "배우자",
+     "memo": "",
+     "date": "",
+     "amount1": 10000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "loan",
+     "party": "배우자",
+     "memo": "",
+     "date": "",
+     "amount1": 100000000,
+     "amount2": 0,
+     "years": 2,
+     "share": 0
+    }
+   ],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 500000000,
+   "priorGiftTax": 70000000,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "사전증여 중 합산에서 빠진 금액 있음: 사전증여 판단 시트 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 865847400,
+   "taxableEstate": 4130847400,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1675028571.42857,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3630847400,
+   "deductionApplied": 1944000000,
+   "taxBase": 2186847400,
+   "taxBeforeCredit": 714738960,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 70000000,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 19342168.8,
+   "tax": 625396791.2,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 638400000,
+   "priorSpouseTotal": 200000000,
+   "priorNonHeirTotal": 227447400,
+   "priorExcludedTotal": 120000000,
+   "priorRows": [
+    {
+     "value": 107200000,
+     "status": "Y"
+    },
+    {
+     "value": 227447400,
+     "status": "Y"
+    },
+    {
+     "value": 331200000,
+     "status": "Y"
+    },
+    {
+     "value": 200000000,
+     "status": "Y"
+    },
+    {
+     "value": 100000000,
+     "status": "합산배제"
+    },
+    {
+     "value": 10000000,
+     "status": "증여일 확인"
+    },
+    {
+     "value": 10000000,
+     "status": "증여일 입력"
+    },
+    {
+     "value": 0,
+     "status": "과세 미달"
+    }
+   ]
+  }
+ },
+ {
+  "name": "동거주택 상속공제",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 1400000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 200000000,
+     "spouse": 200000000
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": true,
+   "cohabitHouseValue": 1400000000,
+   "cohabitHouseDebt": 300000000,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "공제 합계가 한도를 초과: 사전증여·유증 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.6,
+   "estateBase": 1600000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 1600000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 1595000000,
+   "priorAdded": 0,
+   "taxableEstate": 1595000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 200000000,
+   "spouseLimit": 960000000,
+   "spouseDeduction": 500000000,
+   "netFinancial": 200000000,
+   "financialDeduction": 40000000,
+   "cohabitDeduction": 600000000,
+   "deductionTotal": 1640000000,
+   "deductionLimit": 1595000000,
+   "deductionApplied": 1595000000,
+   "taxBase": 0,
+   "taxBeforeCredit": 0,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 0,
+   "tax": 0,
+   "topRate": 0,
+   "houseValue": 1400000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 0,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "동거주택 · 한도 6억 미만",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 500000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": true,
+   "cohabitHouseValue": 500000000,
+   "cohabitHouseDebt": 120000000,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "공제 합계가 한도를 초과: 사전증여·유증 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 500000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 500000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 495000000,
+   "priorAdded": 0,
+   "taxableEstate": 495000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 0,
+   "financialDeduction": 0,
+   "cohabitDeduction": 380000000,
+   "deductionTotal": 880000000,
+   "deductionLimit": 495000000,
+   "deductionApplied": 495000000,
+   "taxBase": 0,
+   "taxBeforeCredit": 0,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 0,
+   "tax": 0,
+   "topRate": 0,
+   "houseValue": 500000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 0,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "유증과 상속 포기",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 300000000,
+   "renounced": 200000000,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 0,
+   "taxableEstate": 3265000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1272857142.85714,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 2765000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 1321000000,
+   "taxBeforeCredit": 368400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 11052000,
+   "tax": 357348000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "세대생략 30%",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 500000000,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 0,
+   "taxableEstate": 3265000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1401428571.42857,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3265000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 1321000000,
+   "taxBeforeCredit": 368400000,
+   "generationSurcharge": 16899082.5688073,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 11558972.4770642,
+   "tax": 373740110.091743,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "세대생략 40% · 전부",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 5000000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 6000000000,
+   "grandchildMinorLarge": true,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 5000000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 5000000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 4995000000,
+   "priorAdded": 0,
+   "taxableEstate": 4995000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 0,
+   "financialDeduction": 0,
+   "cohabitDeduction": 0,
+   "deductionTotal": 500000000,
+   "deductionLimit": 4995000000,
+   "deductionApplied": 500000000,
+   "taxBase": 4495000000,
+   "taxBeforeCredit": 1787500000,
+   "generationSurcharge": 715000000,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 75075000,
+   "tax": 2427425000,
+   "topRate": 0.5,
+   "houseValue": 5000000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 48500000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "단기 재상속 3년",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "2024-03-01",
+   "previousTax": 300000000,
+   "previousReinheritedValue": 1000000000,
+   "previousTotalValue": 2500000000
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 0,
+   "taxableEstate": 3265000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1401428571.42857,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3265000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 1321000000,
+   "taxBeforeCredit": 368400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0.7,
+   "reinheritCredit": 84000000,
+   "filingCredit": 8532000,
+   "tax": 275868000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "단기 재상속 1년 이내 · 한도",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 900000000,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "2026-09-01",
+   "previousTax": 900000000,
+   "previousReinheritedValue": 900000000,
+   "previousTotalValue": 1000000000
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 900000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 900000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 895000000,
+   "priorAdded": 0,
+   "taxableEstate": 895000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 0,
+   "financialDeduction": 0,
+   "cohabitDeduction": 0,
+   "deductionTotal": 500000000,
+   "deductionLimit": 895000000,
+   "deductionApplied": 500000000,
+   "taxBase": 395000000,
+   "taxBeforeCredit": 69000000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 1,
+   "reinheritCredit": 69000000,
+   "filingCredit": 0,
+   "tax": 0,
+   "topRate": 0.2,
+   "houseValue": 900000000,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 19400000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "단기 재상속 10년 경과",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "2017-05-18",
+   "previousTax": 300000000,
+   "previousReinheritedValue": 1000000000,
+   "previousTotalValue": 2500000000
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 0,
+   "taxableEstate": 3265000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1401428571.42857,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3265000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 1321000000,
+   "taxBeforeCredit": 368400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 11052000,
+   "tax": 357348000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "비거주자 · 가업상속",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": false,
+   "spouseAlive": true,
+   "children": 2,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": true,
+   "assets": {
+    "house": {
+     "amount": 2300000000,
+     "spouse": 900000000
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 700000000,
+     "spouse": 350000000
+    },
+    "listedStocks": {
+     "amount": 150000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 120000000,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "상담: 피상속인이 비거주자. 상담: 가업·영농상속공제, 공익법인 출연. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.428571428571429,
+   "estateBase": 3270000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 3270000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 3265000000,
+   "priorAdded": 0,
+   "taxableEstate": 3265000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 100000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 300000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 1250000000,
+   "spouseLimit": 1401428571.42857,
+   "spouseDeduction": 1250000000,
+   "netFinancial": 970000000,
+   "financialDeduction": 194000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 1944000000,
+   "deductionLimit": 3265000000,
+   "deductionApplied": 1944000000,
+   "taxBase": 1321000000,
+   "taxBeforeCredit": 368400000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 11052000,
+   "tax": 357348000,
+   "topRate": 0.4,
+   "houseValue": 2300000000,
+   "spouseHouseShare": 0.391304347826087,
+   "taxPerHundredMillion": 38800000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ },
+ {
+  "name": "채무가 재산보다 큼",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 200000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 500000000,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 0,
+   "columbarium": 0,
+   "priorGifts": [
+    {
+     "type": "cash",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2025-01-01",
+     "amount1": 900000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    }
+   ],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 850000000,
+   "priorGiftTax": 180000000,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "공제 합계가 한도를 초과: 사전증여·유증 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 200000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 200000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 500000000,
+   "funeral": 5000000,
+   "afterDeductions": 0,
+   "priorAdded": 900000000,
+   "taxableEstate": 900000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 0,
+   "financialDeduction": 0,
+   "cohabitDeduction": 0,
+   "deductionTotal": 500000000,
+   "deductionLimit": 50000000,
+   "deductionApplied": 50000000,
+   "taxBase": 850000000,
+   "taxBeforeCredit": 195000000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 180000000,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 450000,
+   "tax": 14550000,
+   "topRate": 0.3,
+   "houseValue": 0,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 29100000,
+   "priorHeirTotal": 900000000,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": [
+    {
+     "value": 900000000,
+     "status": "Y"
+    }
+   ]
+  }
+ },
+ {
+  "name": "고액 · 50% 구간 · 종합",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": true,
+   "children": 3,
+   "ascendants": 0,
+   "minorYears": 4,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 4000000000,
+     "spouse": 2000000000
+    },
+    "otherRealEstate": {
+     "amount": 6000000000,
+     "spouse": 1000000000
+    },
+    "deposits": {
+     "amount": 2000000000,
+     "spouse": 1500000000
+    },
+    "listedStocks": {
+     "amount": 1500000000,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 500000000,
+     "spouse": 500000000
+    },
+    "retirement": {
+     "amount": 300000000,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "감정가액",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 200000000,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 60000000,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 500000000,
+     "twoYears": 800000000,
+     "unknown": 450000000
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 1000000000,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 800000000,
+    "spouse": 200000000
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 12000000,
+   "columbarium": 5000000,
+   "priorGifts": [
+    {
+     "type": "cash",
+     "party": "상속인(배우자 외)",
+     "memo": "",
+     "date": "2020-06-01",
+     "amount1": 1000000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    },
+    {
+     "type": "cash",
+     "party": "상속인이 아닌 사람",
+     "memo": "",
+     "date": "2024-06-01",
+     "amount1": 200000000,
+     "amount2": 0,
+     "years": 0,
+     "share": 0
+    }
+   ],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 1100000000,
+   "priorGiftTax": 240000000,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 1000000000,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "2020-01-10",
+   "previousTax": 500000000,
+   "previousReinheritedValue": 2000000000,
+   "previousTotalValue": 5000000000
+  },
+  "expected": {
+   "notes": "추정상속재산 발생: 용도 소명 자료 확인. ",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0.333333333333333,
+   "estateBase": 14500000000,
+   "presumedCash": 290000000,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 14790000000,
+   "exempt": 0,
+   "publicCharges": 60000000,
+   "debts": 1800000000,
+   "funeral": 15000000,
+   "afterDeductions": 12915000000,
+   "priorAdded": 1200000000,
+   "taxableEstate": 14115000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 150000000,
+   "minorDeduction": 40000000,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 390000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 4800000000,
+   "spouseLimit": 3000000000,
+   "spouseDeduction": 3000000000,
+   "netFinancial": 3000000000,
+   "financialDeduction": 200000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 3700000000,
+   "deductionLimit": 13015000000,
+   "deductionApplied": 3700000000,
+   "taxBase": 10415000000,
+   "taxBeforeCredit": 4747500000,
+   "generationSurcharge": 90199493.3502217,
+   "giftTaxCredit": 240000000,
+   "reinheritRate": 0.3,
+   "reinheritCredit": 60000000,
+   "filingCredit": 136130984.800507,
+   "tax": 4401568508.54972,
+   "topRate": 0.5,
+   "houseValue": 4000000000,
+   "spouseHouseShare": 0.5,
+   "taxPerHundredMillion": 48500000,
+   "priorHeirTotal": 1000000000,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 200000000,
+   "priorExcludedTotal": 0,
+   "priorRows": [
+    {
+     "value": 1000000000,
+     "status": "Y"
+    },
+    {
+     "value": 200000000,
+     "status": "Y"
+    }
+   ]
+  }
+ },
+ {
+  "name": "과세표준 정확히 1억",
+  "input": {
+   "deathDate": "2027-05-18",
+   "resident": true,
+   "spouseAlive": false,
+   "children": 1,
+   "ascendants": 0,
+   "minorYears": 0,
+   "elderlyCount": 0,
+   "disabledDeduction": 0,
+   "spouseDivided": true,
+   "filed": true,
+   "specialCase": false,
+   "assets": {
+    "house": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "otherRealEstate": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "deposits": {
+     "amount": 750000000,
+     "spouse": 0
+    },
+    "listedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unlistedStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "majorShareholderStocks": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "insurance": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "retirement": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "trust": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "cash": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "receivables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "others": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unreportedNominee": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "houseMethod": "유사매매사례가액",
+   "otherRealEstateMethod": "",
+   "exemptAmount": 0,
+   "questions": {
+    "valuables": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "vehicle": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "crypto": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidIncome": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidRent": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationReceivable": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "memberships": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "overseas": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "nominee": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "corporationDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidBills": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "personalDebt": {
+     "amount": 0,
+     "spouse": 0
+    },
+    "unpaidTax": {
+     "amount": 0,
+     "spouse": 0
+    }
+   },
+   "presumed": {
+    "cash": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "realEstate": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "other": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    },
+    "debt": {
+     "oneYear": 0,
+     "twoYears": 0,
+     "unknown": 0
+    }
+   },
+   "publicCharges": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "bankDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "leaseDeposit": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "otherDebt": {
+    "amount": 0,
+    "spouse": 0
+   },
+   "funeral": 5000000,
+   "columbarium": 0,
+   "priorGifts": [],
+   "spouseGiftTaxBase": 0,
+   "priorNetOfDeduction": 0,
+   "priorGiftTax": 0,
+   "cohabitHouse": false,
+   "cohabitHouseValue": 0,
+   "cohabitHouseDebt": 0,
+   "bequestToNonHeir": 0,
+   "renounced": 0,
+   "grandchildAmount": 0,
+   "grandchildMinorLarge": false,
+   "previousDeathDate": "",
+   "previousTax": 0,
+   "previousReinheritedValue": 0,
+   "previousTotalValue": 0
+  },
+  "expected": {
+   "notes": "",
+   "filingDeadline": "2027-11-30",
+   "spouseDivisionDeadline": "2028-08-31",
+   "spouseLegalShare": 0,
+   "estateBase": 750000000,
+   "presumedCash": 0,
+   "presumedRealEstate": 0,
+   "presumedOther": 0,
+   "presumedDebt": 0,
+   "grossEstate": 750000000,
+   "exempt": 0,
+   "publicCharges": 0,
+   "debts": 0,
+   "funeral": 5000000,
+   "afterDeductions": 745000000,
+   "priorAdded": 0,
+   "taxableEstate": 745000000,
+   "basicDeduction": 200000000,
+   "childDeduction": 50000000,
+   "minorDeduction": 0,
+   "elderlyDeduction": 0,
+   "disabledDeduction": 0,
+   "personalTotal": 250000000,
+   "lumpSumApplied": 500000000,
+   "spouseActual": 0,
+   "spouseLimit": 0,
+   "spouseDeduction": 0,
+   "netFinancial": 750000000,
+   "financialDeduction": 150000000,
+   "cohabitDeduction": 0,
+   "deductionTotal": 650000000,
+   "deductionLimit": 745000000,
+   "deductionApplied": 650000000,
+   "taxBase": 95000000,
+   "taxBeforeCredit": 9500000,
+   "generationSurcharge": 0,
+   "giftTaxCredit": 0,
+   "reinheritRate": 0,
+   "reinheritCredit": 0,
+   "filingCredit": 285000,
+   "tax": 9215000,
+   "topRate": 0.1,
+   "houseValue": 0,
+   "spouseHouseShare": 0,
+   "taxPerHundredMillion": 9700000,
+   "priorHeirTotal": 0,
+   "priorSpouseTotal": 0,
+   "priorNonHeirTotal": 0,
+   "priorExcludedTotal": 0,
+   "priorRows": []
+  }
+ }
+]

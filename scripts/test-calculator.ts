@@ -10,6 +10,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CGT_PARAMS } from '../src/data/capitalGainsTaxParams';
+import { calculateTransfer, TRANSFER_NOTE_EXCEL, TransferInput } from '../src/lib/giftTransfer';
+import {
+  calculateInheritanceTax,
+  INHERITANCE_NOTE_EXCEL,
+  InheritanceInput,
+} from '../src/lib/inheritanceTax';
 import { calculateHoldingTax, HoldingTaxInput } from '../src/lib/holdingTax';
 import {
   calculateInheritedCgt,
@@ -344,10 +350,112 @@ for (const fixture of inheritedFixtures) {
   }
 }
 
+// ── 증여세·취득세: 엑셀 「증여세·취득세 계산기」의 '계산'·'사전증여 판단' 시트와 대조
+interface TransferFixture {
+  name: string;
+  input: TransferInput;
+  expected: Record<string, unknown> & {
+    priorRows: { value: number | string; status: string; group: string }[];
+    gift: Record<string, string | number>;
+    burdened: Record<string, string | number>;
+    sale: Record<string, string | number>;
+  };
+}
+const transferFixtures = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'scripts', 'gift-transfer-fixtures.json'), 'utf-8'),
+) as TransferFixture[];
+const METHOD_EXCEL = { gift: '증여', burdened: '부담부증여', sale: '가족 간 매매' } as const;
+const RELIEF_EXCEL = { firstHome: '생애최초', birth: '출산·양육', depopulation: '인구감소지역' } as const;
+for (const fixture of transferFixtures) {
+  const mismatches: string[] = [];
+  const check = (label: string, actual: unknown, expected: unknown) => {
+    if (!same(actual, expected)) mismatches.push(`  ${label}: 엑셀 ${expected} ≠ 계산기 ${actual}`);
+  };
+  const result = calculateTransfer(fixture.input);
+  const e = fixture.expected;
+  check('확인 사유', result.notes.map((note) => TRANSFER_NOTE_EXCEL[note]).join(''), e.notes);
+  check('공제 구분', result.deductionClass, e.deductionClass);
+  check('유리한 방식', METHOD_EXCEL[result.best], e.best);
+  check('일시적 2주택 기한', result.temporaryDeadline ?? '-', e.temporaryDeadline);
+  check('상속 취득세', result.inheritAcquisitionTax, e.inheritAcquisitionTax);
+  check('증여세 신고기한', result.giftFilingDeadline, e.giftFilingDeadline);
+  check('동일인 사전증여 합계', result.priorSameGiverTotal, e.priorSameGiverTotal);
+  check('사전증여 가산액', result.priorAdded, e.priorAdded);
+  check('다른 사람 사전증여', result.priorOtherGiverTotal, e.priorOtherGiverTotal);
+  e.priorRows.forEach((row, index) => {
+    const actual = result.priorRows[index];
+    check(`사전증여 ${index + 1} 가액`, actual.value, row.value);
+    check(`사전증여 ${index + 1} 합산 여부`, actual.status, row.status);
+    check(`사전증여 ${index + 1} 동일인 그룹`, actual.group, row.group);
+  });
+  for (const method of ['gift', 'burdened', 'sale'] as const) {
+    const m = result[method];
+    const relief = (key: string) => m.reliefs.find((item) => item.key === key)?.amount ?? 0;
+    const actual: Record<string, unknown> = {
+      ...m,
+      firstHome: relief('firstHome'),
+      birth: relief('birth'),
+      depopulation: relief('depopulation'),
+      reliefApplied: m.reliefApplied ? RELIEF_EXCEL[m.reliefApplied] : '-',
+    };
+    for (const [key, value] of Object.entries(e[method])) {
+      check(`${METHOD_EXCEL[method]} ${key}`, actual[key], value);
+    }
+  }
+  if (mismatches.length > 0) {
+    failed += 1;
+    console.error(`✗ [증여·취득세] ${fixture.name}\n${mismatches.join('\n')}`);
+  } else {
+    console.log(
+      `✓ [증여·취득세] ${fixture.name} — 증여 ${Math.round(result.gift.total).toLocaleString('ko-KR')}원`,
+    );
+  }
+}
+
+// ── 상속세: 엑셀 「상속세 계산기」의 '계산'·'사전증여 판단' 시트와 대조
+interface InheritanceFixture {
+  name: string;
+  input: InheritanceInput;
+  expected: Record<string, string | number | null> & {
+    priorRows: { value: number | string; status: string }[];
+  };
+}
+const inheritanceFixtures = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'scripts', 'inheritance-tax-fixtures.json'), 'utf-8'),
+) as unknown as InheritanceFixture[];
+for (const fixture of inheritanceFixtures) {
+  const mismatches: string[] = [];
+  const result = calculateInheritanceTax(fixture.input);
+  const presumedOf = (key: string) => result.presumed.find((item) => item.key === key)?.added ?? 0;
+  const actual: Record<string, unknown> = {
+    ...result,
+    notes: result.notes.map((note) => INHERITANCE_NOTE_EXCEL[note]).join(''),
+    presumedCash: presumedOf('cash'),
+    presumedRealEstate: presumedOf('realEstate'),
+    presumedOther: presumedOf('other'),
+    presumedDebt: presumedOf('debt'),
+  };
+  for (const [key, value] of Object.entries(fixture.expected)) {
+    if (key === 'priorRows') continue;
+    if (!same(actual[key], value)) mismatches.push(`  ${key}: 엑셀 ${value} ≠ 계산기 ${actual[key]}`);
+  }
+  fixture.expected.priorRows.forEach((row, index) => {
+    const item = result.priorRows[index];
+    if (!same(item.value, row.value) || !same(item.status, row.status))
+      mismatches.push(`  사전증여 ${index + 1}: 엑셀 ${row.value}/${row.status} ≠ 계산기 ${item.value}/${item.status}`);
+  });
+  if (mismatches.length > 0) {
+    failed += 1;
+    console.error(`✗ [상속세] ${fixture.name}\n${mismatches.join('\n')}`);
+  } else {
+    console.log(`✓ [상속세] ${fixture.name} — 상속세 ${Math.round(result.tax).toLocaleString('ko-KR')}원`);
+  }
+}
+
 if (failed > 0) {
   console.error(`\n[계산기 검증] ${failed}건이 기대값과 다릅니다.`);
   process.exit(1);
 }
 console.log(
-  `\n[계산기 검증] 양도세 엑셀 대조 ${fixtures.length}건, 세액감면 ${reductionChecked}건, 보유세 ${holdingFixtures.length + holdingChecks.length}건, 상속주택 ${inheritedFixtures.length}건 모두 일치합니다.`,
+  `\n[계산기 검증] 양도세 엑셀 대조 ${fixtures.length}건, 세액감면 ${reductionChecked}건, 보유세 ${holdingFixtures.length + holdingChecks.length}건, 상속주택 ${inheritedFixtures.length}건, 증여·취득세 ${transferFixtures.length}건, 상속세 ${inheritanceFixtures.length}건 모두 일치합니다.`,
 );
