@@ -31,7 +31,11 @@ export const SITE_CONFIG = {
     openingDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "09:00",
     closes: "18:00",
-    /** 같은 사업체의 외부 프로필 (네이버 블로그, 네이버 플레이스) */
-    sameAs: ["https://blog.naver.com/ksjtaxadv", "https://naver.me/5g4f6fhz"],
+    /** 같은 사업체의 외부 프로필 (네이버 블로그, 네이버 플레이스, 구글 비즈니스 프로필) */
+    sameAs: [
+      "https://blog.naver.com/ksjtaxadv",
+      "https://naver.me/5g4f6fhz",
+      "https://share.google/zkWa9b2xoYFf5LJRZ",
+    ],
   },
 };
