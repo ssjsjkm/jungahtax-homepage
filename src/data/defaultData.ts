@@ -1,8 +1,8 @@
 import { WebsiteData } from '../types';
 
 export const DEFAULT_WEBSITE_DATA: WebsiteData = {
-  heroTitle: "부동산 세금,\n취득부터 상속까지.",
-  heroDescription: "부동산의 특성과 거래 구조를 이해하고, 복잡한 세금 문제를 검토합니다.\n아파트·상가·토지의 상속재산 평가부터 상속세 신고, 증여와 양도까지 함께 봅니다.",
+  heroTitle: "부동산 세금,\n취득부터 양도·증여·상속까지.",
+  heroDescription: "부동산의 특성과 거래 구조를 이해하고, 복잡한 세금 문제를 검토합니다.",
   workHeading: "부동산 세금, 거래의 전후를 함께 봅니다.",
   workIntro: [
     "같은 부동산이라도 취득 시기와 경위, 보유 현황, 거래 방식에 따라 세금은 달라집니다.",
